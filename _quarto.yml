@@ -5,6 +5,7 @@ project:
     - index.qmd
     - dashboards/*.qmd
     - dashboard/01_eda_general.qmd
+    - dashboard/02_estado_actual_proyecto.qmd
   resources:
     - "!data/**"
     - "!catalog/**"

@@ -1,0 +1,153 @@
+---
+title: "Estado actual de la investigación sobre mortalidad en Guatemala"
+subtitle: "Insumo preliminar para Actividad 3 · Período 2009–2024"
+lang: es
+jupyter: python3
+format:
+  html:
+    theme: default
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    self-contained-math: false
+execute:
+  enabled: true
+  echo: false
+  warning: false
+  error: false
+  cache: false
+---
+
+```{python}
+#| label: preparacion
+from pathlib import Path
+import sys
+ROOT = Path.cwd()
+if not (ROOT / "data/processed/merge_final.parquet").exists():
+    ROOT = ROOT.parent
+assert (ROOT / "data/processed/merge_final.parquet").exists()
+sys.path.insert(0, str(ROOT / "src"))
+from eda_general import EDA
+eda = EDA()
+eda.javascript()
+```
+
+# Propósito y alcance
+
+Este documento reúne el estado actual del proyecto para responder los apartados de la Actividad 3: pregunta vigente, datos, método, criterio de evaluación, resultados preliminares, interpretación, limitaciones y ajustes pendientes. Se apoya en el EDA reproducible existente y **no modifica ni sustituye** `dashboard/01_eda_general.qmd`.
+
+El estudio abarca **2009–2024**. El análisis ejecutado hasta ahora es descriptivo. La identificación y evaluación de conglomerados departamentales es una etapa futura; no se presentan resultados de *clustering*, modelos predictivos ni explicaciones causales.
+
+# Pregunta de investigación vigente
+
+## Pregunta general del proyecto
+
+¿Qué tipologías multicausales e institucionales de mortalidad caracterizan a los departamentos de Guatemala entre 2009 y 2024, qué tan estables son entre las etapas prepandémica (2009–2019), pandémica (2020–2021) y pospandémica (2022–2024), y en qué medida las variables demográficas y de atención se relacionan con esos patrones?
+
+Esta es la pregunta de investigación propuesta en `docu/Actividad 3.docx`, ajustada al período efectivamente disponible. El EDA actual responde una parte preparatoria: describe los registros, su composición y sus contrastes territoriales. La estabilidad de tipologías y su relación con variables de atención requieren análisis posteriores.
+
+## Pregunta abordada en el EDA
+
+¿Cómo varían el volumen y la composición de las defunciones registradas en Guatemala entre 2009 y 2024 según sexo, edad, causas y departamento de residencia?
+
+# Datos utilizados
+
+La fuente analítica es el Parquet consolidado `data/processed/merge_final.parquet`, derivado de microdatos de estadísticas vitales del **Instituto Nacional de Estadística (INE) de Guatemala**. Cada fila corresponde a un registro retenido. La variable `anio` identifica el año de registro, no necesariamente el año de ocurrencia.
+
+```{python}
+eda.note("intro")
+eda.table(eda.annual, {"anio": "Año de registro", "registros": "Defunciones registradas", "variacion_pct": "Variación interanual (%)"})
+```
+
+Se utilizan las variables de sexo, edad y período de edad, residencia departamental y clasificaciones existentes de enfermedad y grupo epidemiológico. El EDA también conserva las categorías ignoradas en los análisis generales. Los mapas se limitan a los códigos departamentales 1–22; residencia extranjera o ignorada se informa aparte.
+
+La base aporta **conteos y proporciones de registros**. Para estimar tasas poblacionales estandarizadas se necesitan denominadores por edad, sexo, departamento y año que no forman parte del análisis actual.
+
+# Método o estrategia aplicada
+
+Se realizó un análisis exploratorio descriptivo mediante agregaciones por año, sexo, grupos de edad, enfermedad normalizada, grupo epidemiológico y departamento de residencia. Las comparaciones entre períodos utilizan promedios anuales o participaciones comparables, dado que las ventanas tienen distinta duración. Se presentan gráficos interactivos y mapas con porcentajes cuyo denominador son las defunciones registradas en el grupo o departamento correspondiente.
+
+Se reutiliza la base consolidada y las clasificaciones ya existentes. **No se rehace el ETL, no se vuelve a normalizar ni reclasificar causas y no se entrenan algoritmos.** El análisis está implementado en `src/eda_general.py` y el reporte completo está en [EDA general](01_eda_general.html).
+
+## Evidencia descriptiva utilizada
+
+```{python}
+eda.show("annual")
+eda.show("periods")
+```
+
+La edad se interpreta junto con `periodo_edad`: días, meses, años o edad ignorada. Los días y meses se agrupan como menores de un año, sin tratarlos como años. Las ventanas temporales son operativas para comparación; por sí solas no demuestran un efecto de la pandemia.
+
+# Criterio de evaluación o referencia de comparación
+
+En esta etapa, el criterio principal es la **consistencia interna y descriptiva**: los conteos anuales, por grupo epidemiológico, enfermedad, sexo y edad deben sumar el total de registros; los porcentajes deben usar denominadores explícitos. La auditoría existente confirma la conciliación de **1,323,982 registros** y cobertura anual continua de 2009 a 2024.
+
+Para el *clustering* futuro, las métricas deberán corresponder al objetivo de agrupar departamentos. Se pueden evaluar métricas internas como Silhouette y Calinski–Harabasz, junto con la interpretabilidad de los perfiles y su estabilidad entre períodos. Esas métricas aún **no se han calculado**; además, la estabilidad temporal necesitará una comparación explícita de asignaciones entre ventanas.
+
+No hay un *baseline* predictivo porque todavía no se ha planteado una tarea de predicción. Si se incorporara, habría que definirlo y validar con una partición temporal que no use información futura para explicar períodos anteriores.
+
+# Resultados preliminares
+
+## Composición demográfica y epidemiológica
+
+```{python}
+eda.show("sex")
+eda.show("age")
+eda.show("groups")
+```
+
+La base contiene **19 grupos epidemiológicos** y mantiene las etiquetas almacenadas. El ranking y las distribuciones describen la frecuencia de registros; no representan riesgo poblacional. Las categorías de enfermedad no tienen todas el mismo nivel de detalle clínico.
+
+## Contrastes territoriales y calidad del registro
+
+```{python}
+eda.show("quality")
+eda.show("territory_heat")
+eda.show("map_cv")
+```
+
+El mapa cardiovascular representa la proporción de ese grupo dentro de los registros de cada departamento. El color no representa una tasa ajustada. Edad ignorada, residencia ignorada y causas mal definidas se conservan como dimensiones relevantes para valorar la calidad y comparabilidad de los perfiles.
+
+## Hallazgos calculados en el EDA
+
+```{python}
+eda.findings()
+```
+
+Estos hallazgos son descriptivos y están calculados desde los agregados del Parquet en cada renderizado. No equivalen a resultados de conglomerados ni a pruebas de hipótesis.
+
+# Interpretación inicial
+
+Los resultados muestran cambios temporales y diferencias en la composición demográfica, epidemiológica y territorial de las defunciones registradas. Son evidencia para formular hipótesis sobre posibles perfiles departamentales y orientar el diseño de una fase de agrupamiento.
+
+La interpretación debe permanecer en el nivel de los registros observados. Sin denominadores poblacionales no se puede concluir que un departamento tenga mayor riesgo de morir; sin una línea base esperada no se puede calificar una variación como exceso de mortalidad. La asociación de una variable con un perfil futuro tampoco demostraría causalidad.
+
+# Problemas y limitaciones identificadas
+
+- No se han incorporado denominadores poblacionales para estimar tasas por edad, sexo, departamento y año ni estandarizarlas.
+- El total representa la cohorte consolidada según el criterio de año de registro y archivo; no debe asumirse automáticamente como el universo completo de defunciones ocurridas en cada año.
+- Hay valores ignorados y cobertura parcial o diferencias históricas en algunas variables. La auditoría documenta estas condiciones.
+- Las etiquetas de enfermedad tienen distinta especificidad y algunas fueron asignadas manualmente durante la depuración previa. El EDA las conserva, pero no valida su equivalencia clínica.
+- Los conteos y mapas reflejan tamaños y composición de los registros; no son tasas ni medidas de riesgo.
+- No se han identificado conglomerados ni medido su calidad, reproducibilidad o estabilidad temporal.
+- Las variables institucionales —asistencia, sitio de ocurrencia y certificador— no forman parte de las agregaciones del EDA actual; su cobertura y comparabilidad deben revisarse antes de incorporarlas a perfiles.
+
+# Ajustes y trabajo pendiente
+
+1. Mantener el período 2009–2024 de forma uniforme en la propuesta y en las entregas.
+2. Incorporar denominadores poblacionales oficiales compatibles por edad, sexo, departamento y año si se van a estimar tasas estandarizadas.
+3. Revisar la cobertura y comparabilidad anual de variables institucionales antes de definirlas como dimensiones del agrupamiento.
+4. Definir la unidad de análisis, las variables de entrada, el tratamiento de categorías ignoradas y la escala de las medidas antes de ajustar modelos de *clustering*.
+5. Establecer un criterio de selección de grupos y evaluar estabilidad temporal entre prepandemia, pandemia y pospandemia; no basta una métrica interna aislada.
+6. Presentar los grupos con sus perfiles descriptivos y límites, sin convertir asociación o importancia predictiva en afirmaciones causales. Si se conserva Random Forest/SHAP de la propuesta, definirlo como una fase explicativa de predicciones distinta del *clustering* y precisar qué resultado intentaría predecir.
+
+# Reproducción y estado del proyecto
+
+El EDA descriptivo está implementado y puede reproducirse desde la raíz con el entorno existente y Quarto. El render requiere acceso local al Parquet y a los archivos geográficos; el HTML resultante es estático y puede consultarse en GitHub Pages sin ejecutar Python. Esta página reutiliza los agregados del EDA en una sola lectura por renderizado, no crea datos individuales ni modifica la base.
+
+```{python}
+eda.finish()
+```
+
+**Estado:** EDA descriptivo ejecutado y conciliado; etapa de tipologías, evaluación de agrupamiento, tasas estandarizadas y análisis institucional integrado todavía pendiente.
