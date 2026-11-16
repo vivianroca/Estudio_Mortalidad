@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1070" viewBox="0 0 1200 1070">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="35" y="48" style="font:700 32px Arial,sans-serif;fill:#17324D">Enfermedades normalizadas con más registros</text>
+<text x="35" y="82" style="font:20px Arial,sans-serif;fill:#607386">Top 10 · Orden descendente por frecuencia</text>
+<line x1="475.0" y1="138" x2="475.0" y2="970" stroke="#DCE4E9" stroke-width="1"/>
+<text x="475.0" y="1002" text-anchor="middle" style="font:17px Arial,sans-serif;fill:#607386">0</text>
+<line x1="613.8" y1="138" x2="613.8" y2="970" stroke="#DCE4E9" stroke-width="1"/>
+<text x="613.8" y="1002" text-anchor="middle" style="font:17px Arial,sans-serif;fill:#607386">24,516</text>
+<line x1="752.5" y1="138" x2="752.5" y2="970" stroke="#DCE4E9" stroke-width="1"/>
+<text x="752.5" y="1002" text-anchor="middle" style="font:17px Arial,sans-serif;fill:#607386">49,033</text>
+<line x1="891.2" y1="138" x2="891.2" y2="970" stroke="#DCE4E9" stroke-width="1"/>
+<text x="891.2" y="1002" text-anchor="middle" style="font:17px Arial,sans-serif;fill:#607386">73,550</text>
+<line x1="1030.0" y1="138" x2="1030.0" y2="970" stroke="#DCE4E9" stroke-width="1"/>
+<text x="1030.0" y="1002" text-anchor="middle" style="font:17px Arial,sans-serif;fill:#607386">98,067</text>
+<text x="455" y="184" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Infarto agudo del miocardio</text>
+<rect x="475" y="164" width="555.0" height="35" rx="5" fill="#148A8A"/>
+<text x="1042.0" y="188" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">98,067 · 7.41%</text>
+<text x="455" y="267" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Neumonía, organismo no especificado</text>
+<rect x="475" y="247" width="539.3" height="35" rx="5" fill="#148A8A"/>
+<text x="1026.3" y="271" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">95,295 · 7.20%</text>
+<text x="455" y="350" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Diabetes mellitus, no especificada</text>
+<rect x="475" y="330" width="427.7" height="35" rx="5" fill="#148A8A"/>
+<text x="914.7" y="354" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">75,575 · 5.71%</text>
+<text x="455" y="421" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Agresión con disparo de otras armas de</text>
+<text x="455" y="447" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">fuego, y las no especificadas</text>
+<rect x="475" y="413" width="266.3" height="35" rx="5" fill="#148A8A"/>
+<text x="753.3" y="437" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">47,046 · 3.55%</text>
+<text x="455" y="504" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Otras causas mal definidas y las no</text>
+<text x="455" y="530" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">especificadas de mortalidad</text>
+<rect x="475" y="496" width="257.9" height="35" rx="5" fill="#148A8A"/>
+<text x="744.9" y="520" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">45,576 · 3.44%</text>
+<text x="455" y="599" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Exposición a factores no especificados</text>
+<rect x="475" y="579" width="256.2" height="35" rx="5" fill="#148A8A"/>
+<text x="743.2" y="603" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">45,267 · 3.42%</text>
+<text x="455" y="682" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Muerte sin asistencia</text>
+<rect x="475" y="662" width="242.1" height="35" rx="5" fill="#148A8A"/>
+<text x="729.1" y="686" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">42,783 · 3.23%</text>
+<text x="455" y="765" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Fibrosis y cirrosis del hígado</text>
+<rect x="475" y="745" width="220.4" height="35" rx="5" fill="#148A8A"/>
+<text x="707.4" y="769" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">38,941 · 2.94%</text>
+<text x="455" y="848" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Senilidad</text>
+<rect x="475" y="828" width="200.2" height="35" rx="5" fill="#148A8A"/>
+<text x="687.2" y="852" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">35,378 · 2.67%</text>
+<text x="455" y="919" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">Otras gastroenteritis y colitis de origen</text>
+<text x="455" y="945" text-anchor="end" style="font:18px Arial,sans-serif;fill:#17324D">infeccioso y no especificado</text>
+<rect x="475" y="911" width="185.5" height="35" rx="5" fill="#148A8A"/>
+<text x="672.5" y="935" text-anchor="start" style="font:700 17px Arial,sans-serif;fill:#17324D">32,771 · 2.48%</text>
+<text x="752.5" y="1052" text-anchor="middle" style="font:17px Arial,sans-serif;fill:#607386">Registros</text>
+<text x="35" y="1052" style="font:15px Arial,sans-serif;fill:#607386">Fuente: INE · 2009–2024 · participación dentro del total de registros · Año de registro</text>
+</svg>

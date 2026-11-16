@@ -1,0 +1,43 @@
+---
+title: "Tabla anual de registros por sexo"
+subtitle: "Material independiente para copiar al inciso 3: Método o estrategia aplicada"
+lang: es
+jupyter: python3
+format:
+  docx:
+    toc: false
+execute:
+  enabled: true
+  echo: false
+  warning: false
+  error: false
+  cache: false
+---
+
+```{python}
+#| label: tabla
+from pathlib import Path
+import sys
+ROOT = Path.cwd()
+if not (ROOT / "data/processed/merge_final.parquet").exists():
+    ROOT = ROOT.parent
+sys.path.insert(0, str(ROOT / "src"))
+from eda_general import EDA, number
+from IPython.display import Markdown, display
+
+eda = EDA()
+sex = (eda.sex_year.pivot(index="anio", columns="sexo_nombre", values="registros")
+       .fillna(0).reindex(columns=["Hombres", "Mujeres"], fill_value=0))
+annual = eda.annual.set_index("anio").registros
+assert (sex.sum(axis=1).astype("int64") == annual.astype("int64")).all()
+
+rows = ["| Año de registro | Total | Hombres (M) | Mujeres (M) |",
+        "|--:|--:|--:|--:|"]
+for year, counts in sex.iterrows():
+    total = int(annual.loc[year])
+    rows.append(f"| {int(year)} | {number(total)} | {number(counts['Hombres'])} | {number(counts['Mujeres'])} |")
+rows.append(f"| **Total** | **{number(eda.n)}** | **{number(sex['Hombres'].sum())}** | **{number(sex['Mujeres'].sum())}** |")
+display(Markdown("\n".join(rows)))
+```
+
+*Fuente: microdatos del INE consolidados en `merge_final.parquet`. Año de registro. Los valores son conteos de registros; no son tasas de mortalidad.*
