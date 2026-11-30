@@ -17,10 +17,10 @@
       --text-muted: #475569;
     }
 
-    @page {
-  size: 381mm 295mm;
+   @page {
+  size: 381mm 325mm;
   margin: 0;
-    }
+  }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -462,8 +462,7 @@
   }
   html, body {
     width: 1440px !important;
-    height: 1160px !important;
-    overflow: hidden !important;
+    height: auto !important;
     background: none !important;
     padding: 0 !important;
     margin: 0 !important;
@@ -473,6 +472,12 @@
     width: 1440px !important;
     box-shadow: none !important;
   }
+  .grid-body {
+    padding: 10px 14px !important;
+    gap: 10px !important;
+  }
+  .column { gap: 10px !important; }
+  .card { padding: 11px 14px !important; }
 }
   </style>
 </head>
