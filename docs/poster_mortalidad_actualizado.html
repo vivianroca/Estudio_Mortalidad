@@ -456,28 +456,24 @@
     }
 
     @media print {
-      * {
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      body {
-        background: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-      }
-      .toolbar {
-        display: none !important;
-      }
-      .poster {
-        width: 1440px !important;
-        box-shadow: none !important;
-        page-break-inside: avoid;
-      }
-      .territorial-panel {
-        border-style: solid !important;
-        border-color: #E2E8F0 !important;
-      }
-    }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html, body {
+    width: 1440px !important;
+    height: 1160px !important;
+    overflow: hidden !important;
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .toolbar { display: none !important; }
+  .poster {
+    width: 1440px !important;
+    box-shadow: none !important;
+  }
+}
   </style>
 </head>
 <body>
