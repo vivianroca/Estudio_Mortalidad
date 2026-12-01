@@ -10,29 +10,30 @@ format:
     toc-depth: 2
     number-sections: true
     embed-resources: true
-    code-fold: true
+    code-fold: false
 execute:
   enabled: true
   echo: false
   warning: false
+  message: false
   error: false
   cache: false
 ---
 
 ```{python}
-#| label: ejecucion
+#| label: insumos-precalculados
+#| include: false
 from pathlib import Path
 import json
-import subprocess
-import sys
+import base64
+import html
 import pandas as pd
-from IPython.display import display, Image, Markdown
+from IPython.display import display, HTML, Markdown
 
 ROOT = Path.cwd()
-if not (ROOT / "src/clusterizacion_departamental.py").exists():
+if not (ROOT / "reports/clustering/metricas_experimentos.csv").exists():
     ROOT = ROOT.parent
-assert (ROOT / "src/clusterizacion_departamental.py").exists()
-subprocess.run([sys.executable, str(ROOT / "src/clusterizacion_departamental.py")], cwd=ROOT, check=True)
+assert (ROOT / "reports/clustering/metricas_experimentos.csv").exists(), "Faltan los resultados precalculados de clustering."
 OUT = ROOT / "reports/clustering"
 FIG = OUT / "figuras"
 summary = json.loads((OUT / "resumen_experimentacion.json").read_text(encoding="utf-8"))
@@ -42,7 +43,32 @@ cluster_sizes = pd.read_csv(OUT / "tamano_clusters_departamentales.csv")
 profiles = pd.read_csv(OUT / "perfiles_clusters.csv")
 top_profiles = pd.read_csv(OUT / "top5_causas_distintivas_por_cluster.csv")
 excluded = pd.read_csv(OUT / "categorias_excluidas_modelo_principal.csv")
+pd.set_option("display.max_colwidth", None)
+pd.set_option("display.width", 0)
+
+def display_table(frame):
+    table = frame.to_html(index=False, escape=True, border=0, classes="cluster-table", justify="left")
+    display(HTML(f'<div class="cluster-table-wrapper">{table}</div>'))
+
+def display_figure(stem, alt, max_width=1150):
+    svg_path = FIG / f"{stem}.svg"
+    payload = base64.b64encode(svg_path.read_bytes()).decode("ascii")
+    display(HTML(f'<figure class="cluster-figure"><div class="cluster-figure-scroll"><img src="data:image/svg+xml;base64,{payload}" '
+                 f'alt="{html.escape(alt, quote=True)}" style="display:block;width:{max_width}px;height:auto;margin:0 auto"></div>'
+                 f'<figcaption>{html.escape(alt)}</figcaption></figure>'))
 ```
+
+<style>
+.cluster-table-wrapper { max-width: 100%; overflow-x: auto; margin: 1rem 0 1.5rem; }
+.cluster-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.cluster-table th { background: #eef2f7; text-align: left; white-space: normal; }
+.cluster-table th, .cluster-table td { padding: .48rem .62rem; border-bottom: 1px solid #d8dee8; vertical-align: top; }
+.cluster-table td { white-space: normal; overflow-wrap: anywhere; word-break: normal; max-width: 28rem; line-height: 1.42; }
+.cluster-figure { width: 100%; margin: 1.2rem auto 2rem; }
+.cluster-figure-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.cluster-figure img { object-fit: contain; }
+.cluster-figure figcaption { text-align: center; color: #536174; font-size: .88rem; margin-top: .55rem; }
+</style>
 
 # Propósito y alcance
 
@@ -50,15 +76,17 @@ Esta fase explora si las proporciones de causas de mortalidad registradas permit
 
 La unidad de análisis es el departamento (**n = 22**). No se utilizan tasas poblacionales ni se interpretan las proporciones como riesgos. El año del consolidado es año de registro. Este reporte no repite el EDA general y no altera el Parquet ni el catálogo V2.
 
+El reporte usa las métricas y asignaciones previamente calculadas; renderizarlo no vuelve a ajustar K-Means ni Ward.
+
 ```{python}
 #| label: alcance
-pd.DataFrame([
+display_table(pd.DataFrame([
     {"Elemento": "Filas analizadas", "Resultado": f"{summary['registros_departamentos_1_22']:,}"},
     {"Elemento": "Departamentos", "Resultado": summary["departments"]},
     {"Elemento": "Causas elegibles", "Resultado": summary["categorias_elegibles"]},
     {"Elemento": "Experimentos evaluados", "Resultado": summary["experimentos_evaluados"]},
     {"Elemento": "Denominador", "Resultado": summary["denominator"]},
-])
+]))
 ```
 
 # Preparación de características
@@ -69,7 +97,7 @@ El modelo principal excluye las etiquetas que, según el grupo epidemiológico e
 
 ```{python}
 #| label: exclusiones
-display(excluded.sort_values("defunciones_22_departamentos", ascending=False).head(15))
+display_table(excluded.sort_values("defunciones_22_departamentos", ascending=False).head(15))
 ```
 
 ## Matrices, denominadores y escalamiento
@@ -80,13 +108,13 @@ Cada matriz se estandariza con `StandardScaler`. La variante PCA ajusta PCA desp
 
 ```{python}
 #| label: parametros
-pd.DataFrame([
+display_table(pd.DataFrame([
     {"Aspecto": "K-Means", "Configuración": "random_state=42; n_init=50"},
     {"Aspecto": "Jerárquico", "Configuración": "Ward; distancia euclidiana"},
     {"Aspecto": "Valores de k", "Configuración": "2, 3, 4, 5 y 6"},
     {"Aspecto": "PCA", "Configuración": "Retiene 95% de varianza explicada"},
     {"Aspecto": "COVID-19", "Configuración": "Matrices re-rankeadas con y sin la causa"},
-])
+]))
 ```
 
 # Comparación de métricas
@@ -102,7 +130,7 @@ metric_summary = (metrics.groupby(["top_n", "covid_included", "pca", "metodo"], 
                        configuraciones_con_unitarios=("clusters_unitarios", lambda x: int((x > 0).sum()))))
 metric_summary["COVID-19"] = metric_summary.covid_included.map({True: "Incluido", False: "Excluido"})
 metric_summary["PCA"] = metric_summary.pca.map({True: "95% varianza", False: "Sin PCA"})
-display(metric_summary[["top_n", "COVID-19", "PCA", "metodo", "silhouette_promedio", "davies_bouldin_promedio", "calinski_harabasz_promedio", "configuraciones_con_unitarios"]]
+display_table(metric_summary[["top_n", "COVID-19", "PCA", "metodo", "silhouette_promedio", "davies_bouldin_promedio", "calinski_harabasz_promedio", "configuraciones_con_unitarios"]]
         .round(3).rename(columns={"top_n":"Top N", "metodo":"Método", "silhouette_promedio":"Silhouette medio",
             "davies_bouldin_promedio":"Davies–Bouldin medio", "calinski_harabasz_promedio":"Calinski–Harabasz medio",
             "configuraciones_con_unitarios":"k con cluster unitario"}))
@@ -116,7 +144,7 @@ for name, caption in [
     ("metricas_calinski_harabasz", "Calinski–Harabasz Index"),
 ]:
     display(Markdown(f"### {caption}"))
-    display(Image(filename=str(FIG / f"{name}.png")))
+    display_figure(name, caption, max_width=1500)
 ```
 
 ## Tamaños y clusters unitarios
@@ -126,14 +154,14 @@ Se consideran unitarios los clusters que contienen un solo departamento. Se regi
 ```{python}
 #| label: clusters-unitarios
 singletons = pd.read_csv(OUT / "clusters_unitarios.csv")
-display(singletons.head(30))
+display_table(singletons.head(30))
 ```
 
 La tabla siguiente muestra la cantidad y los nombres de departamentos por cluster para la configuración de referencia. La distribución de todos los experimentos está en `tamano_clusters_departamentales.csv`.
 
 ```{python}
 #| label: tamanos-referencia
-display(cluster_sizes[cluster_sizes.experimento.eq(summary["referencia_visual"])][
+display_table(cluster_sizes[cluster_sizes.experimento.eq(summary["referencia_visual"])][
     ["cluster_id", "departamentos_cluster", "departamentos", "cluster_unitario"]
 ].rename(columns={"cluster_id":"Cluster", "departamentos_cluster":"N departamentos",
     "departamentos":"Departamentos", "cluster_unitario":"Unitario"}))
@@ -143,18 +171,29 @@ display(cluster_sizes[cluster_sizes.experimento.eq(summary["referencia_visual"])
 
 Las figuras siguientes muestran una **configuración de referencia descriptiva** (Ward, Top 20, COVID-19 incluido, sin PCA, k=3). Se utiliza para poder representar el dendrograma, el mapa y perfiles de manera legible; no fue seleccionada como ganadora por las métricas.
 
+La tabla sirve como clave de lectura para los códigos numéricos del mapa y la proyección PCA.
+
+```{python}
+#| label: asignacion-referencia
+reference = assignments[assignments.experimento.eq(summary["referencia_visual"])].merge(
+    pd.read_csv(ROOT / "data/geo/correspondencia_departamentos.csv", encoding="utf-8-sig")[["depto_res", "departamento_merge"]],
+    on="depto_res", validate="many_to_one")
+display_table(reference[["depto_res", "departamento_merge", "cluster_id"]].sort_values("depto_res")
+        .rename(columns={"depto_res":"Código", "departamento_merge":"Departamento", "cluster_id":"Cluster de referencia"}))
+```
+
 ## Dendrograma Ward
 
 ```{python}
 #| label: dendrograma
-display(Image(filename=str(FIG / "dendrograma_ward_top20.png")))
+display_figure("dendrograma_ward_top20", "Dendrograma Ward con nombres de departamentos. La tabla de asignaciones muestra el código de referencia de cada departamento.", 1750)
 ```
 
 ## Heatmap de causas por departamento
 
 ```{python}
 #| label: heatmap
-display(Image(filename=str(FIG / "heatmap_enfermedades_departamento_top20.png")))
+display_figure("heatmap_enfermedades_departamento_top20", "Heatmap de proporciones por departamento y causa generalizada; los rótulos largos se pueden recorrer horizontalmente.", 2000)
 ```
 
 ## Proyección PCA coloreada por cluster
@@ -163,7 +202,7 @@ Los ejes son los dos primeros componentes principales; el color conserva las asi
 
 ```{python}
 #| label: scatter-pca
-display(Image(filename=str(FIG / "scatter_pca_ward_top20_k3.png")))
+display_figure("scatter_pca_ward_top20_k3", "Proyección PCA de departamentos, coloreada por cluster Ward de referencia; los códigos numéricos se relacionan con los nombres en la tabla de asignaciones.", 1450)
 ```
 
 ## Mapa departamental
@@ -172,16 +211,7 @@ Los números del mapa son códigos `depto_res` y corresponden al GeoJSON departa
 
 ```{python}
 #| label: mapa
-display(Image(filename=str(FIG / "mapa_guatemala_clusters_ward_top20_k3.png")))
-```
-
-```{python}
-#| label: asignacion-referencia
-reference = assignments[assignments.experimento.eq(summary["referencia_visual"])].merge(
-    pd.read_csv(ROOT / "data/geo/correspondencia_departamentos.csv", encoding="utf-8-sig")[["depto_res", "departamento_merge"]],
-    on="depto_res", validate="many_to_one")
-display(reference[["depto_res", "departamento_merge", "cluster_id"]].sort_values("depto_res")
-        .rename(columns={"depto_res":"Código", "departamento_merge":"Departamento", "cluster_id":"Cluster de referencia"}))
+display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa de Guatemala coloreado por cluster Ward de referencia. Las etiquetas son códigos depto_res y la tabla contigua identifica los departamentos.", 1450)
 ```
 
 ## Enfermedades que distinguen los perfiles
@@ -194,14 +224,14 @@ ref_profiles = top_profiles[top_profiles.experimento.eq(summary["referencia_visu
 ref_profiles["feature"] = ref_profiles.feature.str.removeprefix("causa__")
 ref_profiles["promedio_cluster_pct"] = ref_profiles.media_cluster * 100
 ref_profiles["diferencia_pct_puntos"] = ref_profiles.diferencia_vs_promedio_departamental * 100
-display(ref_profiles[["cluster", "feature", "departamentos_cluster", "promedio_cluster_pct", "diferencia_pct_puntos"]]
+display_table(ref_profiles[["cluster", "feature", "departamentos_cluster", "promedio_cluster_pct", "diferencia_pct_puntos"]]
         .round(3).rename(columns={"cluster":"Cluster", "feature":"Causa generalizada", "departamentos_cluster":"Departamentos",
             "promedio_cluster_pct":"Proporción media del cluster (%)", "diferencia_pct_puntos":"Diferencia vs. promedio (p.p.)"}))
 ```
 
 ```{python}
 #| label: perfil-figura
-display(Image(filename=str(FIG / "perfil_enfermedades_clusters_ward_top20_k3.png")))
+display_figure("perfil_enfermedades_clusters_ward_top20_k3", "Causas con mayor diferencia de proporción dentro de cada cluster.", 1600)
 ```
 
 # Sensibilidad a COVID-19 y PCA
@@ -217,4 +247,4 @@ El archivo de métricas permite contrastar cada N, k y algoritmo con COVID-19 in
 - Debe revisarse estabilidad, clusters unitarios, perfiles y coherencia epidemiológica junto con las métricas, antes de fijar una solución para el póster o para análisis posteriores.
 - No se declara un modelo ganador automático. La referencia gráfica k=3 solo ilustra la interpretación de un conjunto de asignaciones.
 
-Los CSV de métricas, asignaciones y perfiles, así como las figuras vectoriales SVG y PNG a 300 DPI, están bajo `reports/clustering/`. El procesamiento se reproduce con `src/clusterizacion_departamental.py`.
+Los CSV de métricas, asignaciones y perfiles, así como las figuras vectoriales SVG y PNG a 300 DPI, están bajo `reports/clustering/`. Las figuras incluidas en este HTML están embebidas para que sigan disponibles al publicar el sitio.
