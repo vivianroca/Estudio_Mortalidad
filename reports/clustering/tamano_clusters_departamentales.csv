@@ -1,0 +1,481 @@
+﻿experimento,top_n,covid_included,pca,metodo,k,cluster_id,departamentos_cluster,codigos_departamento,departamentos,cluster_unitario
+top10|covid_in|pca_no|KMeans|k2,10,True,False,KMeans,2,1,12,1;2;3;5;6;9;10;11;17;18;19;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu; Petén; Izabal; Zacapa; Jutiapa,False
+top10|covid_in|pca_no|KMeans|k2,10,True,False,KMeans,2,2,10,4;7;8;12;13;14;15;16;20;21,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Baja Verapaz; Alta Verapaz; Chiquimula; Jalapa,False
+top10|covid_in|pca_no|KMeans|k3,10,True,False,KMeans,3,1,7,1;3;5;9;10;11;17,Guatemala; Sacatepéquez; Escuintla; Quetzaltenango; Suchitepequez; Retalhuleu; Petén,False
+top10|covid_in|pca_no|KMeans|k3,10,True,False,KMeans,3,2,8,2;6;15;18;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_in|pca_no|KMeans|k3,10,True,False,KMeans,3,3,7,4;7;8;12;13;14;16,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_no|KMeans|k4,10,True,False,KMeans,4,1,4,1;3;9;17,Guatemala; Sacatepéquez; Quetzaltenango; Petén,False
+top10|covid_in|pca_no|KMeans|k4,10,True,False,KMeans,4,2,7,4;7;8;12;13;14;16,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_no|KMeans|k4,10,True,False,KMeans,4,3,7,2;15;18;19;20;21;22,El Progreso; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_in|pca_no|KMeans|k4,10,True,False,KMeans,4,4,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_no|KMeans|k5,10,True,False,KMeans,5,1,5,1;3;4;9;17,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Petén,False
+top10|covid_in|pca_no|KMeans|k5,10,True,False,KMeans,5,2,4,2;18;19;22,El Progreso; Izabal; Zacapa; Jutiapa,False
+top10|covid_in|pca_no|KMeans|k5,10,True,False,KMeans,5,3,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_no|KMeans|k5,10,True,False,KMeans,5,4,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_no|KMeans|k5,10,True,False,KMeans,5,5,3,15;20;21,Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_in|pca_no|KMeans|k6,10,True,False,KMeans,6,1,3,15;20;21,Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_in|pca_no|KMeans|k6,10,True,False,KMeans,6,2,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_no|KMeans|k6,10,True,False,KMeans,6,3,4,1;3;9;17,Guatemala; Sacatepéquez; Quetzaltenango; Petén,False
+top10|covid_in|pca_no|KMeans|k6,10,True,False,KMeans,6,4,5,7;8;13;14;16,Sololá; Totonicapán; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_no|KMeans|k6,10,True,False,KMeans,6,5,2,4;12,Chimaltenango; San Marcos,False
+top10|covid_in|pca_no|KMeans|k6,10,True,False,KMeans,6,6,4,2;18;19;22,El Progreso; Izabal; Zacapa; Jutiapa,False
+top10|covid_in|pca_no|Ward|k2,10,True,False,Ward,2,1,13,5;7;8;10;11;12;13;14;15;16;17;18;21,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Baja Verapaz; Alta Verapaz; Petén; Izabal; Jalapa,False
+top10|covid_in|pca_no|Ward|k2,10,True,False,Ward,2,2,9,1;2;3;4;6;9;19;20;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Santa Rosa; Quetzaltenango; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_no|Ward|k3,10,True,False,Ward,3,1,9,1;2;3;4;6;9;19;20;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Santa Rosa; Quetzaltenango; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_no|Ward|k3,10,True,False,Ward,3,2,8,5;7;8;10;11;14;17;18,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_in|pca_no|Ward|k3,10,True,False,Ward,3,3,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_no|Ward|k4,10,True,False,Ward,4,1,8,5;7;8;10;11;14;17;18,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_in|pca_no|Ward|k4,10,True,False,Ward,4,2,5,2;6;19;20;22,El Progreso; Santa Rosa; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_no|Ward|k4,10,True,False,Ward,4,3,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_no|Ward|k4,10,True,False,Ward,4,4,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top10|covid_in|pca_no|Ward|k5,10,True,False,Ward,5,1,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_no|Ward|k5,10,True,False,Ward,5,2,5,2;6;19;20;22,El Progreso; Santa Rosa; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_no|Ward|k5,10,True,False,Ward,5,3,5,7;8;14;17;18,Sololá; Totonicapán; Quiché; Petén; Izabal,False
+top10|covid_in|pca_no|Ward|k5,10,True,False,Ward,5,4,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top10|covid_in|pca_no|Ward|k5,10,True,False,Ward,5,5,3,5;10;11,Escuintla; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,1,5,2;6;19;20;22,El Progreso; Santa Rosa; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,2,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,3,5,7;8;14;17;18,Sololá; Totonicapán; Quiché; Petén; Izabal,False
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,4,4,12;13;15;21,San Marcos; Huehuetenango; Baja Verapaz; Jalapa,False
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,5,3,5;10;11,Escuintla; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,6,1,16,Alta Verapaz,True
+top10|covid_in|pca_yes|KMeans|k2,10,True,True,KMeans,2,1,12,1;2;3;5;6;9;10;11;17;18;19;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu; Petén; Izabal; Zacapa; Jutiapa,False
+top10|covid_in|pca_yes|KMeans|k2,10,True,True,KMeans,2,2,10,4;7;8;12;13;14;15;16;20;21,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Baja Verapaz; Alta Verapaz; Chiquimula; Jalapa,False
+top10|covid_in|pca_yes|KMeans|k3,10,True,True,KMeans,3,1,8,2;6;15;18;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_in|pca_yes|KMeans|k3,10,True,True,KMeans,3,2,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_yes|KMeans|k3,10,True,True,KMeans,3,3,8,1;3;4;5;9;10;11;17,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Quetzaltenango; Suchitepequez; Retalhuleu; Petén,False
+top10|covid_in|pca_yes|KMeans|k4,10,True,True,KMeans,4,1,4,1;3;9;17,Guatemala; Sacatepéquez; Quetzaltenango; Petén,False
+top10|covid_in|pca_yes|KMeans|k4,10,True,True,KMeans,4,2,7,4;7;8;12;13;14;16,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_yes|KMeans|k4,10,True,True,KMeans,4,3,7,2;15;18;19;20;21;22,El Progreso; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_in|pca_yes|KMeans|k4,10,True,True,KMeans,4,4,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_yes|KMeans|k5,10,True,True,KMeans,5,1,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_yes|KMeans|k5,10,True,True,KMeans,5,2,5,1;3;4;9;17,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Petén,False
+top10|covid_in|pca_yes|KMeans|k5,10,True,True,KMeans,5,3,2,2;19,El Progreso; Zacapa,False
+top10|covid_in|pca_yes|KMeans|k5,10,True,True,KMeans,5,4,5,15;18;20;21;22,Baja Verapaz; Izabal; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_in|pca_yes|KMeans|k5,10,True,True,KMeans,5,5,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_yes|KMeans|k6,10,True,True,KMeans,6,1,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_in|pca_yes|KMeans|k6,10,True,True,KMeans,6,2,2,4;12,Chimaltenango; San Marcos,False
+top10|covid_in|pca_yes|KMeans|k6,10,True,True,KMeans,6,3,4,1;3;9;17,Guatemala; Sacatepéquez; Quetzaltenango; Petén,False
+top10|covid_in|pca_yes|KMeans|k6,10,True,True,KMeans,6,4,3,15;20;21,Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_in|pca_yes|KMeans|k6,10,True,True,KMeans,6,5,4,2;18;19;22,El Progreso; Izabal; Zacapa; Jutiapa,False
+top10|covid_in|pca_yes|KMeans|k6,10,True,True,KMeans,6,6,5,7;8;13;14;16,Sololá; Totonicapán; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_in|pca_yes|Ward|k2,10,True,True,Ward,2,1,13,5;7;8;10;11;12;13;14;15;16;17;18;21,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Baja Verapaz; Alta Verapaz; Petén; Izabal; Jalapa,False
+top10|covid_in|pca_yes|Ward|k2,10,True,True,Ward,2,2,9,1;2;3;4;6;9;19;20;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Santa Rosa; Quetzaltenango; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_yes|Ward|k3,10,True,True,Ward,3,1,9,1;2;3;4;6;9;19;20;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Santa Rosa; Quetzaltenango; Zacapa; Chiquimula; Jutiapa,False
+top10|covid_in|pca_yes|Ward|k3,10,True,True,Ward,3,2,8,5;7;8;10;11;14;17;18,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_in|pca_yes|Ward|k3,10,True,True,Ward,3,3,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_yes|Ward|k4,10,True,True,Ward,4,1,5,1;3;4;9;20,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Chiquimula,False
+top10|covid_in|pca_yes|Ward|k4,10,True,True,Ward,4,2,8,5;7;8;10;11;14;17;18,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_in|pca_yes|Ward|k4,10,True,True,Ward,4,3,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_yes|Ward|k4,10,True,True,Ward,4,4,4,2;6;19;22,El Progreso; Santa Rosa; Zacapa; Jutiapa,False
+top10|covid_in|pca_yes|Ward|k5,10,True,True,Ward,5,1,8,5;7;8;10;11;14;17;18,Escuintla; Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_in|pca_yes|Ward|k5,10,True,True,Ward,5,2,4,2;6;19;22,El Progreso; Santa Rosa; Zacapa; Jutiapa,False
+top10|covid_in|pca_yes|Ward|k5,10,True,True,Ward,5,3,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_yes|Ward|k5,10,True,True,Ward,5,4,3,4;9;20,Chimaltenango; Quetzaltenango; Chiquimula,False
+top10|covid_in|pca_yes|Ward|k5,10,True,True,Ward,5,5,2,1;3,Guatemala; Sacatepéquez,False
+top10|covid_in|pca_yes|Ward|k6,10,True,True,Ward,6,1,5,12;13;15;16;21,San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Jalapa,False
+top10|covid_in|pca_yes|Ward|k6,10,True,True,Ward,6,2,4,2;6;19;22,El Progreso; Santa Rosa; Zacapa; Jutiapa,False
+top10|covid_in|pca_yes|Ward|k6,10,True,True,Ward,6,3,5,7;8;14;17;18,Sololá; Totonicapán; Quiché; Petén; Izabal,False
+top10|covid_in|pca_yes|Ward|k6,10,True,True,Ward,6,4,3,4;9;20,Chimaltenango; Quetzaltenango; Chiquimula,False
+top10|covid_in|pca_yes|Ward|k6,10,True,True,Ward,6,5,2,1;3,Guatemala; Sacatepéquez,False
+top10|covid_in|pca_yes|Ward|k6,10,True,True,Ward,6,6,3,5;10;11,Escuintla; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|KMeans|k2,10,False,False,KMeans,2,1,12,1;3;5;6;7;8;9;10;11;14;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_out|pca_no|KMeans|k2,10,False,False,KMeans,2,2,10,2;4;12;13;15;16;19;20;21;22,El Progreso; Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_no|KMeans|k3,10,False,False,KMeans,3,1,7,2;15;18;19;20;21;22,El Progreso; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_no|KMeans|k3,10,False,False,KMeans,3,2,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_out|pca_no|KMeans|k3,10,False,False,KMeans,3,3,9,1;3;4;5;6;9;10;11;17,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu; Petén,False
+top10|covid_out|pca_no|KMeans|k4,10,False,False,KMeans,4,1,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_out|pca_no|KMeans|k4,10,False,False,KMeans,4,2,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|KMeans|k4,10,False,False,KMeans,4,3,5,1;3;4;9;17,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Petén,False
+top10|covid_out|pca_no|KMeans|k4,10,False,False,KMeans,4,4,7,2;15;18;19;20;21;22,El Progreso; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_no|KMeans|k5,10,False,False,KMeans,5,1,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|KMeans|k5,10,False,False,KMeans,5,2,7,2;15;18;19;20;21;22,El Progreso; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_no|KMeans|k5,10,False,False,KMeans,5,3,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top10|covid_out|pca_no|KMeans|k5,10,False,False,KMeans,5,4,4,7;8;14;17,Sololá; Totonicapán; Quiché; Petén,False
+top10|covid_out|pca_no|KMeans|k5,10,False,False,KMeans,5,5,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top10|covid_out|pca_no|KMeans|k6,10,False,False,KMeans,6,1,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top10|covid_out|pca_no|KMeans|k6,10,False,False,KMeans,6,2,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top10|covid_out|pca_no|KMeans|k6,10,False,False,KMeans,6,3,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_no|KMeans|k6,10,False,False,KMeans,6,4,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|KMeans|k6,10,False,False,KMeans,6,5,4,15;18;20;21,Baja Verapaz; Izabal; Chiquimula; Jalapa,False
+top10|covid_out|pca_no|KMeans|k6,10,False,False,KMeans,6,6,4,7;8;14;17,Sololá; Totonicapán; Quiché; Petén,False
+top10|covid_out|pca_no|Ward|k2,10,False,False,Ward,2,1,13,1;3;5;6;7;8;9;10;11;14;16;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_no|Ward|k2,10,False,False,Ward,2,2,9,2;4;12;13;15;19;20;21;22,El Progreso; Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_no|Ward|k3,10,False,False,Ward,3,1,9,2;4;12;13;15;19;20;21;22,El Progreso; Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_no|Ward|k3,10,False,False,Ward,3,2,7,1;3;5;6;9;10;11,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|Ward|k3,10,False,False,Ward,3,3,6,7;8;14;16;17;18,Sololá; Totonicapán; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_no|Ward|k4,10,False,False,Ward,4,1,7,1;3;5;6;9;10;11,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|Ward|k4,10,False,False,Ward,4,2,6,4;12;13;15;20;21,Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_out|pca_no|Ward|k4,10,False,False,Ward,4,3,6,7;8;14;16;17;18,Sololá; Totonicapán; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_no|Ward|k4,10,False,False,Ward,4,4,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_no|Ward|k5,10,False,False,Ward,5,1,6,7;8;14;16;17;18,Sololá; Totonicapán; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_no|Ward|k5,10,False,False,Ward,5,2,6,4;12;13;15;20;21,Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_out|pca_no|Ward|k5,10,False,False,Ward,5,3,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|Ward|k5,10,False,False,Ward,5,4,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_no|Ward|k5,10,False,False,Ward,5,5,3,1;3;9,Guatemala; Sacatepéquez; Quetzaltenango,False
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,1,6,4;12;13;15;20;21,Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,2,5,7;8;14;17;18,Sololá; Totonicapán; Quiché; Petén; Izabal,False
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,3,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,4,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,5,3,1;3;9,Guatemala; Sacatepéquez; Quetzaltenango,False
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,6,1,16,Alta Verapaz,True
+top10|covid_out|pca_yes|KMeans|k2,10,False,True,KMeans,2,1,12,1;3;5;6;7;8;9;10;11;14;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; Quiché; Petén; Izabal,False
+top10|covid_out|pca_yes|KMeans|k2,10,False,True,KMeans,2,2,10,2;4;12;13;15;16;19;20;21;22,El Progreso; Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_yes|KMeans|k3,10,False,True,KMeans,3,1,7,4;7;8;12;13;14;16,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top10|covid_out|pca_yes|KMeans|k3,10,False,True,KMeans,3,2,7,2;15;18;19;20;21;22,El Progreso; Baja Verapaz; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_yes|KMeans|k3,10,False,True,KMeans,3,3,8,1;3;5;6;9;10;11;17,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu; Petén,False
+top10|covid_out|pca_yes|KMeans|k4,10,False,True,KMeans,4,1,7,2;13;15;19;20;21;22,El Progreso; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_yes|KMeans|k4,10,False,True,KMeans,4,2,6,5;6;10;11;17;18,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top10|covid_out|pca_yes|KMeans|k4,10,False,True,KMeans,4,3,5,1;3;4;9;12,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; San Marcos,False
+top10|covid_out|pca_yes|KMeans|k4,10,False,True,KMeans,4,4,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top10|covid_out|pca_yes|KMeans|k5,10,False,True,KMeans,5,1,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_yes|KMeans|k5,10,False,True,KMeans,5,2,7,2;13;15;19;20;21;22,El Progreso; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_yes|KMeans|k5,10,False,True,KMeans,5,3,1,16,Alta Verapaz,True
+top10|covid_out|pca_yes|KMeans|k5,10,False,True,KMeans,5,4,5,1;3;4;9;12,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; San Marcos,False
+top10|covid_out|pca_yes|KMeans|k5,10,False,True,KMeans,5,5,5,7;8;14;17;18,Sololá; Totonicapán; Quiché; Petén; Izabal,False
+top10|covid_out|pca_yes|KMeans|k6,10,False,True,KMeans,6,1,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top10|covid_out|pca_yes|KMeans|k6,10,False,True,KMeans,6,2,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top10|covid_out|pca_yes|KMeans|k6,10,False,True,KMeans,6,3,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_yes|KMeans|k6,10,False,True,KMeans,6,4,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_yes|KMeans|k6,10,False,True,KMeans,6,5,4,15;18;20;21,Baja Verapaz; Izabal; Chiquimula; Jalapa,False
+top10|covid_out|pca_yes|KMeans|k6,10,False,True,KMeans,6,6,4,7;8;14;17,Sololá; Totonicapán; Quiché; Petén,False
+top10|covid_out|pca_yes|Ward|k2,10,False,True,Ward,2,1,13,1;3;5;6;7;8;9;10;11;14;16;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_yes|Ward|k2,10,False,True,Ward,2,2,9,2;4;12;13;15;19;20;21;22,El Progreso; Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_yes|Ward|k3,10,False,True,Ward,3,1,9,2;4;12;13;15;19;20;21;22,El Progreso; Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top10|covid_out|pca_yes|Ward|k3,10,False,True,Ward,3,2,7,1;3;5;6;9;10;11,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_yes|Ward|k3,10,False,True,Ward,3,3,6,7;8;14;16;17;18,Sololá; Totonicapán; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_yes|Ward|k4,10,False,True,Ward,4,1,7,1;3;5;6;9;10;11,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Quetzaltenango; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_yes|Ward|k4,10,False,True,Ward,4,2,6,4;12;13;15;20;21,Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_out|pca_yes|Ward|k4,10,False,True,Ward,4,3,6,7;8;14;16;17;18,Sololá; Totonicapán; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_yes|Ward|k4,10,False,True,Ward,4,4,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_yes|Ward|k5,10,False,True,Ward,5,1,6,7;8;14;16;17;18,Sololá; Totonicapán; Quiché; Alta Verapaz; Petén; Izabal,False
+top10|covid_out|pca_yes|Ward|k5,10,False,True,Ward,5,2,6,4;12;13;15;20;21,Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_out|pca_yes|Ward|k5,10,False,True,Ward,5,3,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_yes|Ward|k5,10,False,True,Ward,5,4,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_yes|Ward|k5,10,False,True,Ward,5,5,3,1;3;9,Guatemala; Sacatepéquez; Quetzaltenango,False
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,1,6,4;12;13;15;20;21,Chimaltenango; San Marcos; Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,2,5,7;8;14;17;18,Sololá; Totonicapán; Quiché; Petén; Izabal,False
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,3,4,5;6;10;11,Escuintla; Santa Rosa; Suchitepequez; Retalhuleu,False
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,4,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,5,3,1;3;9,Guatemala; Sacatepéquez; Quetzaltenango,False
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,6,1,16,Alta Verapaz,True
+top20|covid_in|pca_no|KMeans|k2,20,True,False,KMeans,2,1,16,1;2;3;4;5;6;9;12;13;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Quetzaltenango; San Marcos; Huehuetenango; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|KMeans|k2,20,True,False,KMeans,2,2,6,7;8;10;11;14;16,Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Alta Verapaz,False
+top20|covid_in|pca_no|KMeans|k3,20,True,False,KMeans,3,1,8,1;3;5;9;10;11;17;18,Guatemala; Sacatepéquez; Escuintla; Quetzaltenango; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_in|pca_no|KMeans|k3,20,True,False,KMeans,3,2,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|KMeans|k3,20,True,False,KMeans,3,3,7,4;7;8;12;13;14;16,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_no|KMeans|k4,20,True,False,KMeans,4,1,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top20|covid_in|pca_no|KMeans|k4,20,True,False,KMeans,4,2,8,2;6;15;17;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|KMeans|k4,20,True,False,KMeans,4,3,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_in|pca_no|KMeans|k4,20,True,False,KMeans,4,4,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_no|KMeans|k5,20,True,False,KMeans,5,1,5,1;3;4;9;17,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Petén,False
+top20|covid_in|pca_no|KMeans|k5,20,True,False,KMeans,5,2,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|KMeans|k5,20,True,False,KMeans,5,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top20|covid_in|pca_no|KMeans|k5,20,True,False,KMeans,5,4,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top20|covid_in|pca_no|KMeans|k5,20,True,False,KMeans,5,5,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,1,6,7;12;13;14;16;21,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Jalapa,False
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,2,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,3,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,4,1,8,Totonicapán,True
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,5,5,1;5;6;17;18,Guatemala; Escuintla; Santa Rosa; Petén; Izabal,False
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,6,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_no|Ward|k2,20,True,False,Ward,2,1,16,1;3;4;5;6;7;8;9;10;11;12;13;14;16;17;18,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Petén; Izabal,False
+top20|covid_in|pca_no|Ward|k2,20,True,False,Ward,2,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|Ward|k3,20,True,False,Ward,3,1,13,1;3;4;5;6;7;9;12;13;14;16;17;18,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Sololá; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Petén; Izabal,False
+top20|covid_in|pca_no|Ward|k3,20,True,False,Ward,3,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|Ward|k3,20,True,False,Ward,3,3,3,8;10;11,Totonicapán; Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_no|Ward|k4,20,True,False,Ward,4,1,8,1;3;4;5;6;9;17;18,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Quetzaltenango; Petén; Izabal,False
+top20|covid_in|pca_no|Ward|k4,20,True,False,Ward,4,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|Ward|k4,20,True,False,Ward,4,3,3,8;10;11,Totonicapán; Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_no|Ward|k4,20,True,False,Ward,4,4,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_no|Ward|k5,20,True,False,Ward,5,1,3,8;10;11,Totonicapán; Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_no|Ward|k5,20,True,False,Ward,5,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|Ward|k5,20,True,False,Ward,5,3,5,1;5;6;17;18,Guatemala; Escuintla; Santa Rosa; Petén; Izabal,False
+top20|covid_in|pca_no|Ward|k5,20,True,False,Ward,5,4,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_no|Ward|k5,20,True,False,Ward,5,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,1,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,2,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,3,5,1;5;6;17;18,Guatemala; Escuintla; Santa Rosa; Petén; Izabal,False
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,6,1,8,Totonicapán,True
+top20|covid_in|pca_yes|KMeans|k2,20,True,True,KMeans,2,1,6,7;8;10;11;14;16,Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|KMeans|k2,20,True,True,KMeans,2,2,16,1;2;3;4;5;6;9;12;13;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Quetzaltenango; San Marcos; Huehuetenango; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|KMeans|k3,20,True,True,KMeans,3,1,8,1;3;5;9;10;11;17;18,Guatemala; Sacatepéquez; Escuintla; Quetzaltenango; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_in|pca_yes|KMeans|k3,20,True,True,KMeans,3,2,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|KMeans|k3,20,True,True,KMeans,3,3,7,4;7;8;12;13;14;16,Chimaltenango; Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|KMeans|k4,20,True,True,KMeans,4,1,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_in|pca_yes|KMeans|k4,20,True,True,KMeans,4,2,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|KMeans|k4,20,True,True,KMeans,4,3,8,2;6;15;17;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|KMeans|k4,20,True,True,KMeans,4,4,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top20|covid_in|pca_yes|KMeans|k5,20,True,True,KMeans,5,1,5,1;3;4;9;17,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Petén,False
+top20|covid_in|pca_yes|KMeans|k5,20,True,True,KMeans,5,2,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|KMeans|k5,20,True,True,KMeans,5,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top20|covid_in|pca_yes|KMeans|k5,20,True,True,KMeans,5,4,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top20|covid_in|pca_yes|KMeans|k5,20,True,True,KMeans,5,5,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,1,4,7;12;14;16,Sololá; San Marcos; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,2,4,13;15;20;21,Huehuetenango; Baja Verapaz; Chiquimula; Jalapa,False
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,3,3,2;19;22,El Progreso; Zacapa; Jutiapa,False
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,4,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,6,1,8,Totonicapán,True
+top20|covid_in|pca_yes|Ward|k2,20,True,True,Ward,2,1,14,1;2;3;4;5;6;9;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Quetzaltenango; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|Ward|k2,20,True,True,Ward,2,2,8,7;8;10;11;12;13;14;16,Sololá; Totonicapán; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|Ward|k3,20,True,True,Ward,3,1,8,7;8;10;11;12;13;14;16,Sololá; Totonicapán; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|Ward|k3,20,True,True,Ward,3,2,9,2;6;15;17;18;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|Ward|k3,20,True,True,Ward,3,3,5,1;3;4;5;9,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Quetzaltenango,False
+top20|covid_in|pca_yes|Ward|k4,20,True,True,Ward,4,1,3,8;10;11,Totonicapán; Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_yes|Ward|k4,20,True,True,Ward,4,2,9,2;6;15;17;18;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|Ward|k4,20,True,True,Ward,4,3,5,1;3;4;5;9,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Quetzaltenango,False
+top20|covid_in|pca_yes|Ward|k4,20,True,True,Ward,4,4,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|Ward|k5,20,True,True,Ward,5,1,9,2;6;15;17;18;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_in|pca_yes|Ward|k5,20,True,True,Ward,5,2,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|Ward|k5,20,True,True,Ward,5,3,5,1;3;4;5;9,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Quetzaltenango,False
+top20|covid_in|pca_yes|Ward|k5,20,True,True,Ward,5,4,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_yes|Ward|k5,20,True,True,Ward,5,5,1,8,Totonicapán,True
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,1,5,1;3;4;5;9,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Quetzaltenango,False
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,2,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,3,5,2;15;17;19;22,El Progreso; Baja Verapaz; Petén; Zacapa; Jutiapa,False
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,5,1,8,Totonicapán,True
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,6,4,6;18;20;21,Santa Rosa; Izabal; Chiquimula; Jalapa,False
+top20|covid_out|pca_no|KMeans|k2,20,False,False,KMeans,2,1,12,1;3;4;5;7;8;9;10;11;12;14;16,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|KMeans|k2,20,False,False,KMeans,2,2,10,2;6;13;15;17;18;19;20;21;22,El Progreso; Santa Rosa; Huehuetenango; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|KMeans|k3,20,False,False,KMeans,3,1,7,2;13;15;19;20;21;22,El Progreso; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|KMeans|k3,20,False,False,KMeans,3,2,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_no|KMeans|k3,20,False,False,KMeans,3,3,8,3;4;7;8;9;12;14;16,Sacatepéquez; Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|KMeans|k4,20,False,False,KMeans,4,1,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_no|KMeans|k4,20,False,False,KMeans,4,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|KMeans|k4,20,False,False,KMeans,4,3,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|KMeans|k4,20,False,False,KMeans,4,4,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_no|KMeans|k5,20,False,False,KMeans,5,1,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top20|covid_out|pca_no|KMeans|k5,20,False,False,KMeans,5,2,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|KMeans|k5,20,False,False,KMeans,5,3,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_no|KMeans|k5,20,False,False,KMeans,5,4,8,2;6;15;17;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|KMeans|k5,20,False,False,KMeans,5,5,1,8,Totonicapán,True
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,1,7,2;15;17;19;20;21;22,El Progreso; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,2,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,3,1,8,Totonicapán,True
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,6,4,1;5;6;18,Guatemala; Escuintla; Santa Rosa; Izabal,False
+top20|covid_out|pca_no|Ward|k2,20,False,False,Ward,2,1,16,1;3;4;5;6;7;8;9;10;11;12;13;14;16;17;18,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Petén; Izabal,False
+top20|covid_out|pca_no|Ward|k2,20,False,False,Ward,2,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|Ward|k3,20,False,False,Ward,3,1,9,3;4;7;8;9;12;13;14;16,Sacatepéquez; Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|Ward|k3,20,False,False,Ward,3,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|Ward|k3,20,False,False,Ward,3,3,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_no|Ward|k4,20,False,False,Ward,4,1,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|Ward|k4,20,False,False,Ward,4,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|Ward|k4,20,False,False,Ward,4,3,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_no|Ward|k4,20,False,False,Ward,4,4,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_no|Ward|k5,20,False,False,Ward,5,1,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_no|Ward|k5,20,False,False,Ward,5,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|Ward|k5,20,False,False,Ward,5,3,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|Ward|k5,20,False,False,Ward,5,4,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_no|Ward|k5,20,False,False,Ward,5,5,1,8,Totonicapán,True
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,1,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,3,5,1;5;6;17;18,Guatemala; Escuintla; Santa Rosa; Petén; Izabal,False
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,4,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,5,1,8,Totonicapán,True
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,6,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_out|pca_yes|KMeans|k2,20,False,True,KMeans,2,1,12,1;3;4;5;7;8;9;10;11;12;14;16,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|KMeans|k2,20,False,True,KMeans,2,2,10,2;6;13;15;17;18;19;20;21;22,El Progreso; Santa Rosa; Huehuetenango; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|KMeans|k3,20,False,True,KMeans,3,1,7,2;13;15;19;20;21;22,El Progreso; Huehuetenango; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|KMeans|k3,20,False,True,KMeans,3,2,8,3;4;7;8;9;12;14;16,Sacatepéquez; Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|KMeans|k3,20,False,True,KMeans,3,3,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_yes|KMeans|k4,20,False,True,KMeans,4,1,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_yes|KMeans|k4,20,False,True,KMeans,4,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|KMeans|k4,20,False,True,KMeans,4,3,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|KMeans|k4,20,False,True,KMeans,4,4,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_yes|KMeans|k5,20,False,True,KMeans,5,1,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|KMeans|k5,20,False,True,KMeans,5,2,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_yes|KMeans|k5,20,False,True,KMeans,5,3,6,1;5;10;11;17;18,Guatemala; Escuintla; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_yes|KMeans|k5,20,False,True,KMeans,5,4,1,8,Totonicapán,True
+top20|covid_out|pca_yes|KMeans|k5,20,False,True,KMeans,5,5,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,1,7,2;15;17;19;20;21;22,El Progreso; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,2,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,3,1,8,Totonicapán,True
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,6,4,1;5;6;18,Guatemala; Escuintla; Santa Rosa; Izabal,False
+top20|covid_out|pca_yes|Ward|k2,20,False,True,Ward,2,1,16,1;3;4;5;6;7;8;9;10;11;12;13;14;16;17;18,Guatemala; Sacatepéquez; Chimaltenango; Escuintla; Santa Rosa; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Petén; Izabal,False
+top20|covid_out|pca_yes|Ward|k2,20,False,True,Ward,2,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|Ward|k3,20,False,True,Ward,3,1,9,3;4;7;8;9;12;13;14;16,Sacatepéquez; Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|Ward|k3,20,False,True,Ward,3,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|Ward|k3,20,False,True,Ward,3,3,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_yes|Ward|k4,20,False,True,Ward,4,1,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|Ward|k4,20,False,True,Ward,4,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|Ward|k4,20,False,True,Ward,4,3,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_yes|Ward|k4,20,False,True,Ward,4,4,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_yes|Ward|k5,20,False,True,Ward,5,1,7,1;5;6;10;11;17;18,Guatemala; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal,False
+top20|covid_out|pca_yes|Ward|k5,20,False,True,Ward,5,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|Ward|k5,20,False,True,Ward,5,3,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|Ward|k5,20,False,True,Ward,5,4,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_yes|Ward|k5,20,False,True,Ward,5,5,1,8,Totonicapán,True
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,1,5,7;12;13;14;16,Sololá; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,2,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,3,5,1;5;6;17;18,Guatemala; Escuintla; Santa Rosa; Petén; Izabal,False
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,4,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,5,1,8,Totonicapán,True
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,6,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_in|pca_no|KMeans|k2,30,True,False,KMeans,2,1,11,1;2;3;5;6;15;17;18;19;20;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_no|KMeans|k2,30,True,False,KMeans,2,2,11,4;7;8;9;10;11;12;13;14;16;21,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Jalapa,False
+top30|covid_in|pca_no|KMeans|k3,30,True,False,KMeans,3,1,7,4;9;12;13;15;16;20,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango; Baja Verapaz; Alta Verapaz; Chiquimula,False
+top30|covid_in|pca_no|KMeans|k3,30,True,False,KMeans,3,2,6,7;8;10;11;14;21,Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Jalapa,False
+top30|covid_in|pca_no|KMeans|k3,30,True,False,KMeans,3,3,9,1;2;3;5;6;17;18;19;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal; Zacapa; Jutiapa,False
+top30|covid_in|pca_no|KMeans|k4,30,True,False,KMeans,4,1,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_no|KMeans|k4,30,True,False,KMeans,4,2,4,8;10;11;14,Totonicapán; Suchitepequez; Retalhuleu; Quiché,False
+top30|covid_in|pca_no|KMeans|k4,30,True,False,KMeans,4,3,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_no|KMeans|k4,30,True,False,KMeans,4,4,6,4;7;9;12;13;16,Chimaltenango; Sololá; Quetzaltenango; San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_in|pca_no|KMeans|k5,30,True,False,KMeans,5,1,5,1;3;4;9;17,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; Petén,False
+top30|covid_in|pca_no|KMeans|k5,30,True,False,KMeans,5,2,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_no|KMeans|k5,30,True,False,KMeans,5,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_in|pca_no|KMeans|k5,30,True,False,KMeans,5,4,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_in|pca_no|KMeans|k5,30,True,False,KMeans,5,5,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top30|covid_in|pca_no|KMeans|k6,30,True,False,KMeans,6,1,4,1;5;17;18,Guatemala; Escuintla; Petén; Izabal,False
+top30|covid_in|pca_no|KMeans|k6,30,True,False,KMeans,6,2,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_in|pca_no|KMeans|k6,30,True,False,KMeans,6,3,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top30|covid_in|pca_no|KMeans|k6,30,True,False,KMeans,6,4,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_no|KMeans|k6,30,True,False,KMeans,6,5,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top30|covid_in|pca_no|KMeans|k6,30,True,False,KMeans,6,6,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_in|pca_no|Ward|k2,30,True,False,Ward,2,1,14,1;2;3;5;6;10;11;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_no|Ward|k2,30,True,False,Ward,2,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_no|Ward|k3,30,True,False,Ward,3,1,9,1;3;5;6;10;11;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal; Jalapa,False
+top30|covid_in|pca_no|Ward|k3,30,True,False,Ward,3,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_no|Ward|k3,30,True,False,Ward,3,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_no|Ward|k4,30,True,False,Ward,4,1,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_no|Ward|k4,30,True,False,Ward,4,2,3,10;11;21,Suchitepequez; Retalhuleu; Jalapa,False
+top30|covid_in|pca_no|Ward|k4,30,True,False,Ward,4,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_no|Ward|k4,30,True,False,Ward,4,4,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_no|Ward|k5,30,True,False,Ward,5,1,3,10;11;21,Suchitepequez; Retalhuleu; Jalapa,False
+top30|covid_in|pca_no|Ward|k5,30,True,False,Ward,5,2,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_in|pca_no|Ward|k5,30,True,False,Ward,5,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_no|Ward|k5,30,True,False,Ward,5,4,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_no|Ward|k5,30,True,False,Ward,5,5,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,1,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,2,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,5,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,6,1,21,Jalapa,True
+top30|covid_in|pca_yes|KMeans|k2,30,True,True,KMeans,2,1,11,1;2;3;5;6;15;17;18;19;20;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_yes|KMeans|k2,30,True,True,KMeans,2,2,11,4;7;8;9;10;11;12;13;14;16;21,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz; Jalapa,False
+top30|covid_in|pca_yes|KMeans|k3,30,True,True,KMeans,3,1,10,1;2;3;6;15;17;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_yes|KMeans|k3,30,True,True,KMeans,3,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|KMeans|k3,30,True,True,KMeans,3,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_in|pca_yes|KMeans|k4,30,True,True,KMeans,4,1,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_yes|KMeans|k4,30,True,True,KMeans,4,2,4,8;10;11;14,Totonicapán; Suchitepequez; Retalhuleu; Quiché,False
+top30|covid_in|pca_yes|KMeans|k4,30,True,True,KMeans,4,3,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_yes|KMeans|k4,30,True,True,KMeans,4,4,6,4;7;9;12;13;16,Chimaltenango; Sololá; Quetzaltenango; San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_in|pca_yes|KMeans|k5,30,True,True,KMeans,5,1,2,17;21,Petén; Jalapa,False
+top30|covid_in|pca_yes|KMeans|k5,30,True,True,KMeans,5,2,6,7;8;12;13;14;16,Sololá; Totonicapán; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|KMeans|k5,30,True,True,KMeans,5,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_in|pca_yes|KMeans|k5,30,True,True,KMeans,5,4,4,1;3;4;9,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top30|covid_in|pca_yes|KMeans|k5,30,True,True,KMeans,5,5,6,2;6;15;19;20;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_yes|KMeans|k6,30,True,True,KMeans,6,1,4,1;5;17;18,Guatemala; Escuintla; Petén; Izabal,False
+top30|covid_in|pca_yes|KMeans|k6,30,True,True,KMeans,6,2,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_in|pca_yes|KMeans|k6,30,True,True,KMeans,6,3,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top30|covid_in|pca_yes|KMeans|k6,30,True,True,KMeans,6,4,7,2;6;15;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_yes|KMeans|k6,30,True,True,KMeans,6,5,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top30|covid_in|pca_yes|KMeans|k6,30,True,True,KMeans,6,6,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_in|pca_yes|Ward|k2,30,True,True,Ward,2,1,14,1;2;3;5;6;10;11;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_in|pca_yes|Ward|k2,30,True,True,Ward,2,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|Ward|k3,30,True,True,Ward,3,1,9,1;3;5;6;10;11;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal; Jalapa,False
+top30|covid_in|pca_yes|Ward|k3,30,True,True,Ward,3,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|Ward|k3,30,True,True,Ward,3,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_yes|Ward|k4,30,True,True,Ward,4,1,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|Ward|k4,30,True,True,Ward,4,2,3,10;11;21,Suchitepequez; Retalhuleu; Jalapa,False
+top30|covid_in|pca_yes|Ward|k4,30,True,True,Ward,4,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_yes|Ward|k4,30,True,True,Ward,4,4,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_yes|Ward|k5,30,True,True,Ward,5,1,3,10;11;21,Suchitepequez; Retalhuleu; Jalapa,False
+top30|covid_in|pca_yes|Ward|k5,30,True,True,Ward,5,2,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|Ward|k5,30,True,True,Ward,5,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_yes|Ward|k5,30,True,True,Ward,5,4,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_yes|Ward|k5,30,True,True,Ward,5,5,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,1,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,2,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,5,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,6,1,21,Jalapa,True
+top30|covid_out|pca_no|KMeans|k2,30,False,False,KMeans,2,1,12,1;2;3;5;6;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_no|KMeans|k2,30,False,False,KMeans,2,2,10,4;7;8;9;10;11;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|KMeans|k3,30,False,False,KMeans,3,1,10,1;2;3;6;15;17;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_no|KMeans|k3,30,False,False,KMeans,3,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|KMeans|k3,30,False,False,KMeans,3,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_out|pca_no|KMeans|k4,30,False,False,KMeans,4,1,6,1;3;5;6;17;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal,False
+top30|covid_out|pca_no|KMeans|k4,30,False,False,KMeans,4,2,4,8;10;11;14,Totonicapán; Suchitepequez; Retalhuleu; Quiché,False
+top30|covid_out|pca_no|KMeans|k4,30,False,False,KMeans,4,3,6,2;15;19;20;21;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_no|KMeans|k4,30,False,False,KMeans,4,4,6,4;7;9;12;13;16,Chimaltenango; Sololá; Quetzaltenango; San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_out|pca_no|KMeans|k5,30,False,False,KMeans,5,1,4,8;10;11;14,Totonicapán; Suchitepequez; Retalhuleu; Quiché,False
+top30|covid_out|pca_no|KMeans|k5,30,False,False,KMeans,5,2,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_no|KMeans|k5,30,False,False,KMeans,5,3,6,1;5;6;17;18;21,Guatemala; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_no|KMeans|k5,30,False,False,KMeans,5,4,4,3;4;7;9,Sacatepéquez; Chimaltenango; Sololá; Quetzaltenango,False
+top30|covid_out|pca_no|KMeans|k5,30,False,False,KMeans,5,5,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_out|pca_no|KMeans|k6,30,False,False,KMeans,6,1,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_out|pca_no|KMeans|k6,30,False,False,KMeans,6,2,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_no|KMeans|k6,30,False,False,KMeans,6,3,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top30|covid_out|pca_no|KMeans|k6,30,False,False,KMeans,6,4,4,1;6;17;21,Guatemala; Santa Rosa; Petén; Jalapa,False
+top30|covid_out|pca_no|KMeans|k6,30,False,False,KMeans,6,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top30|covid_out|pca_no|KMeans|k6,30,False,False,KMeans,6,6,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_out|pca_no|Ward|k2,30,False,False,Ward,2,1,14,1;2;3;5;6;10;11;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_no|Ward|k2,30,False,False,Ward,2,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|Ward|k3,30,False,False,Ward,3,1,9,1;3;5;6;10;11;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Suchitepequez; Retalhuleu; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_no|Ward|k3,30,False,False,Ward,3,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|Ward|k3,30,False,False,Ward,3,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_no|Ward|k4,30,False,False,Ward,4,1,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|Ward|k4,30,False,False,Ward,4,2,7,1;3;5;6;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_no|Ward|k4,30,False,False,Ward,4,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_no|Ward|k4,30,False,False,Ward,4,4,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_out|pca_no|Ward|k5,30,False,False,Ward,5,1,7,1;3;5;6;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_no|Ward|k5,30,False,False,Ward,5,2,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|Ward|k5,30,False,False,Ward,5,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_no|Ward|k5,30,False,False,Ward,5,4,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_out|pca_no|Ward|k5,30,False,False,Ward,5,5,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_no|Ward|k6,30,False,False,Ward,6,1,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_out|pca_no|Ward|k6,30,False,False,Ward,6,2,5,1;3;5;6;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Izabal,False
+top30|covid_out|pca_no|Ward|k6,30,False,False,Ward,6,3,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_no|Ward|k6,30,False,False,Ward,6,4,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_out|pca_no|Ward|k6,30,False,False,Ward,6,5,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_no|Ward|k6,30,False,False,Ward,6,6,2,17;21,Petén; Jalapa,False
+top30|covid_out|pca_yes|KMeans|k2,30,False,True,KMeans,2,1,12,1;2;3;5;6;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_yes|KMeans|k2,30,False,True,KMeans,2,2,10,4;7;8;9;10;11;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|KMeans|k3,30,False,True,KMeans,3,1,10,1;2;3;6;15;17;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_yes|KMeans|k3,30,False,True,KMeans,3,2,8,4;7;8;9;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|KMeans|k3,30,False,True,KMeans,3,3,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_out|pca_yes|KMeans|k4,30,False,True,KMeans,4,1,4,5;10;11;18,Escuintla; Suchitepequez; Retalhuleu; Izabal,False
+top30|covid_out|pca_yes|KMeans|k4,30,False,True,KMeans,4,2,8,2;6;15;17;19;20;21;22,El Progreso; Santa Rosa; Baja Verapaz; Petén; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_yes|KMeans|k4,30,False,True,KMeans,4,3,6,1;3;4;9;12;13,Guatemala; Sacatepéquez; Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_yes|KMeans|k4,30,False,True,KMeans,4,4,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|KMeans|k5,30,False,True,KMeans,5,1,4,8;10;11;14,Totonicapán; Suchitepequez; Retalhuleu; Quiché,False
+top30|covid_out|pca_yes|KMeans|k5,30,False,True,KMeans,5,2,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_yes|KMeans|k5,30,False,True,KMeans,5,3,6,1;5;6;17;18;21,Guatemala; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_yes|KMeans|k5,30,False,True,KMeans,5,4,4,3;4;7;9,Sacatepéquez; Chimaltenango; Sololá; Quetzaltenango,False
+top30|covid_out|pca_yes|KMeans|k5,30,False,True,KMeans,5,5,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_out|pca_yes|KMeans|k6,30,False,True,KMeans,6,1,3,12;13;16,San Marcos; Huehuetenango; Alta Verapaz,False
+top30|covid_out|pca_yes|KMeans|k6,30,False,True,KMeans,6,2,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_yes|KMeans|k6,30,False,True,KMeans,6,3,3,7;8;14,Sololá; Totonicapán; Quiché,False
+top30|covid_out|pca_yes|KMeans|k6,30,False,True,KMeans,6,4,6,1;5;6;17;18;21,Guatemala; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_yes|KMeans|k6,30,False,True,KMeans,6,5,3,3;4;9,Sacatepéquez; Chimaltenango; Quetzaltenango,False
+top30|covid_out|pca_yes|KMeans|k6,30,False,True,KMeans,6,6,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_out|pca_yes|Ward|k2,30,False,True,Ward,2,1,10,4;7;8;9;10;11;12;13;14;16,Chimaltenango; Sololá; Totonicapán; Quetzaltenango; Suchitepequez; Retalhuleu; San Marcos; Huehuetenango; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|Ward|k2,30,False,True,Ward,2,2,12,1;2;3;5;6;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_yes|Ward|k3,30,False,True,Ward,3,1,12,1;2;3;5;6;15;17;18;19;20;21;22,Guatemala; El Progreso; Sacatepéquez; Escuintla; Santa Rosa; Baja Verapaz; Petén; Izabal; Zacapa; Chiquimula; Jalapa; Jutiapa,False
+top30|covid_out|pca_yes|Ward|k3,30,False,True,Ward,3,2,6,7;8;10;11;14;16,Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|Ward|k3,30,False,True,Ward,3,3,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_yes|Ward|k4,30,False,True,Ward,4,1,6,7;8;10;11;14;16,Sololá; Totonicapán; Suchitepequez; Retalhuleu; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|Ward|k4,30,False,True,Ward,4,2,7,1;3;5;6;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_yes|Ward|k4,30,False,True,Ward,4,3,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_yes|Ward|k4,30,False,True,Ward,4,4,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_yes|Ward|k5,30,False,True,Ward,5,1,7,1;3;5;6;17;18;21,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Petén; Izabal; Jalapa,False
+top30|covid_out|pca_yes|Ward|k5,30,False,True,Ward,5,2,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|Ward|k5,30,False,True,Ward,5,3,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_yes|Ward|k5,30,False,True,Ward,5,4,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_yes|Ward|k5,30,False,True,Ward,5,5,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_out|pca_yes|Ward|k6,30,False,True,Ward,6,1,4,7;8;14;16,Sololá; Totonicapán; Quiché; Alta Verapaz,False
+top30|covid_out|pca_yes|Ward|k6,30,False,True,Ward,6,2,5,1;3;5;6;18,Guatemala; Sacatepéquez; Escuintla; Santa Rosa; Izabal,False
+top30|covid_out|pca_yes|Ward|k6,30,False,True,Ward,6,3,4,4;9;12;13,Chimaltenango; Quetzaltenango; San Marcos; Huehuetenango,False
+top30|covid_out|pca_yes|Ward|k6,30,False,True,Ward,6,4,5,2;15;19;20;22,El Progreso; Baja Verapaz; Zacapa; Chiquimula; Jutiapa,False
+top30|covid_out|pca_yes|Ward|k6,30,False,True,Ward,6,5,2,10;11,Suchitepequez; Retalhuleu,False
+top30|covid_out|pca_yes|Ward|k6,30,False,True,Ward,6,6,2,17;21,Petén; Jalapa,False
