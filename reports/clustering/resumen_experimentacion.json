@@ -1,0 +1,108 @@
+{
+  "registros_departamentos_1_22": 1226152,
+  "categorias_generalizadas": 1144,
+  "categorias_elegibles": 893,
+  "categorias_excluidas": 251,
+  "exclusion_rule": "Se excluyen etiquetas con al menos un grupo epidemiológico Causas Externas o Signos y Causas Mal Definidas.",
+  "covid_labels": [
+    "COVID-19"
+  ],
+  "departments": 22,
+  "department_denominators": {
+    "1": 312967,
+    "2": 17327,
+    "3": 28360,
+    "4": 46654,
+    "5": 71787,
+    "6": 35139,
+    "7": 29883,
+    "8": 38614,
+    "9": 71180,
+    "10": 49151,
+    "11": 29359,
+    "12": 77654,
+    "13": 68353,
+    "14": 63155,
+    "15": 21241,
+    "16": 72419,
+    "17": 32398,
+    "18": 33363,
+    "19": 23951,
+    "20": 32738,
+    "21": 26919,
+    "22": 43540
+  },
+  "denominator": "Total de defunciones registradas de residentes del departamento; incluye categorías excluidas del numerador.",
+  "feature_scale": "Proporciones 0–1; StandardScaler aplicado por matriz/variante antes del clustering.",
+  "pca": "PCA conserva 95% de varianza explicada; comparación contra características estandarizadas sin PCA.",
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "kmeans": {
+    "random_state": 42,
+    "n_init": 50
+  },
+  "hierarchical": {
+    "linkage": "Ward",
+    "metric": "euclidean"
+  },
+  "reference_visualization": "Ward k=3, Top20, COVID incluido, sin PCA. Solo para visualizar; no es modelo ganador.",
+  "experimentos_evaluados": 120,
+  "asignaciones": 2640,
+  "perfiles": 9600,
+  "matrices_22_departamentos": true,
+  "referencia_visual": "top20|covid_in|pca_no|Ward|k3",
+  "metrics_range": {
+    "silhouette": [
+      0.11397643095174569,
+      0.20409903913504637
+    ],
+    "davies_bouldin": [
+      1.0619182289162588,
+      2.0188645220394448
+    ],
+    "calinski_harabasz": [
+      3.727408814237353,
+      6.20711983953546
+    ]
+  },
+  "cluster_unitarios_total_configuraciones": 19,
+  "aviso": "No se selecciona modelo ganador automáticamente. Las métricas son criterios complementarios; evaluar estabilidad, tamaños, perfiles, sensibilidad COVID-19 y fundamento epidemiológico.",
+  "outputs": [
+    "reports/clustering/asignaciones_departamentales.csv",
+    "reports/clustering/categorias_excluidas_modelo_principal.csv",
+    "reports/clustering/clusters_unitarios.csv",
+    "reports/clustering/configuracion_experimentos.json",
+    "reports/clustering/figuras/dendrograma_ward_top20.png",
+    "reports/clustering/figuras/dendrograma_ward_top20.svg",
+    "reports/clustering/figuras/heatmap_enfermedades_departamento_top20.png",
+    "reports/clustering/figuras/heatmap_enfermedades_departamento_top20.svg",
+    "reports/clustering/figuras/mapa_guatemala_clusters_ward_top20_k3.png",
+    "reports/clustering/figuras/mapa_guatemala_clusters_ward_top20_k3.svg",
+    "reports/clustering/figuras/metricas_calinski_harabasz.png",
+    "reports/clustering/figuras/metricas_calinski_harabasz.svg",
+    "reports/clustering/figuras/metricas_davies_bouldin.png",
+    "reports/clustering/figuras/metricas_davies_bouldin.svg",
+    "reports/clustering/figuras/metricas_silhouette.png",
+    "reports/clustering/figuras/metricas_silhouette.svg",
+    "reports/clustering/figuras/perfil_enfermedades_clusters_ward_top20_k3.png",
+    "reports/clustering/figuras/perfil_enfermedades_clusters_ward_top20_k3.svg",
+    "reports/clustering/figuras/scatter_pca_ward_top20_k3.png",
+    "reports/clustering/figuras/scatter_pca_ward_top20_k3.svg",
+    "reports/clustering/matriz_top10_covid_excluido.csv",
+    "reports/clustering/matriz_top10_covid_incluido.csv",
+    "reports/clustering/matriz_top20_covid_excluido.csv",
+    "reports/clustering/matriz_top20_covid_incluido.csv",
+    "reports/clustering/matriz_top30_covid_excluido.csv",
+    "reports/clustering/matriz_top30_covid_incluido.csv",
+    "reports/clustering/metricas_experimentos.csv",
+    "reports/clustering/perfiles_clusters.csv",
+    "reports/clustering/resumen_experimentacion.json",
+    "reports/clustering/tamano_clusters_departamentales.csv",
+    "reports/clustering/top5_causas_distintivas_por_cluster.csv"
+  ]
+}

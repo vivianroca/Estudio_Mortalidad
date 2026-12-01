@@ -1,0 +1,4 @@
+# Dependencias adicionales al requirements.txt principal para clusterizacion.
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
