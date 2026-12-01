@@ -218,6 +218,8 @@ display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa de Guatemala color
 
 La tabla muestra las cinco causas con mayor diferencia positiva entre la proporción media del cluster y la proporción media de los 22 departamentos. Describe composición relativa; no significa mayor incidencia o riesgo.
 
+La gráfica compara, para cada una de esas enfermedades, el promedio del cluster con el promedio departamental general. Los colores identifican los clusters y el gris representa el promedio general; los tres paneles comparten la misma escala porcentual.
+
 ```{python}
 #| label: perfiles
 ref_profiles = top_profiles[top_profiles.experimento.eq(summary["referencia_visual"])].copy()
