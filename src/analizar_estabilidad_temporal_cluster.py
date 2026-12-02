@@ -39,6 +39,22 @@ PERIODS = {
 PERIOD_ORDER = list(PERIODS)
 CLUSTERS = (1, 2, 3)
 CLUSTER_COLORS = {1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c"}
+PROFILE_NAMES = {
+    1: "Digestivo–hepático",
+    2: "Cerebrovascular",
+    3: "Hepático–cardíaco",
+}
+PROFILE_SHORT = {1: "D–H", 2: "C–V", 3: "H–C"}
+PROFILE_DETAILS = {
+    1: "Otras gastroenteritis y colitis; fibrosis y cirrosis del hígado.",
+    2: "Accidente vascular encefálico; tumor maligno del estómago.",
+    3: "Enfermedad alcohólica del hígado; cirrosis; insuficiencia cardíaca.",
+}
+DISPLAY_PERIODS = {
+    PERIOD_ORDER[0]: "Prepandemia (2009–2019)",
+    PERIOD_ORDER[1]: "Pandemia (2020–2021)",
+    PERIOD_ORDER[2]: "Postpandemia (2022–2024)",
+}
 WHITE = "#ffffff"
 plt.rcParams.update({"figure.facecolor": WHITE, "axes.facecolor": WHITE,
                      "font.family": "DejaVu Sans", "svg.fonttype": "none", "font.size": 9})
@@ -145,8 +161,9 @@ def align_labels(labels: dict[str, pd.Series], matrices: dict[str, pd.DataFrame]
     return aligned, mappings
 
 
-def make_map(period: str, labels: pd.Series, geo: dict, departments: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(figsize=(8.0, 8.5))
+def render_map(period: str, labels: pd.Series, geo: dict) -> None:
+    fig, ax = plt.subplots(figsize=(12.5, 9.5))
+    ax.set_position([.025, .06, .59, .84])
     patches, colors = [], []
     for feature in geo["features"]:
         code = int(feature["properties"]["depto_res"])
@@ -166,13 +183,24 @@ def make_map(period: str, labels: pd.Series, geo: dict, departments: pd.DataFram
         ax.text(center[0], center[1], str(code), ha="center", va="center", fontsize=8,
                 fontweight="bold", color="#111827",
                 bbox={"boxstyle": "circle,pad=.18", "fc": "white", "ec": "#ffffff", "alpha": .9})
-    handles = [Patch(facecolor=CLUSTER_COLORS[c], label=f"Cluster {c}") for c in CLUSTERS]
-    ax.legend(handles=handles, loc="lower left", frameon=True, ncol=3)
-    ax.set_title(f"Asignación departamental · {period}\nWard, Top 20, k=3; etiquetas alineadas a prepandemia",
-                 fontsize=12, fontweight="bold", pad=12)
+    handles = [Patch(facecolor=CLUSTER_COLORS[c],
+                     label=f"{PROFILE_NAMES[c]} (C{c})\n{PROFILE_DETAILS[c]}") for c in CLUSTERS]
+    fig.legend(handles=handles, title="Perfiles y causas distintivas", loc="center left",
+               bbox_to_anchor=(.64, .53), frameon=True, fontsize=9, title_fontsize=10,
+               labelspacing=1.4, handlelength=1.4)
+    display_period = DISPLAY_PERIODS[period]
+    fig.suptitle(f"Perfiles departamentales · {display_period}\nWard · Top 20 · k=3",
+                 fontsize=15, fontweight="bold", y=.97)
+    fig.text(.64, .14, "Cada color representa el perfil asignado.\n\nLas etiquetas numéricas son códigos\ndepartamentales (depto_res 1–22).\n\nSe muestran proporciones de defunciones\nregistradas; no son tasas poblacionales.",
+             ha="left", va="bottom", fontsize=9, color="#374151")
     ax.axis("off")
+    fig.subplots_adjust(top=.88)
     name = {PERIOD_ORDER[0]: "prepandemia", PERIOD_ORDER[1]: "pandemia", PERIOD_ORDER[2]: "pospandemia"}[period]
     export_figure(fig, f"mapa_cluster_{name}")
+
+
+def make_map(period: str, labels: pd.Series, geo: dict, departments: pd.DataFrame) -> None:
+    render_map(period, labels, geo)
 
 
 def make_sankey(labels: dict[str, pd.Series]) -> None:
@@ -191,10 +219,10 @@ def make_sankey(labels: dict[str, pd.Series]) -> None:
             ax.add_patch(plt.Rectangle((x_positions[pi], y_bottom), node_width, height,
                                        facecolor=CLUSTER_COLORS[cluster], edgecolor=WHITE, linewidth=1.2, zorder=4))
             ax.text(x_positions[pi] + node_width / 2, (y_top + y_bottom) / 2,
-                    f"C{cluster}\nn={int(sizes.loc[cluster])}", ha="center", va="center",
+                    f"{PROFILE_SHORT[cluster]}\nC{cluster} · n={int(sizes.loc[cluster])}", ha="center", va="center",
                     color="white", fontsize=9, fontweight="bold", zorder=5)
             top = y_bottom - gap
-        ax.text(x_positions[pi] + node_width / 2, 1.035, period, ha="center", va="bottom",
+        ax.text(x_positions[pi] + node_width / 2, 1.035, DISPLAY_PERIODS[period], ha="center", va="bottom",
                 fontsize=10, fontweight="bold", wrap=True)
 
     for pi in (0, 1):
@@ -227,8 +255,13 @@ def make_sankey(labels: dict[str, pd.Series]) -> None:
                 ax.add_patch(PathPatch(MplPath(vertices, codes), facecolor=CLUSTER_COLORS[src],
                                        edgecolor="none", alpha=.32, zorder=2))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1.16); ax.axis("off")
-    ax.set_title("Transición de departamentos entre clusters por período\nEtiquetas alineadas mediante similitud de perfiles",
+    ax.set_title("Transición de departamentos entre perfiles\nEtiquetas alineadas por similitud con el perfil prepandémico",
                  fontsize=14, fontweight="bold", pad=14)
+    handles = [Patch(facecolor=CLUSTER_COLORS[c],
+                     label=f"{PROFILE_NAMES[c]} (C{c})") for c in CLUSTERS]
+    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, -.08),
+              frameon=False, ncol=3, fontsize=9)
+    fig.subplots_adjust(bottom=.16)
     export_figure(fig, "sankey_transicion_clusters")
 
 
@@ -239,25 +272,38 @@ def make_stability_heatmap(labels: dict[str, pd.Series], departments: pd.DataFra
     table["estado"] = np.where(table[PERIOD_ORDER].nunique(axis=1).eq(1), "Estable", "Cambió")
     table.to_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig", index_label="depto_res")
 
-    fig, ax = plt.subplots(figsize=(10, 11))
+    render_stability_heatmap(table)
+    return table
+
+
+def render_stability_heatmap(table: pd.DataFrame) -> None:
+    fig, ax = plt.subplots(figsize=(16, 10.5))
     from matplotlib.colors import ListedColormap, BoundaryNorm
     cmap = ListedColormap([CLUSTER_COLORS[1], CLUSTER_COLORS[2], CLUSTER_COLORS[3]])
     values = table[PERIOD_ORDER].to_numpy(dtype=int) - 1
     ax.imshow(values, aspect="auto", cmap=cmap, norm=BoundaryNorm([-.5, .5, 1.5, 2.5], cmap.N))
-    ax.set_xticks(range(3), ["Prepandemia\n2009–2019", "Pandemia\n2020–2021", "Pospandemia\n2022–2024"])
+    ax.set_xticks(range(3), [DISPLAY_PERIODS[p] for p in PERIOD_ORDER])
     ax.set_yticks(range(22), [f"{code:02d} · {name}" for code, name in zip(table.index, table.departamento_merge)])
     ax.tick_params(axis="y", labelsize=9); ax.tick_params(axis="x", labelsize=10)
     for row in range(22):
         for col in range(3):
-            ax.text(col, row, f"C{values[row, col] + 1}", ha="center", va="center",
-                    color="white", fontsize=9, fontweight="bold")
-    ax.set_title("Estabilidad de las asignaciones por departamento", fontsize=14, fontweight="bold", pad=14)
-    ax.set_xlabel("Período de registro")
+            cluster = int(values[row, col] + 1)
+            ax.text(col, row, f"{PROFILE_SHORT[cluster]} (C{cluster})", ha="center", va="center",
+                    color="white", fontsize=8, fontweight="bold")
+    ax.set_title("Perfil asignado a cada departamento por período", fontsize=15, fontweight="bold", pad=16)
+    ax.set_xlabel("Período de registro · misma paleta en mapas y transiciones", labelpad=10)
     ax.set_xticks(np.arange(-.5, 3, 1), minor=True); ax.set_yticks(np.arange(-.5, 22, 1), minor=True)
     ax.grid(which="minor", color="white", linewidth=2); ax.tick_params(which="minor", bottom=False, left=False)
     for spine in ax.spines.values(): spine.set_visible(False)
+    handles = [Patch(facecolor=CLUSTER_COLORS[c],
+                     label=f"{PROFILE_NAMES[c]} (C{c}): {PROFILE_DETAILS[c]}") for c in CLUSTERS]
+    fig.legend(handles=handles, title="Lectura de perfiles (descripción basada en causas distintivas)",
+               loc="center left", bbox_to_anchor=(.77, .5), frameon=True,
+               fontsize=8.5, title_fontsize=9.5, labelspacing=1.5, handlelength=1.3)
+    ax.set_position([.27, .12, .46, .76])
+    fig.text(.77, .11, "Las etiquetas C1–C3 se alinean\ncon la solución prepandémica.\n\nD–H = digestivo–hepático\nC–V = cerebrovascular\nH–C = hepático–cardíaco", fontsize=8.5,
+             color="#374151", ha="left", va="bottom")
     export_figure(fig, "heatmap_estabilidad_departamental")
-    return table
 
 
 def make_profile_heatmap(matrices: dict[str, pd.DataFrame], labels: dict[str, pd.Series]) -> pd.DataFrame:
@@ -267,7 +313,7 @@ def make_profile_heatmap(matrices: dict[str, pd.DataFrame], labels: dict[str, pd
             members = labels[period].index[labels[period].eq(cluster)]
             avg = matrices[period].loc[members].mean(axis=0) * 100
             rows.append(avg)
-            row_names.append(f"{period.split(' ')[0]} · Cluster {cluster} (n={len(members)})")
+            row_names.append(f"{period.split(' ')[0]} · {PROFILE_NAMES[cluster]} (C{cluster}) (n={len(members)})")
     frame = pd.DataFrame(rows, index=row_names, columns=matrices[PERIOD_ORDER[0]].columns)
     frame.rename_axis("periodo_cluster").to_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig")
 
@@ -276,21 +322,37 @@ def make_profile_heatmap(matrices: dict[str, pd.DataFrame], labels: dict[str, pd
 
 
 def render_profile_heatmap(frame: pd.DataFrame) -> None:
-    fig, ax = plt.subplots(figsize=(22, 8.5))
+    fig, ax = plt.subplots(figsize=(18, 8.5))
     values = frame.to_numpy()
     image = ax.imshow(values, aspect="auto", cmap="YlGnBu", vmin=0, vmax=max(1.0, float(values.max())))
     cause_labels = [f"{i:02d}" for i in range(1, len(frame.columns) + 1)]
     ax.set_xticks(range(len(cause_labels)), cause_labels, fontsize=9)
-    ax.set_yticks(range(len(frame.index)), frame.index, fontsize=9)
+    display_rows = []
+    for row_name in frame.index:
+        period = next((p for p in PERIOD_ORDER if row_name.startswith(p.split(" ")[0])), "")
+        cluster = next((c for c in CLUSTERS if f"Cluster {c}" in row_name or f"(C{c})" in row_name), None)
+        match = __import__("re").search(r"n=(\d+)", row_name)
+        n = match.group(1) if match else "?"
+        period_label = "Postpandemia" if period.startswith("Pospandemia") else period.split(" ")[0]
+        if cluster is None:
+            display_rows.append(row_name)
+        else:
+            display_rows.append(f"{period_label} · {PROFILE_NAMES[cluster]} (C{cluster})\nn={n}")
+    ax.set_yticks(range(len(frame.index)), display_rows, fontsize=8.5)
     ax.tick_params(axis="x", labelrotation=0, pad=8)
-    ax.set_title("Perfiles de causas por cluster y período", fontsize=15, fontweight="bold", pad=14)
+    ax.set_title("Composición de causas por perfil y período", fontsize=15, fontweight="bold", pad=14)
     ax.set_xlabel("Clave de enfermedad (véase tabla) · composición porcentual")
     colorbar = fig.colorbar(image, ax=ax, fraction=.018, pad=.012)
     colorbar.set_label("Promedio departamental dentro del cluster (%)")
     ax.set_xticks(np.arange(-.5, len(frame.columns), 1), minor=True)
     ax.set_yticks(np.arange(-.5, len(frame.index), 1), minor=True)
     ax.grid(which="minor", color="white", linewidth=.8); ax.tick_params(which="minor", bottom=False, left=False)
-    fig.subplots_adjust(left=.21, right=.96, top=.90, bottom=.14)
+    for tick, row_name in zip(ax.get_yticklabels(), frame.index):
+        cluster = next((c for c in CLUSTERS if f"Cluster {c}" in row_name or f"(C{c})" in row_name), None)
+        if cluster is not None:
+            tick.set_color(CLUSTER_COLORS[cluster])
+            tick.set_fontweight("bold")
+    fig.subplots_adjust(left=.34, right=.96, top=.90, bottom=.14)
     export_figure(fig, "perfiles_epidemiologicos_por_periodo")
 
 
@@ -380,11 +442,24 @@ def run() -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plots-only", action="store_true", help="Regenera el heatmap desde perfiles ya calculados, sin volver a ejecutar Ward.")
+    parser.add_argument("--plots-only", action="store_true", help="Regenera figuras desde asignaciones y perfiles guardados; no vuelve a ejecutar Ward.")
     args = parser.parse_args()
     if args.plots_only:
-        saved = pd.read_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig", index_col=0)
-        render_profile_heatmap(saved)
-        print("Heatmap regenerado desde perfiles existentes; no se ejecutó clustering.")
+        saved_assignments = pd.read_csv(OUT / "asignaciones_cluster_periodo.csv", encoding="utf-8-sig")
+        saved_departments = pd.read_csv(DEPT_FILE, encoding="utf-8-sig")[ ["depto_res", "departamento_merge"] ]
+        saved_geo = json.loads(GEO_FILE.read_text(encoding="utf-8"))
+        saved_labels = {
+            period: (saved_assignments.loc[saved_assignments.periodo.eq(period)]
+                     .set_index("depto_res").cluster_alineado.astype(int).reindex(range(1, 23)))
+            for period in PERIOD_ORDER
+        }
+        for period in PERIOD_ORDER:
+            render_map(period, saved_labels[period], saved_geo)
+        make_sankey(saved_labels)
+        saved_stability = pd.read_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig", index_col="depto_res")
+        render_stability_heatmap(saved_stability)
+        saved_profiles = pd.read_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig", index_col=0)
+        render_profile_heatmap(saved_profiles)
+        print("Se regeneraron seis figuras desde resultados existentes; no se ejecutó clustering ni se reescribieron asignaciones.")
     else:
         run()

@@ -12,6 +12,7 @@ format:
     embed-resources: true
     code-fold: false
 execute:
+  enabled: true
   echo: false
   warning: false
   message: false
@@ -50,9 +51,9 @@ def show_figure(name, alt, width=1200):
 
 def show_maps():
     specs = [
-        ("mapa_cluster_prepandemia", "Prepandemia · 2009–2019"),
-        ("mapa_cluster_pandemia", "Pandemia · 2020–2021"),
-        ("mapa_cluster_pospandemia", "Pospandemia · 2022–2024"),
+        ("mapa_cluster_prepandemia", "Perfiles departamentales · Prepandemia (2009–2019)"),
+        ("mapa_cluster_pandemia", "Perfiles departamentales · Pandemia (2020–2021)"),
+        ("mapa_cluster_pospandemia", "Perfiles departamentales · Postpandemia (2022–2024)"),
     ]
     pieces = []
     for name, caption in specs:
@@ -61,6 +62,28 @@ def show_maps():
     display(HTML('<div class="maps-scroll"><div class="maps-grid">' + ''.join(pieces) + '</div></div>'))
 
 period_columns = ["Prepandemia (2009–2019)", "Pandemia (2020–2021)", "Pospandemia (2022–2024)"]
+profile_names = {1: "Digestivo–hepático (C1)", 2: "Cerebrovascular (C2)", 3: "Hepático–cardíaco (C3)"}
+profile_short = {1: "D–H", 2: "C–V", 3: "H–C"}
+profile_colors = {1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c"}
+profile_details = {
+    1: "Otras gastroenteritis y colitis; fibrosis y cirrosis del hígado.",
+    2: "Accidente vascular encefálico; tumor maligno del estómago.",
+    3: "Enfermedad alcohólica del hígado; cirrosis; insuficiencia cardíaca.",
+}
+period_display = {"Pospandemia (2022–2024)": "Postpandemia (2022–2024)"}
+
+def display_period(value):
+    return period_display.get(value, value)
+
+def show_profile_key():
+    rows = "".join(
+        f'<tr><td><span class="profile-swatch" style="background:{profile_colors[c]}"></span>'
+        f'<strong>{profile_names[c]}</strong></td><td>{profile_details[c]}</td></tr>'
+        for c in (1, 2, 3)
+    )
+    display(HTML(f'<div class="profile-key"><strong>Clave de perfiles alineados</strong>'
+                 f'<p>Los códigos conservan la alineación con el perfil de prepandemia. Las etiquetas resumen causas distintivas; no son diagnósticos ni categorías clínicas.</p>'
+                 f'<table>{rows}</table></div>'))
 ```
 
 <style>
@@ -72,9 +95,14 @@ period_columns = ["Prepandemia (2009–2019)", "Pandemia (2020–2021)", "Pospan
 .figure-scroll img { display: block; max-width: none; margin: auto; }
 .figure-scroll figcaption, .maps-grid figcaption { text-align: center; color: #536174; font-size: .9rem; margin-top: .5rem; }
 .maps-scroll { max-width: 100%; overflow-x: auto; }
-.maps-grid { display: grid; grid-template-columns: repeat(3, minmax(360px, 1fr)); min-width: 1120px; gap: .5rem; }
+.maps-grid { display: grid; grid-template-columns: repeat(3, minmax(440px, 1fr)); min-width: 1380px; gap: .7rem; }
 .maps-grid figure { margin: .5rem; }
-.maps-grid img { display: block; width: 100%; height: auto; }
+.maps-grid img { display: block; width: 440px; max-width: none; height: auto; }
+.profile-key { border: 1px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: .45rem; padding: .8rem 1rem; margin: 1rem 0 1.5rem; background: #f8fafc; }
+.profile-key p { margin: .35rem 0 .65rem; color: #475569; }
+.profile-key table { width: 100%; border-collapse: collapse; }
+.profile-key td { padding: .42rem .5rem; border-top: 1px solid #dbe3ec; vertical-align: top; }
+.profile-swatch { display: inline-block; width: .85rem; height: .85rem; border-radius: .15rem; margin-right: .45rem; vertical-align: -.05rem; }
 </style>
 
 # Objetivo y alcance
@@ -85,7 +113,7 @@ Los resultados son **proporciones dentro de defunciones registradas**, no tasas 
 
 ```{python}
 #| label: resumen-periodos
-rows = [{"Período": period, "Años": ", ".join(map(str, summary["cobertura"][period]["anios_presentes"])),
+rows = [{"Período": display_period(period), "Años": ", ".join(map(str, summary["cobertura"][period]["anios_presentes"])),
          "Defunciones registradas (22 departamentos)": f'{summary["cobertura"][period]["registros_22_departamentos"]:,}',
          "Departamentos": summary["cobertura"][period]["departamentos"]} for period in period_columns]
 show_table(pd.DataFrame(rows))
@@ -95,7 +123,12 @@ show_table(pd.DataFrame(rows))
 
 Se conservaron fijas las 20 enfermedades del Top 20 de la corrida agregada de referencia (Ward, k=3, sin PCA). Para cada período se calcularon conteos por departamento y enfermedad, divididos entre el total de defunciones registradas de ese departamento en el mismo período. Las causas fuera del Top 20 permanecen en el denominador.
 
-La estandarización utiliza un único `StandardScaler` ajustado sobre las 66 observaciones departamento-período y se reutiliza en los tres períodos. Se ajustó Ward con k=3 de forma independiente para cada período. Para alinear las etiquetas, cada perfil de cluster de 2020–2021 y 2022–2024 se emparejó con el perfil prepandémico de menor distancia euclidiana en el espacio estandarizado, mediante asignación húngara. Por ello, los números de cluster tienen correspondencia descriptiva entre períodos, pero no implican una categoría epidemiológica fija.
+La estandarización utiliza un único `StandardScaler` ajustado sobre las 66 observaciones departamento-período y se reutiliza en los tres períodos. Se ajustó Ward con k=3 de forma independiente para cada período. Para alinear las etiquetas, cada perfil de cluster de 2020–2021 y 2022–2024 se emparejó con el perfil prepandémico de menor distancia euclidiana en el espacio estandarizado, mediante asignación húngara. Los nombres breves resumen causas que distinguen los perfiles de referencia; no representan categorías clínicas ni equivalencias diagnósticas.
+
+```{python}
+#| label: clave-perfiles
+show_profile_key()
+```
 
 ## Comparación ARI
 
@@ -105,16 +138,18 @@ El ARI compara las particiones y no depende de cómo se nombren los clusters. Un
 #| label: tabla-ari
 ari_display = ari.copy()
 ari_display["ARI"] = ari_display.ARI.map(lambda value: f"{value:.3f}")
+for col in ["periodo_a", "periodo_b"]:
+    ari_display[col] = ari_display[col].map(display_period)
 show_table(ari_display.rename(columns={"version":"Características", "periodo_a":"Período A", "periodo_b":"Período B"}))
 ```
 
 # Asignaciones y transiciones
 
-El heatmap muestra el cluster alineado de cada departamento en cada período. La columna de estado indica cuáles conservan el mismo identificador en los tres cortes. El identificador coincide con los colores de los mapas y el Sankey.
+El heatmap muestra el perfil asignado a cada departamento en cada período. Las abreviaturas de las celdas se explican en la clave anterior; los colores coinciden con mapas, Sankey y perfiles. La columna de estado indica cuáles conservan el mismo código en los tres cortes.
 
 ```{python}
 #| label: heatmap-estabilidad
-show_figure("heatmap_estabilidad_departamental", "Asignación de cluster por departamento y período; Estable indica el mismo cluster en los tres períodos.", 1100)
+show_figure("heatmap_estabilidad_departamental", "Perfil departamental por período. Columnas: prepandemia 2009–2019, pandemia 2020–2021 y postpandemia 2022–2024. Colores y abreviaturas distinguen perfiles; filas son departamentos.", 1550)
 ```
 
 ```{python}
@@ -124,24 +159,33 @@ changing_count = int(stability.estado.eq("Cambió").sum())
 print(f"Departamentos con el mismo cluster en los tres períodos: {stable_count} de 22.")
 print(f"Departamentos que cambian al menos una vez: {changing_count} de 22.")
 changed = stability.loc[stability.estado.eq("Cambió"), ["depto_res", "departamento_merge", *period_columns, "estado"]].sort_values("depto_res")
-show_table(changed.rename(columns={"depto_res":"Código", "departamento_merge":"Departamento"}))
+changed = changed.rename(columns={"depto_res":"Código", "departamento_merge":"Departamento",
+                                 "Pospandemia (2022–2024)":"Postpandemia (2022–2024)"})
+for col in ["Prepandemia (2009–2019)", "Pandemia (2020–2021)", "Postpandemia (2022–2024)"]:
+    changed[col] = changed[col].map(profile_names)
+show_table(changed)
 ```
 
-El Sankey representa el número de departamentos que transita entre cada par de clusters consecutivos. Se cuentan departamentos, no defunciones; no representa movimientos de personas ni cambios individuales.
+El Sankey representa el número de departamentos que pasa de un perfil a otro entre períodos consecutivos. Se cuentan departamentos, no defunciones; no representa movimientos de personas ni cambios individuales.
 
 ```{python}
 #| label: sankey
-show_figure("sankey_transicion_clusters", "Sankey de departamentos entre clusters alineados, desde prepandemia hasta pospandemia.", 1450)
+show_figure("sankey_transicion_clusters", "Transiciones de departamentos entre perfiles alineados: prepandemia, pandemia y postpandemia. El ancho de cada flujo representa la cantidad de departamentos.", 1550)
 ```
 
 ```{python}
 #| label: tabla-transiciones
-show_table(transitions.rename(columns={"periodo_a":"Período A", "periodo_b":"Período B", "cluster_a":"Cluster A", "cluster_b":"Cluster B", "departamentos":"Departamentos"}))
+transition_display = transitions.copy()
+transition_display["periodo_a"] = transition_display.periodo_a.map(display_period)
+transition_display["periodo_b"] = transition_display.periodo_b.map(display_period)
+transition_display["cluster_a"] = transition_display.cluster_a.map(profile_names)
+transition_display["cluster_b"] = transition_display.cluster_b.map(profile_names)
+show_table(transition_display.rename(columns={"periodo_a":"Período A", "periodo_b":"Período B", "cluster_a":"Perfil A", "cluster_b":"Perfil B", "departamentos":"Departamentos"}))
 ```
 
 # Mapas por período
 
-Los tres mapas muestran asignaciones por departamento con una paleta fija: azul para cluster 1, naranja para cluster 2 y verde para cluster 3. Los números señalan el código departamental `depto_res` (1–22). Los mapas muestran grupos, no tasas ni riesgos poblacionales.
+Los mapas muestran las asignaciones por departamento. La leyenda resume las causas distintivas de los perfiles y usa los mismos colores del heatmap y del Sankey. Los números señalan el código departamental `depto_res` (1–22). Los mapas muestran proporciones de defunciones registradas, no tasas ni riesgos poblacionales.
 
 ```{python}
 #| label: mapas-periodo
@@ -150,11 +194,11 @@ show_maps()
 
 # Perfiles epidemiológicos
 
-El heatmap compara, para cada cluster de cada período, el promedio departamental de las proporciones de las 20 enfermedades. La escala de color es común a los nueve perfiles. Los códigos del eje horizontal corresponden a la tabla de enfermedades que sigue a la figura. Al tratarse de promedios dentro de clusters con diferentes cantidades de departamentos, los valores describen composición y no volumen de defunciones.
+El heatmap compara el promedio departamental de las proporciones de las 20 enfermedades en cada perfil y período. La escala es común a los nueve perfiles. Los códigos del eje horizontal corresponden a la tabla de enfermedades siguiente. Los colores de los nombres C1–C3 remiten a la clave de perfiles; la escala de celdas representa porcentajes, no pertenencia a cluster. Los valores describen composición, no volumen de defunciones.
 
 ```{python}
 #| label: perfiles-periodo
-show_figure("perfiles_epidemiologicos_por_periodo", "Heatmap de proporciones promedio por cluster, período y enfermedad; escala común en porcentaje.", 1900)
+show_figure("perfiles_epidemiologicos_por_periodo", "Composición porcentual promedio por perfil y período. Filas son perfiles; columnas, enfermedades identificadas en la tabla. La escala azul representa promedios de defunciones registradas.", 1800)
 feature_table = pd.DataFrame({"Clave": [f"{i:02d}" for i in range(1, len(profiles.columns) + 1)],
                               "Enfermedad": profiles.columns.astype(str)})
 show_table(feature_table)

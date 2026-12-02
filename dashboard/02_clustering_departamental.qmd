@@ -45,6 +45,27 @@ top_profiles = pd.read_csv(OUT / "top5_causas_distintivas_por_cluster.csv")
 excluded = pd.read_csv(OUT / "categorias_excluidas_modelo_principal.csv")
 pd.set_option("display.max_colwidth", None)
 pd.set_option("display.width", 0)
+profile_meta = {
+    1: {"name":"Respiratorio–metabólico (C1)", "color":"#1f77b4",
+        "causes":"Neumonía, diabetes mellitus y desnutrición proteicocalórica."},
+    2: {"name":"Cardiovascular–cerebrovascular (C2)", "color":"#ff7f0e",
+        "causes":"Infarto del miocardio, accidente vascular encefálico y tumor maligno del estómago."},
+    3: {"name":"Renal–hepático (C3)", "color":"#2ca02c",
+        "causes":"Insuficiencia renal, fibrosis y cirrosis del hígado, y enfermedad renal crónica."},
+}
+
+def profile_name(cluster):
+    return profile_meta[int(cluster)]["name"]
+
+def show_profile_key():
+    rows = "".join(
+        f'<tr><td><span class="profile-swatch" style="background:{profile_meta[c]["color"]}"></span>'
+        f'<strong>{profile_meta[c]["name"]}</strong></td><td>{profile_meta[c]["causes"]}</td></tr>'
+        for c in (1, 2, 3)
+    )
+    display(HTML(f'<div class="profile-key"><strong>Perfiles de la referencia gráfica</strong>'
+                 f'<p>Los nombres son rótulos descriptivos basados en las causas que más distinguen cada grupo; no son diagnósticos ni categorías clínicas.</p>'
+                 f'<table>{rows}</table></div>'))
 
 def display_table(frame):
     table = frame.to_html(index=False, escape=True, border=0, classes="cluster-table", justify="left")
@@ -68,6 +89,11 @@ def display_figure(stem, alt, max_width=1150):
 .cluster-figure-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 .cluster-figure img { object-fit: contain; }
 .cluster-figure figcaption { text-align: center; color: #536174; font-size: .88rem; margin-top: .55rem; }
+.profile-key { border: 1px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: .45rem; padding: .8rem 1rem; margin: 1rem 0 1.5rem; background: #f8fafc; }
+.profile-key p { margin: .35rem 0 .65rem; color: #475569; }
+.profile-key table { width: 100%; border-collapse: collapse; }
+.profile-key td { padding: .42rem .5rem; border-top: 1px solid #dbe3ec; vertical-align: top; }
+.profile-swatch { display: inline-block; width: .85rem; height: .85rem; border-radius: .15rem; margin-right: .45rem; vertical-align: -.05rem; }
 </style>
 
 # Propósito y alcance
@@ -161,9 +187,11 @@ La tabla siguiente muestra la cantidad y los nombres de departamentos por cluste
 
 ```{python}
 #| label: tamanos-referencia
-display_table(cluster_sizes[cluster_sizes.experimento.eq(summary["referencia_visual"])][
-    ["cluster_id", "departamentos_cluster", "departamentos", "cluster_unitario"]
-].rename(columns={"cluster_id":"Cluster", "departamentos_cluster":"N departamentos",
+reference_sizes = cluster_sizes[cluster_sizes.experimento.eq(summary["referencia_visual"])].copy()
+reference_sizes["perfil"] = reference_sizes.cluster_id.map(profile_name)
+display_table(reference_sizes[
+    ["perfil", "departamentos_cluster", "departamentos", "cluster_unitario"]
+].rename(columns={"perfil":"Perfil de referencia", "departamentos_cluster":"N departamentos",
     "departamentos":"Departamentos", "cluster_unitario":"Unitario"}))
 ```
 
@@ -178,22 +206,28 @@ La tabla sirve como clave de lectura para los códigos numéricos del mapa y la 
 reference = assignments[assignments.experimento.eq(summary["referencia_visual"])].merge(
     pd.read_csv(ROOT / "data/geo/correspondencia_departamentos.csv", encoding="utf-8-sig")[["depto_res", "departamento_merge"]],
     on="depto_res", validate="many_to_one")
-display_table(reference[["depto_res", "departamento_merge", "cluster_id"]].sort_values("depto_res")
-        .rename(columns={"depto_res":"Código", "departamento_merge":"Departamento", "cluster_id":"Cluster de referencia"}))
+reference["perfil"] = reference.cluster_id.map(profile_name)
+display_table(reference[["depto_res", "departamento_merge", "perfil"]].sort_values("depto_res")
+        .rename(columns={"depto_res":"Código", "departamento_merge":"Departamento", "perfil":"Perfil de referencia"}))
+```
+
+```{python}
+#| label: clave-perfiles
+show_profile_key()
 ```
 
 ## Dendrograma Ward
 
 ```{python}
 #| label: dendrograma
-display_figure("dendrograma_ward_top20", "Dendrograma Ward con nombres de departamentos. La tabla de asignaciones muestra el código de referencia de cada departamento.", 1750)
+display_figure("dendrograma_ward_top20", "Dendrograma de Ward con distancia euclidiana para la configuración descriptiva Top 20, k=3. La altura de unión indica disimilitud; las etiquetas identifican departamentos.", 1750)
 ```
 
 ## Heatmap de causas por departamento
 
 ```{python}
 #| label: heatmap
-display_figure("heatmap_enfermedades_departamento_top20", "Heatmap de proporciones por departamento y causa generalizada; los rótulos largos se pueden recorrer horizontalmente.", 2000)
+display_figure("heatmap_enfermedades_departamento_top20", "Filas: departamentos; columnas: causas generalizadas Top 20. El color representa la proporción de defunciones registradas dentro del total departamental. No son tasas poblacionales.", 1900)
 ```
 
 ## Proyección PCA coloreada por cluster
@@ -202,7 +236,7 @@ Los ejes son los dos primeros componentes principales; el color conserva las asi
 
 ```{python}
 #| label: scatter-pca
-display_figure("scatter_pca_ward_top20_k3", "Proyección PCA de departamentos, coloreada por cluster Ward de referencia; los códigos numéricos se relacionan con los nombres en la tabla de asignaciones.", 1450)
+display_figure("scatter_pca_ward_top20_k3", "Proyección PCA de los 22 departamentos. Los ejes muestran los dos componentes principales; los colores corresponden a los perfiles definidos por Ward sin PCA. La proximidad en esta vista no sustituye la asignación del modelo.", 1500)
 ```
 
 ## Mapa departamental
@@ -211,29 +245,30 @@ Los números del mapa son códigos `depto_res` y corresponden al GeoJSON departa
 
 ```{python}
 #| label: mapa
-display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa de Guatemala coloreado por cluster Ward de referencia. Las etiquetas son códigos depto_res y la tabla contigua identifica los departamentos.", 1450)
+display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa departamental de la solución Ward de referencia. El color identifica el perfil; los números corresponden a depto_res 1–22. Las causas que distinguen cada perfil se resumen en la leyenda.", 1500)
 ```
 
 ## Enfermedades que distinguen los perfiles
 
 La tabla muestra las cinco causas con mayor diferencia positiva entre la proporción media del cluster y la proporción media de los 22 departamentos. Describe composición relativa; no significa mayor incidencia o riesgo.
 
-La gráfica compara, para cada una de esas enfermedades, el promedio del cluster con el promedio departamental general. Los colores identifican los clusters y el gris representa el promedio general; los tres paneles comparten la misma escala porcentual.
+La gráfica compara, para cada causa, la proporción media del perfil con el promedio de los 22 departamentos. Los colores identifican perfiles; el gris representa el promedio departamental general. Los tres paneles comparten una escala porcentual. La clave de perfiles identifica las enfermedades que distinguen cada grupo.
 
 ```{python}
 #| label: perfiles
 ref_profiles = top_profiles[top_profiles.experimento.eq(summary["referencia_visual"])].copy()
 ref_profiles["feature"] = ref_profiles.feature.str.removeprefix("causa__")
+ref_profiles["perfil"] = ref_profiles.cluster.map(profile_name)
 ref_profiles["promedio_cluster_pct"] = ref_profiles.media_cluster * 100
 ref_profiles["diferencia_pct_puntos"] = ref_profiles.diferencia_vs_promedio_departamental * 100
-display_table(ref_profiles[["cluster", "feature", "departamentos_cluster", "promedio_cluster_pct", "diferencia_pct_puntos"]]
-        .round(3).rename(columns={"cluster":"Cluster", "feature":"Causa generalizada", "departamentos_cluster":"Departamentos",
+display_table(ref_profiles[["perfil", "feature", "departamentos_cluster", "promedio_cluster_pct", "diferencia_pct_puntos"]]
+        .round(3).rename(columns={"perfil":"Perfil", "feature":"Causa generalizada", "departamentos_cluster":"Departamentos",
             "promedio_cluster_pct":"Proporción media del cluster (%)", "diferencia_pct_puntos":"Diferencia vs. promedio (p.p.)"}))
 ```
 
 ```{python}
 #| label: perfil-figura
-display_figure("perfil_enfermedades_clusters_ward_top20_k3", "Causas con mayor diferencia de proporción dentro de cada cluster.", 1600)
+display_figure("perfil_enfermedades_clusters_ward_top20_k3", "Cinco causas que más distinguen cada perfil, según su diferencia positiva frente al promedio de los 22 departamentos. Barras de color: media del perfil; gris: media departamental. Porcentajes de defunciones registradas, no tasas.", 1750)
 ```
 
 # Sensibilidad a COVID-19 y PCA
