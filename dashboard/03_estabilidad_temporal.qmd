@@ -1,0 +1,173 @@
+---
+title: "Estabilidad temporal del clustering departamental"
+subtitle: "Guatemala · defunciones registradas 2009–2024"
+lang: es
+jupyter: python3
+format:
+  html:
+    theme: default
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    code-fold: false
+execute:
+  echo: false
+  warning: false
+  message: false
+  error: false
+  cache: false
+---
+
+```{python}
+#| label: cargar-resultados
+#| include: false
+from pathlib import Path
+import base64
+import html
+import json
+import pandas as pd
+from IPython.display import HTML, display
+
+ROOT = Path.cwd()
+if not (ROOT / "reports/clustering/estabilidad_temporal/resumen_estabilidad.json").exists():
+    ROOT = ROOT.parent
+OUT = ROOT / "reports/clustering/estabilidad_temporal"
+FIG = OUT / "figuras"
+summary = json.loads((OUT / "resumen_estabilidad.json").read_text(encoding="utf-8"))
+ari = pd.read_csv(OUT / "ari_estabilidad_temporal.csv", encoding="utf-8-sig")
+assignments = pd.read_csv(OUT / "asignaciones_cluster_periodo.csv", encoding="utf-8-sig")
+stability = pd.read_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig")
+profiles = pd.read_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig")
+transitions = pd.read_csv(OUT / "transiciones_clusters.csv", encoding="utf-8-sig")
+
+def show_table(frame):
+    display(HTML('<div class="table-scroll">' + frame.to_html(index=False, escape=True, border=0, classes="result-table") + '</div>'))
+
+def show_figure(name, alt, width=1200):
+    data = base64.b64encode((FIG / f"{name}.svg").read_bytes()).decode("ascii")
+    display(HTML(f'<figure class="figure-scroll"><img src="data:image/svg+xml;base64,{data}" alt="{html.escape(alt, quote=True)}" style="width:{width}px;height:auto"><figcaption>{html.escape(alt)}</figcaption></figure>'))
+
+def show_maps():
+    specs = [
+        ("mapa_cluster_prepandemia", "Prepandemia · 2009–2019"),
+        ("mapa_cluster_pandemia", "Pandemia · 2020–2021"),
+        ("mapa_cluster_pospandemia", "Pospandemia · 2022–2024"),
+    ]
+    pieces = []
+    for name, caption in specs:
+        payload = base64.b64encode((FIG / f"{name}.svg").read_bytes()).decode("ascii")
+        pieces.append(f'<figure><img src="data:image/svg+xml;base64,{payload}" alt="Mapa de {html.escape(caption, quote=True)}"><figcaption>{html.escape(caption)}</figcaption></figure>')
+    display(HTML('<div class="maps-scroll"><div class="maps-grid">' + ''.join(pieces) + '</div></div>'))
+
+period_columns = ["Prepandemia (2009–2019)", "Pandemia (2020–2021)", "Pospandemia (2022–2024)"]
+```
+
+<style>
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 1rem 0 1.5rem; }
+.result-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.result-table th { background: #eef2f7; text-align: left; }
+.result-table th, .result-table td { padding: .48rem .62rem; border-bottom: 1px solid #d8dee8; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+.figure-scroll { max-width: 100%; overflow-x: auto; margin: 1.25rem auto 2rem; }
+.figure-scroll img { display: block; max-width: none; margin: auto; }
+.figure-scroll figcaption, .maps-grid figcaption { text-align: center; color: #536174; font-size: .9rem; margin-top: .5rem; }
+.maps-scroll { max-width: 100%; overflow-x: auto; }
+.maps-grid { display: grid; grid-template-columns: repeat(3, minmax(360px, 1fr)); min-width: 1120px; gap: .5rem; }
+.maps-grid figure { margin: .5rem; }
+.maps-grid img { display: block; width: 100%; height: auto; }
+</style>
+
+# Objetivo y alcance
+
+Este análisis comprueba si los perfiles departamentales obtenidos mediante Ward se mantienen entre tres períodos de registro. La unidad de análisis es el departamento, y las características son proporciones de defunciones registradas correspondientes a las mismas 20 enfermedades de la configuración de referencia. Se comparan las asignaciones mediante Adjusted Rand Index (ARI) y se repite el ejercicio sin COVID-19.
+
+Los resultados son **proporciones dentro de defunciones registradas**, no tasas de mortalidad poblacionales. La configuración es experimental: el clustering de referencia todavía es exploratorio y no representa una clasificación epidemiológica definitiva.
+
+```{python}
+#| label: resumen-periodos
+rows = [{"Período": period, "Años": ", ".join(map(str, summary["cobertura"][period]["anios_presentes"])),
+         "Defunciones registradas (22 departamentos)": f'{summary["cobertura"][period]["registros_22_departamentos"]:,}',
+         "Departamentos": summary["cobertura"][period]["departamentos"]} for period in period_columns]
+show_table(pd.DataFrame(rows))
+```
+
+# Método
+
+Se conservaron fijas las 20 enfermedades del Top 20 de la corrida agregada de referencia (Ward, k=3, sin PCA). Para cada período se calcularon conteos por departamento y enfermedad, divididos entre el total de defunciones registradas de ese departamento en el mismo período. Las causas fuera del Top 20 permanecen en el denominador.
+
+La estandarización utiliza un único `StandardScaler` ajustado sobre las 66 observaciones departamento-período y se reutiliza en los tres períodos. Se ajustó Ward con k=3 de forma independiente para cada período. Para alinear las etiquetas, cada perfil de cluster de 2020–2021 y 2022–2024 se emparejó con el perfil prepandémico de menor distancia euclidiana en el espacio estandarizado, mediante asignación húngara. Por ello, los números de cluster tienen correspondencia descriptiva entre períodos, pero no implican una categoría epidemiológica fija.
+
+## Comparación ARI
+
+El ARI compara las particiones y no depende de cómo se nombren los clusters. Un valor cercano a 1 indica alta concordancia de las particiones; valores cercanos a 0 indican concordancia similar a la esperable por azar. Los resultados se muestran para cada par de períodos, con COVID-19 incluido y excluido. La última sección de la tabla compara ambas variantes dentro del mismo período.
+
+```{python}
+#| label: tabla-ari
+ari_display = ari.copy()
+ari_display["ARI"] = ari_display.ARI.map(lambda value: f"{value:.3f}")
+show_table(ari_display.rename(columns={"version":"Características", "periodo_a":"Período A", "periodo_b":"Período B"}))
+```
+
+# Asignaciones y transiciones
+
+El heatmap muestra el cluster alineado de cada departamento en cada período. La columna de estado indica cuáles conservan el mismo identificador en los tres cortes. El identificador coincide con los colores de los mapas y el Sankey.
+
+```{python}
+#| label: heatmap-estabilidad
+show_figure("heatmap_estabilidad_departamental", "Asignación de cluster por departamento y período; Estable indica el mismo cluster en los tres períodos.", 1100)
+```
+
+```{python}
+#| label: resumen-estabilidad
+stable_count = int(stability.estado.eq("Estable").sum())
+changing_count = int(stability.estado.eq("Cambió").sum())
+print(f"Departamentos con el mismo cluster en los tres períodos: {stable_count} de 22.")
+print(f"Departamentos que cambian al menos una vez: {changing_count} de 22.")
+changed = stability.loc[stability.estado.eq("Cambió"), ["depto_res", "departamento_merge", *period_columns, "estado"]].sort_values("depto_res")
+show_table(changed.rename(columns={"depto_res":"Código", "departamento_merge":"Departamento"}))
+```
+
+El Sankey representa el número de departamentos que transita entre cada par de clusters consecutivos. Se cuentan departamentos, no defunciones; no representa movimientos de personas ni cambios individuales.
+
+```{python}
+#| label: sankey
+show_figure("sankey_transicion_clusters", "Sankey de departamentos entre clusters alineados, desde prepandemia hasta pospandemia.", 1450)
+```
+
+```{python}
+#| label: tabla-transiciones
+show_table(transitions.rename(columns={"periodo_a":"Período A", "periodo_b":"Período B", "cluster_a":"Cluster A", "cluster_b":"Cluster B", "departamentos":"Departamentos"}))
+```
+
+# Mapas por período
+
+Los tres mapas muestran asignaciones por departamento con una paleta fija: azul para cluster 1, naranja para cluster 2 y verde para cluster 3. Los números señalan el código departamental `depto_res` (1–22). Los mapas muestran grupos, no tasas ni riesgos poblacionales.
+
+```{python}
+#| label: mapas-periodo
+show_maps()
+```
+
+# Perfiles epidemiológicos
+
+El heatmap compara, para cada cluster de cada período, el promedio departamental de las proporciones de las 20 enfermedades. La escala de color es común a los nueve perfiles. Los códigos del eje horizontal corresponden a la tabla de enfermedades que sigue a la figura. Al tratarse de promedios dentro de clusters con diferentes cantidades de departamentos, los valores describen composición y no volumen de defunciones.
+
+```{python}
+#| label: perfiles-periodo
+show_figure("perfiles_epidemiologicos_por_periodo", "Heatmap de proporciones promedio por cluster, período y enfermedad; escala común en porcentaje.", 1900)
+feature_table = pd.DataFrame({"Clave": [f"{i:02d}" for i in range(1, len(profiles.columns) + 1)],
+                              "Enfermedad": profiles.columns.astype(str)})
+show_table(feature_table)
+```
+
+# Sensibilidad sin COVID-19
+
+Para la sensibilidad se retiró la columna COVID-19, manteniendo las otras 19 enfermedades y los mismos períodos. Se volvió a ajustar una escala común para las 66 filas departamento-período de esta variante y se ejecutó Ward con k=3. El ARI entre las asignaciones con y sin COVID-19 dentro de cada período permite revisar cuánto cambia la partición al retirar esa característica; el ARI temporal de la variante excluida permite comparar su estabilidad entre períodos.
+
+Las matrices siguen usando el total de defunciones registradas como denominador, también en el análisis sin COVID-19.
+
+# Archivos reproducibles y limitaciones
+
+El script `src/analizar_estabilidad_temporal_cluster.py` genera las matrices, alineaciones, comparaciones ARI y visualizaciones en `reports/clustering/estabilidad_temporal/`. No altera los resultados anteriores. Los mapas reutilizan el GeoJSON departamental ya preparado. Las exportaciones PNG se guardan a 300 DPI y las SVG como gráficos vectoriales.
+
+La comparación está limitada a tres períodos agregados y a los departamentos con códigos 1–22. No evalúa estabilidad año por año, no estima tasas poblacionales y no establece causalidad. La estandarización común facilita comparar perfiles, aunque diferencias de cobertura, codificación y composición temporal pueden influir en las particiones.
