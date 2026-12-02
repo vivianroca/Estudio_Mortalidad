@@ -39,8 +39,14 @@ summary = json.loads((OUT / "resumen_estabilidad.json").read_text(encoding="utf-
 ari = pd.read_csv(OUT / "ari_estabilidad_temporal.csv", encoding="utf-8-sig")
 assignments = pd.read_csv(OUT / "asignaciones_cluster_periodo.csv", encoding="utf-8-sig")
 stability = pd.read_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig")
-profiles = pd.read_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig")
+profiles = pd.read_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig", index_col=0)
 transitions = pd.read_csv(OUT / "transiciones_clusters.csv", encoding="utf-8-sig")
+profile_features = list(profiles.columns)
+expected_features = summary["top20_enfermedades_referencia"]
+non_disease_fields = {"periodo_cluster", "periodo", "anio", "depto_res", "departamento",
+                      "departamento_merge", "cluster", "cluster_id"}
+if profile_features != expected_features or non_disease_fields.intersection(profile_features):
+    raise ValueError("La tabla de enfermedades no coincide con las 20 variables de causa de la referencia.")
 
 def show_table(frame):
     display(HTML('<div class="table-scroll">' + frame.to_html(index=False, escape=True, border=0, classes="result-table") + '</div>'))
@@ -196,11 +202,13 @@ show_maps()
 
 El heatmap compara el promedio departamental de las proporciones de las 20 enfermedades en cada perfil y período. La escala es común a los nueve perfiles. Los códigos del eje horizontal corresponden a la tabla de enfermedades siguiente. Los colores de los nombres C1–C3 remiten a la clave de perfiles; la escala de celdas representa porcentajes, no pertenencia a cluster. Los valores describen composición, no volumen de defunciones.
 
+La columna `periodo_cluster` del CSV de perfiles identifica la fila (combinación de período y perfil); no es una enfermedad ni forma parte de las variables del modelo. Las características de clustering son exclusivamente las 20 enfermedades de la matriz de referencia.
+
 ```{python}
 #| label: perfiles-periodo
 show_figure("perfiles_epidemiologicos_por_periodo", "Composición porcentual promedio por perfil y período. Filas son perfiles; columnas, enfermedades identificadas en la tabla. La escala azul representa promedios de defunciones registradas.", 1800)
-feature_table = pd.DataFrame({"Clave": [f"{i:02d}" for i in range(1, len(profiles.columns) + 1)],
-                              "Enfermedad": profiles.columns.astype(str)})
+feature_table = pd.DataFrame({"Clave": [f"{i:02d}" for i in range(1, len(profile_features) + 1)],
+                              "Enfermedad": profile_features})
 show_table(feature_table)
 ```
 

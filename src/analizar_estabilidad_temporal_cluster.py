@@ -5,6 +5,7 @@ import json
 import os
 import argparse
 import tempfile
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +85,10 @@ def read_inputs() -> tuple[pd.DataFrame, list[str], pd.DataFrame, dict]:
         raise FileNotFoundError("Falta merge_final.parquet o la matriz Top 20 de referencia.")
     top20 = pd.read_csv(REFERENCE_MATRIX, encoding="utf-8-sig")
     features = [column for column in top20 if column not in {"depto_res", "defunciones_departamento"}]
-    if len(features) != 20 or "COVID-19" not in features:
+    non_disease_fields = {"periodo_cluster", "periodo", "anio", "depto_res", "departamento",
+                          "departamento_merge", "cluster", "cluster_id", "defunciones_departamento"}
+    if (len(features) != 20 or "COVID-19" not in features
+            or non_disease_fields.intersection(features)):
         raise ValueError("La matriz de referencia no contiene las 20 enfermedades esperadas, incluida COVID-19.")
 
     events = pd.read_parquet(PARQUET, columns=["anio", "depto_res", "enfermedad_normalizada"])
@@ -204,9 +208,9 @@ def make_map(period: str, labels: pd.Series, geo: dict, departments: pd.DataFram
 
 
 def make_sankey(labels: dict[str, pd.Series]) -> None:
-    scale, node_width, gap = .029, .085, .035
-    fig, ax = plt.subplots(figsize=(14, 8))
-    x_positions = [0.025, 0.457, 0.89]
+    scale, node_width, gap = .031, .19, .032
+    fig, ax = plt.subplots(figsize=(18, 9))
+    x_positions = [.025, .405, .785]
     node_bounds: dict[tuple[int, int], tuple[float, float]] = {}
     for pi, period in enumerate(PERIOD_ORDER):
         sizes = labels[period].value_counts().reindex(CLUSTERS, fill_value=0)
@@ -218,12 +222,13 @@ def make_sankey(labels: dict[str, pd.Series]) -> None:
             node_bounds[(pi, cluster)] = (y_bottom, y_top)
             ax.add_patch(plt.Rectangle((x_positions[pi], y_bottom), node_width, height,
                                        facecolor=CLUSTER_COLORS[cluster], edgecolor=WHITE, linewidth=1.2, zorder=4))
+            name = "\n".join(textwrap.wrap(PROFILE_NAMES[cluster], width=24))
             ax.text(x_positions[pi] + node_width / 2, (y_top + y_bottom) / 2,
-                    f"{PROFILE_SHORT[cluster]}\nC{cluster} · n={int(sizes.loc[cluster])}", ha="center", va="center",
-                    color="white", fontsize=9, fontweight="bold", zorder=5)
+                    f"{name}\n{int(sizes.loc[cluster])} departamentos", ha="center", va="center",
+                    color="white", fontsize=8.2, fontweight="bold", zorder=5)
             top = y_bottom - gap
-        ax.text(x_positions[pi] + node_width / 2, 1.035, DISPLAY_PERIODS[period], ha="center", va="bottom",
-                fontsize=10, fontweight="bold", wrap=True)
+        ax.text(x_positions[pi] + node_width / 2, 1.055, DISPLAY_PERIODS[period], ha="center", va="bottom",
+                fontsize=10.5, fontweight="bold", wrap=True)
 
     for pi in (0, 1):
         source_period, target_period = PERIOD_ORDER[pi], PERIOD_ORDER[pi + 1]
@@ -254,14 +259,16 @@ def make_sankey(labels: dict[str, pd.Series]) -> None:
                          MplPath.CLOSEPOLY]
                 ax.add_patch(PathPatch(MplPath(vertices, codes), facecolor=CLUSTER_COLORS[src],
                                        edgecolor="none", alpha=.32, zorder=2))
-    ax.set_xlim(0, 1); ax.set_ylim(0, 1.16); ax.axis("off")
-    ax.set_title("Transición de departamentos entre perfiles\nEtiquetas alineadas por similitud con el perfil prepandémico",
-                 fontsize=14, fontweight="bold", pad=14)
-    handles = [Patch(facecolor=CLUSTER_COLORS[c],
-                     label=f"{PROFILE_NAMES[c]} (C{c})") for c in CLUSTERS]
-    ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, -.08),
-              frameon=False, ncol=3, fontsize=9)
-    fig.subplots_adjust(bottom=.16)
+                label_x = (x0 + x1) / 2
+                label_y = (sy_top + sy_bottom + ty_top + ty_bottom) / 4
+                ax.text(label_x, label_y, str(count), ha="center", va="center", fontsize=8,
+                        fontweight="bold", color="#111827",
+                        bbox={"boxstyle": "round,pad=.18", "facecolor": WHITE,
+                              "edgecolor": "#cbd5e1", "alpha": .96}, zorder=6)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.18); ax.axis("off")
+    ax.set_title("Transición de departamentos entre perfiles\nLas etiquetas sobre los flujos indican departamentos que transitan",
+                 fontsize=14, fontweight="bold", pad=16)
+    fig.subplots_adjust(left=.025, right=.985, top=.87, bottom=.06)
     export_figure(fig, "sankey_transicion_clusters")
 
 
