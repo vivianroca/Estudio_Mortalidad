@@ -34,7 +34,7 @@ EXPECTED = {
     (POST, PRE): 0.246,
     (POST, PAN): 0.213,
 }
-WIDTH, HEIGHT = 1800, 1050
+WIDTH, HEIGHT = 1650, 850
 
 
 def esc(value: object) -> str:
@@ -79,11 +79,11 @@ def load_and_validate() -> dict[tuple[str, str], float]:
 def build_svg(values: dict[tuple[str, str], float]) -> str:
     # The only three cells are the lower triangle of the pairwise matrix.
     # No diagonal or empty cell is drawn.
-    left, row_label_w, cell_w, cell_h = 75, 500, 510, 175
+    left, row_label_w, cell_w, cell_h = 35, 320, 510, 175
     grid_x = left + row_label_w
-    header_y = 285
-    row_1_y = 350
-    row_2_y = 555
+    header_y = 205
+    row_1_y = 270
+    row_2_y = 455
 
     cells = [
         (grid_x, row_1_y, values[(PAN, PRE)], "Prepandemia frente a pandemia"),
@@ -91,13 +91,13 @@ def build_svg(values: dict[tuple[str, str], float]) -> str:
         (grid_x + cell_w, row_2_y, values[(POST, PAN)], "Pandemia frente a pospandemia"),
     ]
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="12in" height="7in" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="ari-title ari-desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="11in" height="5.67in" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="ari-title ari-desc">',
         '<title id="ari-title">Estabilidad temporal de los agrupamientos</title>',
         '<desc id="ari-desc">Matriz triangular de similitud ARI. Pandemia frente a prepandemia: 0.033. Pospandemia frente a prepandemia: 0.246. Pospandemia frente a pandemia: 0.213.</desc>',
         '<rect width="100%" height="100%" fill="#FFFFFF"/>',
         f'<g font-family="Inter, Avenir Next, Arial, sans-serif" fill="{INK}">',
-        '<text x="75" y="95" font-size="66" font-weight="700">Estabilidad temporal de los agrupamientos</text>',
-        f'<text x="77" y="151" font-size="37" font-weight="400" fill="{MUTED}">Índice de Rand ajustado (ARI).</text>',
+        '<text x="35" y="75" font-size="66" font-weight="700">Estabilidad temporal de los agrupamientos</text>',
+        f'<text x="37" y="128" font-size="37" font-weight="400" fill="{MUTED}">Índice de Rand ajustado (ARI).</text>',
     ]
 
     # Column headers; wrapped years retain legibility without a tall header.
@@ -108,9 +108,10 @@ def build_svg(values: dict[tuple[str, str], float]) -> str:
         parts.append(f'<text x="{x}" y="{header_y+43}" text-anchor="middle" font-size="32" font-weight="400" fill="{MUTED}">({years})</text>')
 
     # Row labels follow the requested triangular orientation.
+    row_label_x = grid_x - 15
     for y, (period_name, years) in [(row_1_y + cell_h / 2, ("Pandemia", "2020–2021")), (row_2_y + cell_h / 2, ("Pospandemia", "2022–2024"))]:
-        parts.append(f'<text x="{left}" y="{y-8}" font-size="38" font-weight="600">{period_name}</text>')
-        parts.append(f'<text x="{left}" y="{y+35}" font-size="31" font-weight="400" fill="{MUTED}">({years})</text>')
+        parts.append(f'<text x="{row_label_x}" y="{y-8}" text-anchor="end" font-size="38" font-weight="600">{period_name}</text>')
+        parts.append(f'<text x="{row_label_x}" y="{y+35}" text-anchor="end" font-size="31" font-weight="400" fill="{MUTED}">({years})</text>')
 
     for x, y, value, label in cells:
         fill = cell_color(value)
@@ -119,10 +120,11 @@ def build_svg(values: dict[tuple[str, str], float]) -> str:
 
     # Concise interpretation and takeaway; no independent color scale is shown.
     parts.extend([
-        f'<text x="{left}" y="800" font-size="30" font-weight="500"><tspan font-weight="650">Cerca de 0:</tspan> los grupos cambian mucho.</text>',
-        f'<text x="{left+790}" y="800" font-size="30" font-weight="500"><tspan font-weight="650">Cerca de 1:</tspan> los grupos se parecen mucho.</text>',
-        f'<text x="{left}" y="843" font-size="24" font-weight="400" fill="{MUTED}">Esta explicación corresponde al tramo no negativo del ARI.</text>',
-        f'<text x="{left}" y="930" font-size="34" font-weight="500">El mayor cambio en los agrupamientos departamentales se observó entre la prepandemia y la pandemia.</text>',
+        f'<text x="{left}" y="690" font-size="30" font-weight="500"><tspan font-weight="650">Cerca de 0:</tspan> los grupos cambian mucho.</text>',
+        f'<text x="{left+700}" y="690" font-size="30" font-weight="500"><tspan font-weight="650">Cerca de 1:</tspan> los grupos se parecen mucho.</text>',
+        f'<text x="{left}" y="728" font-size="24" font-weight="400" fill="{MUTED}">Esta explicación corresponde al tramo no negativo del ARI.</text>',
+        f'<text x="{left}" y="790" font-size="34" font-weight="500">El mayor cambio en los agrupamientos departamentales</text>',
+        f'<text x="{left}" y="832" font-size="34" font-weight="500">se observó entre la prepandemia y la pandemia.</text>',
         '</g></svg>',
     ])
     return "\n".join(parts)
