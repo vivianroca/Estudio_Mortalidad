@@ -23,14 +23,18 @@ import pandas as pd
 from scipy.cluster.hierarchy import cut_tree, linkage
 from scipy.optimize import linear_sum_assignment
 from sklearn.metrics import adjusted_rand_score
+from sklearn.metrics import silhouette_score
+from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.preprocessing import StandardScaler
+from clusterizacion_departamental import category_group_map
 
 
 PARQUET = ROOT / "data/processed/merge_final.parquet"
 REFERENCE_MATRIX = ROOT / "reports/clustering/matriz_top20_covid_incluido.csv"
 GEO_FILE = ROOT / "data/geo/departamentos_guatemala.geojson"
 DEPT_FILE = ROOT / "data/geo/correspondencia_departamentos.csv"
-OUT = ROOT / "reports/clustering/estabilidad_temporal"
+LEGACY_OUT = ROOT / "reports/clustering/estabilidad_temporal"
+OUT = ROOT / "reports/clustering/estabilidad_temporal_corregida"
 FIG = OUT / "figuras"
 PERIODS = {
     "Prepandemia (2009–2019)": (2009, 2019),
@@ -41,15 +45,15 @@ PERIOD_ORDER = list(PERIODS)
 CLUSTERS = (1, 2, 3)
 CLUSTER_COLORS = {1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c"}
 PROFILE_NAMES = {
-    1: "Digestivo–hepático",
-    2: "Cerebrovascular",
-    3: "Hepático–cardíaco",
+    1: "Perfil C1",
+    2: "Perfil C2",
+    3: "Perfil C3",
 }
-PROFILE_SHORT = {1: "D–H", 2: "C–V", 3: "H–C"}
+PROFILE_SHORT = {1: "C1", 2: "C2", 3: "C3"}
 PROFILE_DETAILS = {
-    1: "Otras gastroenteritis y colitis; fibrosis y cirrosis del hígado.",
-    2: "Accidente vascular encefálico; tumor maligno del estómago.",
-    3: "Enfermedad alcohólica del hígado; cirrosis; insuficiencia cardíaca.",
+    1: "Perfil pendiente de interpretación epidemiológica.",
+    2: "Perfil pendiente de interpretación epidemiológica.",
+    3: "Perfil pendiente de interpretación epidemiológica.",
 }
 DISPLAY_PERIODS = {
     PERIOD_ORDER[0]: "Prepandemia (2009–2019)",
@@ -80,7 +84,7 @@ def geometry_rings(geometry: dict) -> list[np.ndarray]:
     raise ValueError(f"Geometría geográfica no soportada: {kind}")
 
 
-def read_inputs() -> tuple[pd.DataFrame, list[str], pd.DataFrame, dict]:
+def read_inputs() -> tuple[pd.DataFrame, list[str], pd.DataFrame, dict, dict]:
     if not PARQUET.exists() or not REFERENCE_MATRIX.exists():
         raise FileNotFoundError("Falta merge_final.parquet o la matriz Top 20 de referencia.")
     top20 = pd.read_csv(REFERENCE_MATRIX, encoding="utf-8-sig")
@@ -91,11 +95,34 @@ def read_inputs() -> tuple[pd.DataFrame, list[str], pd.DataFrame, dict]:
             or non_disease_fields.intersection(features)):
         raise ValueError("La matriz de referencia no contiene las 20 enfermedades esperadas, incluida COVID-19.")
 
+    mapping = category_group_map()
+    v2_features = set(mapping["causa_generalizada_v2"].dropna().astype(str))
+    missing_features = [feature for feature in features if feature not in v2_features]
+    if missing_features:
+        raise ValueError(f"La matriz de referencia tiene causas ausentes del catálogo V2: {missing_features}")
+
     events = pd.read_parquet(PARQUET, columns=["anio", "depto_res", "enfermedad_normalizada"])
-    events = events.loc[events.depto_res.between(1, 22) & events.anio.between(2009, 2024)].copy()
+    input_rows = len(events)
+    input_diseases = events.enfermedad_normalizada.nunique(dropna=True)
+    if events.enfermedad_normalizada.isna().any():
+        raise ValueError("El Parquet contiene categorías enfermedad_normalizada nulas.")
+    enriched = events.merge(
+        mapping[["enfermedad_normalizada", "causa_generalizada_v2"]],
+        on="enfermedad_normalizada", how="left", validate="many_to_one",
+        indicator=True,
+    )
+    unmapped = int(enriched._merge.ne("both").sum())
+    if len(enriched) != input_rows or unmapped or enriched.causa_generalizada_v2.isna().any():
+        raise ValueError(
+            f"Cruce V2 incompleto: entrada={input_rows}, salida={len(enriched)}, sin mapa={unmapped}."
+        )
+    enriched = enriched.drop(columns="_merge")
+    events = enriched.loc[
+        enriched.depto_res.between(1, 22) & enriched.anio.between(2009, 2024)
+    ].copy()
     events["depto_res"] = events.depto_res.astype(int)
     events["anio"] = events.anio.astype(int)
-    events["enfermedad_normalizada"] = events.enfermedad_normalizada.astype("string")
+    events["causa_generalizada_v2"] = events.causa_generalizada_v2.astype("string")
 
     departments = pd.read_csv(DEPT_FILE, encoding="utf-8-sig")[["depto_res", "departamento_merge"]].drop_duplicates()
     departments["depto_res"] = departments.depto_res.astype(int)
@@ -105,7 +132,15 @@ def read_inputs() -> tuple[pd.DataFrame, list[str], pd.DataFrame, dict]:
     geo_codes = {int(feature["properties"]["depto_res"]) for feature in geo["features"]}
     if len(geo["features"]) != 22 or geo_codes != set(range(1, 23)):
         raise ValueError("El GeoJSON existente no tiene una correspondencia exacta de 22 departamentos.")
-    return events, features, departments, geo
+    audit = {
+        "parquet_rows": int(input_rows),
+        "unique_source_disease_categories": int(input_diseases),
+        "v2_mapping_categories": int(mapping.enfermedad_normalizada.nunique()),
+        "v2_join_rows": int(len(enriched)),
+        "v2_unmatched_rows": int(unmapped),
+        "features_not_in_v2": [],
+    }
+    return events, features, departments, geo, audit
 
 
 def period_matrices(events: pd.DataFrame, features: list[str]) -> tuple[dict[str, pd.DataFrame], dict[str, pd.Series], dict]:
@@ -117,18 +152,21 @@ def period_matrices(events: pd.DataFrame, features: list[str]) -> tuple[dict[str
         denominator = part.groupby("depto_res", observed=True).size().reindex(range(1, 23), fill_value=0)
         if denominator.eq(0).any():
             raise ValueError(f"Hay departamentos sin registros para {name}: {denominator[denominator.eq(0)].index.tolist()}")
-        num = (part.loc[part.enfermedad_normalizada.isin(features)]
-               .groupby(["depto_res", "enfermedad_normalizada"], observed=True).size()
+        num = (part.loc[part.causa_generalizada_v2.isin(features)]
+               .groupby(["depto_res", "causa_generalizada_v2"], observed=True).size()
                .unstack(fill_value=0).reindex(index=range(1, 23), columns=features, fill_value=0))
         matrix = num.div(denominator, axis=0)
         if matrix.isna().any().any() or not np.isfinite(matrix.to_numpy()).all():
             raise ValueError(f"La matriz contiene proporciones nulas o no finitas: {name}")
         periods[name] = matrix.astype(float)
         denominators[name] = denominator.astype(int)
+        zero_counts = matrix.eq(0).sum(axis=0).astype(int).to_dict()
         coverage[name] = {"registros_22_departamentos": int(denominator.sum()),
                           "departamentos": int(denominator.gt(0).sum()),
                           "anios_presentes": sorted(map(int, part.anio.unique())),
-                          "min_registros_departamento_periodo": int(denominator.min())}
+                          "min_registros_departamento_periodo": int(denominator.min()),
+                          "caracteristicas_con_registros": int((matrix.sum(axis=0) > 0).sum()),
+                          "ceros_por_caracteristica_en_22_departamentos": zero_counts}
     return periods, denominators, coverage
 
 
@@ -363,17 +401,97 @@ def render_profile_heatmap(frame: pd.DataFrame) -> None:
     export_figure(fig, "perfiles_epidemiologicos_por_periodo")
 
 
+def _cluster_sizes(labels: dict[str, pd.Series], version: str) -> list[dict]:
+    rows = []
+    for period in PERIOD_ORDER:
+        counts = labels[period].value_counts().reindex(CLUSTERS, fill_value=0)
+        for cluster, count in counts.items():
+            rows.append({"version": version, "periodo": period, "cluster_alineado": int(cluster),
+                         "departamentos": int(count), "porcentaje_departamentos": float(count / 22 * 100)})
+    return rows
+
+
+def _profile_tables(matrices: dict[str, pd.DataFrame], labels: dict[str, pd.Series], version: str):
+    profile_rows, top_rows, similarity_rows = [], [], []
+    means: dict[tuple[str, int], pd.Series] = {}
+    top_causes: dict[tuple[str, int], set[str]] = {}
+    for period in PERIOD_ORDER:
+        overall = matrices[period].mean(axis=0) * 100
+        for cluster in CLUSTERS:
+            members = labels[period].index[labels[period].eq(cluster)]
+            if len(members) == 0:
+                raise ValueError(f"Cluster vacío en {period}, C{cluster} ({version}).")
+            mean = matrices[period].loc[members].mean(axis=0) * 100
+            means[(period, cluster)] = mean
+            delta = mean - overall
+            ranked = delta.sort_values(ascending=False)
+            top_causes[(period, cluster)] = set(ranked.head(5).index.astype(str))
+            for cause in matrices[period].columns:
+                profile_rows.append({"version": version, "periodo": period,
+                                     "cluster_alineado": cluster, "departamentos": len(members),
+                                     "causa_generalizada_v2": cause,
+                                     "promedio_departamental_cluster_pct": float(mean[cause]),
+                                     "promedio_general_22_departamentos_pct": float(overall[cause]),
+                                     "diferencia_puntos_porcentuales": float(delta[cause])})
+            for rank, cause in enumerate(ranked.head(5).index, start=1):
+                top_rows.append({"version": version, "periodo": period,
+                                 "cluster_alineado": cluster, "departamentos": len(members),
+                                 "orden": rank, "causa_generalizada_v2": cause,
+                                 "promedio_departamental_cluster_pct": float(mean[cause]),
+                                 "promedio_general_22_departamentos_pct": float(overall[cause]),
+                                 "diferencia_puntos_porcentuales": float(delta[cause])})
+
+    for cluster in CLUSTERS:
+        anchor = means[(PERIOD_ORDER[0], cluster)].to_numpy().reshape(1, -1)
+        anchor_top = top_causes[(PERIOD_ORDER[0], cluster)]
+        for period in PERIOD_ORDER:
+            profile = means[(period, cluster)].to_numpy().reshape(1, -1)
+            current_top = top_causes[(period, cluster)]
+            union = anchor_top | current_top
+            similarity_rows.append({"version": version, "cluster_alineado": cluster,
+                                    "periodo_referencia": PERIOD_ORDER[0], "periodo": period,
+                                    "similitud_coseno_composicion": float(cosine_similarity(anchor, profile)[0, 0]),
+                                    "jaccard_top5_causas_distintivas": float(len(anchor_top & current_top) / len(union)) if union else 1.0,
+                                    "causas_top5_compartidas": " | ".join(sorted(anchor_top & current_top))})
+    return pd.DataFrame(profile_rows), pd.DataFrame(top_rows), pd.DataFrame(similarity_rows)
+
+
 def run() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    events, features, departments, geo = read_inputs()
+    events, features, departments, geo, join_audit = read_inputs()
     matrices, denominators, coverage = period_matrices(events, features)
     labels_raw, z_by_period, scaler = standardize_and_cluster(matrices)
     labels, mappings = align_labels(labels_raw, matrices, z_by_period)
 
     sensitivity_features = [f for f in features if f != "COVID-19"]
+    if len(sensitivity_features) != 19:
+        raise ValueError("La sensibilidad debe retirar únicamente COVID-19 y conservar 19 características.")
     sensitivity_matrices = {period: matrices[period][sensitivity_features] for period in PERIOD_ORDER}
     sensitivity_raw, sensitivity_z, sensitivity_scaler = standardize_and_cluster(sensitivity_matrices)
     sensitivity_labels, sensitivity_mappings = align_labels(sensitivity_raw, sensitivity_matrices, sensitivity_z)
+
+    covid_by_period = {
+        period: int((events.loc[events.anio.between(*PERIODS[period]), "causa_generalizada_v2"] == "COVID-19").sum())
+        for period in PERIOD_ORDER
+    }
+    if covid_by_period[PERIOD_ORDER[1]] + covid_by_period[PERIOD_ORDER[2]] == 0:
+        raise ValueError("La característica COVID-19 no tiene registros en los períodos pandémico y pospandémico.")
+
+    feature_rows = []
+    for period in PERIOD_ORDER:
+        matrix = matrices[period]
+        for feature in features:
+            feature_rows.append({"periodo": period, "causa_generalizada_v2": feature,
+                                 "registros": int(round(matrix[feature].mul(denominators[period]).sum())),
+                                 "departamentos_con_valor_cero": int(matrix[feature].eq(0).sum()),
+                                 "departamentos": 22,
+                                 "min_proporcion": float(matrix[feature].min()),
+                                 "max_proporcion": float(matrix[feature].max()),
+                                 "promedio_departamental_pct": float(matrix[feature].mean() * 100)})
+    feature_audit = pd.DataFrame(feature_rows)
+    zero_everywhere = (feature_audit.groupby("causa_generalizada_v2").registros.sum() == 0)
+    if zero_everywhere.any():
+        raise ValueError(f"Características sin registros tras el cruce V2: {zero_everywhere[zero_everywhere].index.tolist()}")
 
     assignments = []
     for period in PERIOD_ORDER:
@@ -385,6 +503,18 @@ def run() -> None:
                                 "cluster_sin_covid_alineado": int(sensitivity_labels[period].loc[dept])})
     assignment_df = pd.DataFrame(assignments).merge(departments, on="depto_res", validate="many_to_one")
     assignment_df.to_csv(OUT / "asignaciones_cluster_periodo.csv", encoding="utf-8-sig", index=False)
+
+    # Persist only department-level aggregates. The earlier results remain untouched in LEGACY_OUT.
+    matrix_dir = OUT / "matrices"
+    matrix_dir.mkdir(exist_ok=True)
+    for period in PERIOD_ORDER:
+        slug = {PERIOD_ORDER[0]: "prepandemia", PERIOD_ORDER[1]: "pandemia", PERIOD_ORDER[2]: "postpandemia"}[period]
+        base = matrices[period].join(denominators[period].rename("defunciones_departamento"))
+        base.index.name = "depto_res"
+        base.to_csv(matrix_dir / f"matriz_{slug}_top20_covid_incluido.csv", encoding="utf-8-sig")
+        base[sensitivity_features + ["defunciones_departamento"]].to_csv(
+            matrix_dir / f"matriz_{slug}_top19_covid_excluido.csv", encoding="utf-8-sig"
+        )
 
     ari_rows = []
     for version, assigned in [("COVID-19 incluido", labels), ("COVID-19 excluido", sensitivity_labels)]:
@@ -400,23 +530,86 @@ def run() -> None:
     ari = pd.DataFrame(ari_rows)
     ari.to_csv(OUT / "ari_estabilidad_temporal.csv", encoding="utf-8-sig", index=False)
 
-    transitions = []
-    for i in range(len(PERIOD_ORDER) - 1):
-        a, b = PERIOD_ORDER[i], PERIOD_ORDER[i + 1]
-        pair = pd.DataFrame({"cluster_a": labels[a], "cluster_b": labels[b]})
-        counts = pair.groupby(["cluster_a", "cluster_b"]).size()
-        for (ca, cb), count in counts.items():
-            transitions.append({"periodo_a": a, "periodo_b": b, "cluster_a": int(ca), "cluster_b": int(cb),
-                                "departamentos": int(count)})
-    pd.DataFrame(transitions).to_csv(OUT / "transiciones_clusters.csv", encoding="utf-8-sig", index=False)
+    silhouette_rows = []
+    for version, raw, z_values in [
+        ("COVID-19 incluido", labels_raw, z_by_period),
+        ("COVID-19 excluido", sensitivity_raw, sensitivity_z),
+    ]:
+        for period in PERIOD_ORDER:
+            silhouette_rows.append({"version": version, "periodo": period, "k": 3,
+                                    "silhouette": float(silhouette_score(z_values[period], raw[period]))})
+    silhouette = pd.DataFrame(silhouette_rows)
+    silhouette.to_csv(OUT / "silhouette_por_periodo.csv", encoding="utf-8-sig", index=False)
 
-    for period in PERIOD_ORDER:
-        make_map(period, labels[period], geo, departments)
-    make_sankey(labels)
-    stability = make_stability_heatmap(labels, departments)
-    profiles = make_profile_heatmap(matrices, labels)
+    transitions = []
+    transition_tables = []
+    for version, assigned in [("COVID-19 incluido", labels), ("COVID-19 excluido", sensitivity_labels)]:
+        current_transitions = []
+        for i in range(len(PERIOD_ORDER) - 1):
+            a, b = PERIOD_ORDER[i], PERIOD_ORDER[i + 1]
+            pair = pd.DataFrame({"cluster_a": assigned[a], "cluster_b": assigned[b]})
+            flows = pd.crosstab(pair.cluster_a, pair.cluster_b).reindex(index=CLUSTERS, columns=CLUSTERS, fill_value=0)
+            for ca in CLUSTERS:
+                for cb in CLUSTERS:
+                    count = int(flows.loc[ca, cb])
+                    if count:
+                        row = {"version": version, "periodo_a": a, "periodo_b": b,
+                               "cluster_a": int(ca), "cluster_b": int(cb), "departamentos": count}
+                        transitions.append(row)
+                        current_transitions.append(row)
+            for cluster in CLUSTERS:
+                if int(flows.loc[cluster].sum()) != int(assigned[a].eq(cluster).sum()):
+                    raise ValueError(f"Flujos de salida no concilian para {a}, C{cluster}, {version}.")
+                if int(flows[cluster].sum()) != int(assigned[b].eq(cluster).sum()):
+                    raise ValueError(f"Flujos de entrada no concilian para {b}, C{cluster}, {version}.")
+        transition_tables.extend(current_transitions)
+    transition_df = pd.DataFrame(transitions)
+    transition_df.to_csv(OUT / "transiciones_clusters.csv", encoding="utf-8-sig", index=False)
+
+    size_rows = _cluster_sizes(labels, "COVID-19 incluido") + _cluster_sizes(sensitivity_labels, "COVID-19 excluido")
+    cluster_sizes = pd.DataFrame(size_rows)
+    cluster_sizes.to_csv(OUT / "departamentos_por_cluster.csv", encoding="utf-8-sig", index=False)
+
+    stability_frames = []
+    for version, assigned in [("COVID-19 incluido", labels), ("COVID-19 excluido", sensitivity_labels)]:
+        table = pd.DataFrame({period: assigned[period] for period in PERIOD_ORDER})
+        table.index.name = "depto_res"
+        table = table.join(departments.set_index("depto_res").departamento_merge)
+        table["version"] = version
+        table["estado"] = np.where(table[PERIOD_ORDER].nunique(axis=1).eq(1), "Estable", "Cambió")
+        table = table.reset_index()
+        stability_frames.append(table)
+    stability = pd.concat(stability_frames, ignore_index=True)
+    stability.to_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig", index=False)
+
+    profile_frames, top_frames, similarity_frames = [], [], []
+    for version, active_matrices, assigned in [
+        ("COVID-19 incluido", matrices, labels),
+        ("COVID-19 excluido", sensitivity_matrices, sensitivity_labels),
+    ]:
+        profile_df, top_df, similarity_df = _profile_tables(active_matrices, assigned, version)
+        profile_frames.append(profile_df); top_frames.append(top_df); similarity_frames.append(similarity_df)
+        if version == "COVID-19 incluido":
+            wide = pd.DataFrame([
+                active_matrices[period].loc[assigned[period].index[assigned[period].eq(cluster)]].mean(axis=0) * 100
+                for period in PERIOD_ORDER for cluster in CLUSTERS
+            ], index=[f"{period} · C{cluster} (n={int(assigned[period].eq(cluster).sum())})"
+                     for period in PERIOD_ORDER for cluster in CLUSTERS],
+               columns=features)
+            wide.rename_axis("periodo_cluster").to_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig")
+    profiles_long = pd.concat(profile_frames, ignore_index=True)
+    profiles_long.to_csv(OUT / "composicion_perfiles_detalle.csv", encoding="utf-8-sig", index=False)
+    pd.concat(top_frames, ignore_index=True).to_csv(OUT / "causas_distintivas_por_perfil.csv", encoding="utf-8-sig", index=False)
+    pd.concat(similarity_frames, ignore_index=True).to_csv(OUT / "comparabilidad_perfiles.csv", encoding="utf-8-sig", index=False)
+    feature_audit.to_csv(OUT / "auditoria_caracteristicas.csv", encoding="utf-8-sig", index=False)
 
     summary = {
+        "fuente": str(PARQUET.relative_to(ROOT)),
+        "catalogo_v2": str((ROOT / "reports/catalogo_causas_generalizadas_v2.xlsx").relative_to(ROOT)),
+        "cruce": "El mismo category_group_map() utilizado por src/clusterizacion_departamental.py; unión muchos-a-uno por enfermedad_normalizada.",
+        "validacion_cruce": join_audit,
+        "validacion_registros_22_departamentos": int(sum(item["registros_22_departamentos"] for item in coverage.values())),
+        "covid_registros_por_periodo": covid_by_period,
         "periodos": PERIODS,
         "top20_enfermedades_referencia": features,
         "caracteristicas_sin_covid": sensitivity_features,
@@ -430,12 +623,17 @@ def run() -> None:
         "scaler_scale": scaler.scale_.tolist(),
         "scaler_mean_sin_covid": sensitivity_scaler.mean_.tolist(),
         "scaler_scale_sin_covid": sensitivity_scaler.scale_.tolist(),
-        "departamentos_estables_tres_periodos": int(stability.estado.eq("Estable").sum()),
-        "departamentos_con_cambio": int(stability.estado.eq("Cambió").sum()),
+        "departamentos_estables_tres_periodos": int(stability.loc[stability.version.eq("COVID-19 incluido"), "estado"].eq("Estable").sum()),
+        "departamentos_con_cambio": int(stability.loc[stability.version.eq("COVID-19 incluido"), "estado"].eq("Cambió").sum()),
+        "silhouette_por_periodo": silhouette.to_dict("records"),
+        "figuras_generadas": False,
         "interpretacion": "Proporciones dentro de defunciones registradas por departamento y período; no son tasas poblacionales. El clustering es exploratorio.",
         "artefactos": [
-            "asignaciones_cluster_periodo.csv", "ari_estabilidad_temporal.csv", "transiciones_clusters.csv",
-            "estabilidad_departamental.csv", "perfiles_epidemiologicos_periodo.csv"
+            "asignaciones_cluster_periodo.csv", "ari_estabilidad_temporal.csv", "silhouette_por_periodo.csv",
+            "transiciones_clusters.csv", "departamentos_por_cluster.csv", "estabilidad_departamental.csv",
+            "perfiles_epidemiologicos_periodo.csv", "composicion_perfiles_detalle.csv",
+            "causas_distintivas_por_perfil.csv", "comparabilidad_perfiles.csv", "auditoria_caracteristicas.csv",
+            "matrices/*.csv"
         ],
     }
     (OUT / "resumen_estabilidad.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -443,30 +641,13 @@ def run() -> None:
     print("Top 20 enfermedades fijas:", len(features), "| sensibilidad sin COVID-19:", len(sensitivity_features))
     print("Cobertura por período:", json.dumps(coverage, ensure_ascii=False))
     print("ARI:", ari.to_string(index=False))
-    print("Departamentos estables/cambiaron:", summary["departamentos_estables_tres_periodos"], "/", summary["departamentos_con_cambio"])
+    print("Silhouette:", silhouette.to_string(index=False))
+    print("COVID-19 por período:", covid_by_period)
+    print("Departamentos estables/cambiaron (incluye COVID):", summary["departamentos_estables_tres_periodos"], "/", summary["departamentos_con_cambio"])
     print("Resultados nuevos en:", OUT)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plots-only", action="store_true", help="Regenera figuras desde asignaciones y perfiles guardados; no vuelve a ejecutar Ward.")
-    args = parser.parse_args()
-    if args.plots_only:
-        saved_assignments = pd.read_csv(OUT / "asignaciones_cluster_periodo.csv", encoding="utf-8-sig")
-        saved_departments = pd.read_csv(DEPT_FILE, encoding="utf-8-sig")[ ["depto_res", "departamento_merge"] ]
-        saved_geo = json.loads(GEO_FILE.read_text(encoding="utf-8"))
-        saved_labels = {
-            period: (saved_assignments.loc[saved_assignments.periodo.eq(period)]
-                     .set_index("depto_res").cluster_alineado.astype(int).reindex(range(1, 23)))
-            for period in PERIOD_ORDER
-        }
-        for period in PERIOD_ORDER:
-            render_map(period, saved_labels[period], saved_geo)
-        make_sankey(saved_labels)
-        saved_stability = pd.read_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig", index_col="depto_res")
-        render_stability_heatmap(saved_stability)
-        saved_profiles = pd.read_csv(OUT / "perfiles_epidemiologicos_periodo.csv", encoding="utf-8-sig", index_col=0)
-        render_profile_heatmap(saved_profiles)
-        print("Se regeneraron seis figuras desde resultados existentes; no se ejecutó clustering ni se reescribieron asignaciones.")
-    else:
-        run()
+    parser.parse_args()
+    run()
