@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  --blue: #3A6EA5;
+  --terracotta: #C96A4A;
+  --sage: #6B8E5E;
+  --ink: #16324F;
+  --muted: #536579;
+  --paper: #F4F7FA;
+  --panel-border: #DCE5ED;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font-family: Inter, "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
+}
+.page { width: min(100%, 2500px); margin: 0 auto; padding: 26px 30px 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 12px; }
+.eyebrow { margin: 0 0 7px; color: var(--muted); font-size: 13px; font-weight: 750; letter-spacing: .13em; }
+h1 { margin: 0; font-size: clamp(31px, 2.5vw, 56px); line-height: 1.1; letter-spacing: -.025em; font-weight: 750; }
+.subtitle { margin: 9px 0 0; color: var(--muted); font-size: clamp(17px, 1.2vw, 24px); }
+.method-note { max-width: 610px; margin: 0 0 3px; color: var(--muted); font-size: 16px; line-height: 1.45; }
+.heatmap-figure { margin: 8px 0 0; padding: 0; }
+.heatmap-figure img { display: block; width: 100%; height: auto; background: white; }
+.heatmap-figure figcaption { margin: 8px 3px 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.notes p { margin: 0; }
+.notes p:first-child { grid-column: 1 / -1; }
+.notes a { color: var(--blue); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+footer { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--panel-border); color: var(--muted); font-size: 13px; }
+@media (max-width: 1050px) {
+  .page-header { align-items: start; flex-direction: column; gap: 10px; }
+  .method-note { max-width: 800px; }
+  .notes { grid-template-columns: 1fr; }
+  .notes p:first-child { grid-column: auto; }
+}
+@media (max-width: 560px) { .page { padding: 18px 12px; } .eyebrow { font-size: 10px; } .method-note,.heatmap-figure figcaption,.notes { font-size: 12px; } }
+@media print { .page { width: 100%; max-width: none; padding: 8mm; } .notes { break-inside: avoid; } }
