@@ -15,9 +15,10 @@ h1 { margin:0; font-size:clamp(27px,1.9vw,45px); line-height:1.02; letter-spacin
 .period-corner,.cluster-corner { display:flex; align-items:center; padding-left:8px; }
 .period-band { display:flex; justify-content:center; align-items:baseline; gap:.35em; min-height:34px; padding:4px 3px 3px; border-radius:7px; background:#EAF0F5; font-size:1.385vw; line-height:1.05; font-weight:800; text-align:center; white-space:nowrap; }
 .period-band span { font-weight:650; }
-.cluster-head { display:flex; min-width:0; min-height:82px; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:5px 3px 4px; border:1px solid var(--panel-border); border-top:5px solid var(--cluster); border-radius:7px; background:#fff; text-align:center; }
+.cluster-head { display:flex; min-width:0; align-items:center; justify-content:center; margin:0; padding:0; border:0; background:transparent; text-align:center; }
 .cluster-id { color:var(--cluster); font-size:1.4vw; line-height:1; font-weight:850; }
-.cluster-count { display:block; color:var(--muted); font-size:1.1025vw; line-height:1.02; font-weight:400; }
+.count-label { display:flex; align-items:center; min-width:0; color:var(--muted); font-size:1vw; line-height:1.05; font-weight:500; }
+.cluster-count { display:flex; align-items:center; justify-content:center; min-width:0; margin:0; padding:0; color:var(--muted); font-size:1.1025vw; line-height:1.02; font-weight:400; }
 .section-row { grid-column:1/-1; display:flex; align-items:center; min-height:26px; margin-top:1px; padding:1px 5px 0; border-top:1px solid #9AABBA; color:var(--muted); font-size:1vw; line-height:1.05; font-weight:500; }
 .cause-name { display:flex; align-items:center; min-width:0; min-height:56px; padding:3px 5px; font-size:1.35625vw; line-height:1.02; font-weight:400; overflow-wrap:anywhere; }
 .value-cell { display:flex; align-items:center; justify-content:center; min-width:0; min-height:56px; padding:2px; border-radius:5px; background:var(--cell); color:var(--cell-text); font-size:1.1025vw; line-height:1; font-weight:400; font-variant-numeric:tabular-nums; }

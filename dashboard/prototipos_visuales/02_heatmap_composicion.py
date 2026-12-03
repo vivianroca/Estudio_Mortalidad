@@ -123,12 +123,12 @@ def load_values():
 
 
 def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map: dict[tuple[str, int], int]) -> tuple[str, dict]:
-    # Fixed poster dimensions: 23 × 11.73 inches at 300 dpi.
-    width, height = 6900, 3260
+    # Fixed poster width; compact header height while retaining legible lettering.
+    width, height = 6900, 3240
     left, label_w, cell_w = 70, 1200, 620
     table_x = left + label_w
     top = 170
-    group_h, cluster_h = 130, 210
+    group_h, cluster_h = 150, 170
     main_header_y = top + group_h + cluster_h
     rows = [
         ("section", "Principales causas de mortalidad"),
@@ -139,7 +139,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
     ]
     y0 = main_header_y + 32
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="23in" height="10.8667in" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="23in" height="10.8in" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Composición de los perfiles de mortalidad</title>',
         '<desc id="desc">Heatmap de diez causas en nueve combinaciones de período y perfil. Las celdas muestran el promedio porcentual departamental.</desc>',
         f'<rect width="{width}" height="{height}" fill="#FFFFFF"/>',
@@ -152,15 +152,22 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
     for pi, (period, period_title, years) in enumerate(PERIODS):
         gx = table_x + pi * 3 * cell_w
         parts.append(f'<rect x="{gx}" y="{top}" width="{3*cell_w}" height="{group_h-9}" rx="15" fill="#EAF0F5"/>')
-        parts.append(f'<text x="{gx+3*cell_w/2}" y="{top+103}" text-anchor="middle" font-size="98" font-weight="750">{esc(period_title)} · {esc(years)}</text>')
+        parts.append(f'<text x="{gx+3*cell_w/2}" y="{top+115}" text-anchor="middle" font-size="98" font-weight="750">{esc(period_title)} · {esc(years)}</text>')
         for ci in range(3):
             cluster = ci + 1
             x = gx + ci * cell_w
             n = counts_map[(period, cluster)]
-            parts.append(f'<rect x="{x+5}" y="{top+group_h+3}" width="{cell_w-10}" height="{cluster_h-10}" rx="15" fill="#FFFFFF" stroke="{GRID}" stroke-width="2"/>')
-            parts.append(f'<rect x="{x+5}" y="{top+group_h+3}" width="{cell_w-10}" height="18" rx="8" fill="{COLORS[cluster]}"/>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+90}" text-anchor="middle" font-size="100" font-weight="800" fill="{COLORS[cluster]}">C{cluster}</text>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+180}" text-anchor="middle" font-size="78" font-weight="400" fill="{MUTED}">n={n}</text>')
+            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+75}" text-anchor="middle" font-size="100" font-weight="800" fill="{COLORS[cluster]}">C{cluster}</text>')
+            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+142}" text-anchor="middle" font-size="78" font-weight="400" fill="{MUTED}">{n}</text>')
+
+    count_row_y = top + group_h + 142
+    parts.append(f'<text x="{left}" y="{count_row_y}" font-size="60" font-weight="500" fill="{MUTED}">N.º de departamentos</text>')
+    for pi, (period, _, _) in enumerate(PERIODS):
+        for ci in range(3):
+            cluster = ci + 1
+            x = table_x + (pi * 3 + ci) * cell_w
+            n = counts_map[(period, cluster)]
+            parts.append(f'<text x="{x+cell_w/2}" y="{count_row_y}" text-anchor="middle" font-size="78" font-weight="400" fill="{MUTED}">{n}</text>')
 
     # Column-level counts agree with prototype 01 and sum to 22.
     values = {}
@@ -215,7 +222,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
                 cell_records.append({"tipo_fila":"causa","bloque":group,"periodo":period,"cluster":f"C{cluster}","perfil_descriptivo":PROFILE_NAMES[(period,cluster)],"departamentos":counts_map[(period,cluster)],"causa_visible":display,"causa_generalizada_v2":exact,"promedio_departamental_cluster_pct":val,"valor_mostrado_pct":round(val,1)})
         y += row_h
 
-    parts.append(f'<text x="{left}" y="3210" font-size="38" fill="{MUTED}">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</text>')
+    parts.append(f'<text x="{left}" y="3190" font-size="38" fill="{MUTED}">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</text>')
     parts.append('</g></svg>')
     counts_by_cause = feature_catalog.set_index("causa_generalizada_v2")["defunciones_catalogo_v2"].to_dict()
     for record in cell_records:
@@ -274,11 +281,13 @@ def render_html_heatmap(meta: dict, counts_map: dict[tuple[str, int], int]) -> s
     for period, _, _ in PERIODS:
         for cluster in (1, 2, 3):
             n = counts_map[(period, cluster)]
-            pieces.append(
-                f'<div class="cluster-head" style="--cluster:{COLORS[cluster]}">'
-                f'<b class="cluster-id">C{cluster}</b>'
-                f'<span class="cluster-count">n={n}</span></div>'
-            )
+            pieces.append(f'<div class="cluster-head"><b class="cluster-id" style="--cluster:{COLORS[cluster]}">C{cluster}</b></div>')
+
+    pieces.append('<div class="count-label">N.º de departamentos</div>')
+    for period, _, _ in PERIODS:
+        for cluster in (1, 2, 3):
+            n = counts_map[(period, cluster)]
+            pieces.append(f'<div class="cluster-count">{n}</div>')
 
     for display, exact, group in CAUSES:
         if display == "COVID-19":
