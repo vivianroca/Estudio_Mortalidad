@@ -62,6 +62,12 @@ SECONDARY = "#536579"
 BOUNDARY = "#FFFFFF"
 PAGE = "#F4F7FA"
 CARD_BORDER = "#DCE5ED"
+PANEL_W = 2560
+PANEL_H = 2040
+MAP_BOX = (45, 285, 1500, 1460)
+LEGEND_X = 1640
+LEGEND_Y = 500
+BAR_Y = 1870
 
 
 def norm(value: str) -> str:
@@ -128,10 +134,10 @@ def polygon_rings(feature):
     return geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
 
 
-def map_paths_svg(geo, assignments_for_period, panel_x=0, panel_y=0, width=1000, height=1240):
+def map_paths_svg(geo, assignments_for_period, panel_x=0, panel_y=0, width=PANEL_W, height=PANEL_H):
     minx, maxx, miny, maxy, xscale = geometry_bounds(geo)
     # Área cartográfica fija en todos los paneles: idéntica escala y encuadre.
-    mx, my, mw, mh = panel_x + 52, panel_y + 145, 600, 785
+    mx, my, mw, mh = panel_x + MAP_BOX[0], panel_y + MAP_BOX[1], MAP_BOX[2], MAP_BOX[3]
     scale = min(mw / (maxx - minx), mh / (maxy - miny))
     drawn_w, drawn_h = (maxx - minx) * scale, (maxy - miny) * scale
     left, top = mx + (mw - drawn_w) / 2, my + (mh - drawn_h) / 2
@@ -164,29 +170,43 @@ def map_paths_svg(geo, assignments_for_period, panel_x=0, panel_y=0, width=1000,
 PERIOD_BY_KEY = {p["key"]: p for p in PERIODS}
 
 
+def wrap_profile_svg(name, max_chars=20):
+    if len(name) <= max_chars:
+        return [name]
+    if "-" in name:
+        left, right = name.split("-", 1)
+        if len(left) <= max_chars and len(right) <= max_chars:
+            return [left + "-", right]
+    return [name[i:i + max_chars] for i in range(0, len(name), max_chars)]
+
+
 def panel_svg(period, assignments, geo, x=0, standalone=False):
     rows = assignments[assignments.periodo == period["key"]].set_index("depto_res").to_dict("index")
     group, bounds, _ = map_paths_svg(geo, rows, panel_x=x)
-    title_x = x + 52
+    title_x = x + 70
     out = [f'<g class="map-panel" transform="translate(0 0)">',
-           f'<rect x="{x+10}" y="18" width="980" height="1080" rx="22" fill="#FFFFFF" stroke="{CARD_BORDER}" stroke-width="2"/>']
-    out.append(f'<text x="{title_x}" y="54" class="period-title">{esc(period["title"])}</text>')
-    out.append(f'<text x="{title_x}" y="91" class="period-years">{esc(period["years"])}</text>')
+           f'<rect x="{x+10}" y="18" width="2540" height="2010" rx="34" fill="#FFFFFF" stroke="{CARD_BORDER}" stroke-width="3"/>']
+    out.append(f'<text x="{title_x}" y="145" class="period-title">{esc(period["title"])}</text>')
+    out.append(f'<text x="{title_x}" y="225" class="period-years">{esc(period["years"])}</text>')
     out.append(group)
 
     # Leyenda independiente, fuera del mapa.
-    lx, ly = x + 690, 175
+    lx, ly = x + LEGEND_X, LEGEND_Y
     out.append(f'<text x="{lx}" y="{ly}" class="legend-heading">Perfiles del período</text>')
     for i, (cluster, (name, count)) in enumerate(period["profiles"].items()):
-        yy = ly + 48 + i * 104
+        yy = ly + 220 + i * 380
         pct = count / 22 * 100
-        out.append(f'<rect x="{lx}" y="{yy-22}" width="22" height="22" rx="2" fill="{COLORS[cluster]}"/>')
-        out.append(f'<text x="{lx+36}" y="{yy-4}" class="legend-cluster">C{cluster} · {esc(name)}</text>')
-        out.append(f'<text x="{lx+36}" y="{yy+25}" class="legend-count">{count} departamentos · {pct:.1f}%</text>')
+        out.append(f'<rect x="{lx}" y="{yy-56}" width="68" height="68" rx="8" fill="{COLORS[cluster]}"/>')
+        name_x, name_y = lx + 102, yy - 5
+        for line_no, line in enumerate(wrap_profile_svg(name)):
+            dy = 0 if line_no == 0 else 72
+            out.append(f'<text x="{name_x}" y="{name_y + dy}" class="legend-cluster">{esc(line)}</text>')
+        out.append(f'<text x="{name_x}" y="{yy+150}" class="legend-count">{count} departamentos</text>')
+        out.append(f'<text x="{x+2500}" y="{yy+150}" text-anchor="end" class="legend-pct">{pct:.1f}%</text>')
 
     # Barra apilada proporcional a los 22 departamentos.
-    bx, by, bw, bh = x + 52, 1016, 890, 24
-    out.append(f'<text x="{bx}" y="{by-28}" class="bar-label">Distribución de los 22 departamentos</text>')
+    bx, by, bw, bh = x + 70, BAR_Y, 2420, 42
+    out.append(f'<text x="{bx}" y="{by-36}" class="bar-label">Distribución de los 22 departamentos</text>')
     offset = 0
     for cluster, (_, count) in period["profiles"].items():
         seg = bw * count / 22
@@ -196,15 +216,19 @@ def panel_svg(period, assignments, geo, x=0, standalone=False):
     return "\n".join(out)
 
 
+def svg_styles():
+    return f'''<defs><style>
+text {{ font-family: Arial, Helvetica, sans-serif; fill: {TEXT}; }}
+.period-title {{ font-size: 108px; font-weight: 700; }} .period-years {{ font-size: 78px; font-weight: 600; fill:{SECONDARY}; }}
+.legend-heading,.bar-label {{ font-size:68px; font-weight:700; }} .legend-cluster {{ font-size:76px; font-weight:700; }} .legend-count {{ font-size:64px; fill:{SECONDARY}; }} .legend-pct {{ font-size:74px; font-weight:700; fill:{TEXT}; }}
+.department {{ cursor: pointer; transition: opacity .12s ease; }} .department:hover {{ opacity:.76; stroke:{TEXT}; stroke-width:3.5; }}
+</style></defs>'''
+
+
 def svg_document(content, width, height, viewbox=None):
     vb = viewbox or f"0 0 {width} {height}"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}" viewBox="{vb}" role="img" aria-label="Mapas temporales de perfiles de mortalidad">
-<defs><style>
-text {{ font-family: Arial, Helvetica, sans-serif; fill: {TEXT}; }}
-.period-title {{ font-size: 34px; font-weight: 700; }} .period-years {{ font-size: 23px; fill:{SECONDARY}; }}
-.legend-heading,.bar-label {{ font-size:21px; font-weight:700; }} .legend-cluster {{ font-size:18px; font-weight:700; }} .legend-count {{ font-size:16px; fill:{SECONDARY}; }}
-.department {{ cursor: pointer; transition: opacity .12s ease; }} .department:hover {{ opacity:.76; stroke:{TEXT}; stroke-width:3.5; }}
-</style></defs>
+{svg_styles()}
 <rect width="100%" height="100%" fill="{PAGE}"/>
 {content}
 </svg>'''
@@ -216,7 +240,7 @@ def write_html(assignments, geo, stable_count, changed_count):
         panel = panel_svg(period, assignments, geo)
         # Remove the panel group so inline SVG itself uses a clean viewBox.
         inner = panel.removeprefix('<g class="map-panel" transform="translate(0 0)">').removesuffix('</g>')
-        embedded.append(f'<section class="period-panel" aria-label="{esc(period["title"])} {esc(period["years"])}"><svg class="period-map" viewBox="0 0 1000 1120" role="img" aria-label="Mapa de perfiles de {esc(period["title"])} {esc(period["years"])}">{inner}</svg></section>')
+        embedded.append(f'<section class="period-panel" aria-label="{esc(period["title"])} {esc(period["years"])}"><svg class="period-map" viewBox="0 0 {PANEL_W} {PANEL_H}" role="img" aria-label="Mapa de perfiles de {esc(period["title"])} {esc(period["years"])}">{svg_styles()}{inner}</svg></section>')
     changed_pct = changed_count / (stable_count + changed_count) * 100
     summary = f'''<section class="finding" aria-label="Hallazgo principal"><strong>{changed_pct:.1f}%</strong><p><b>{changed_count} de los {stable_count + changed_count} departamentos</b> cambiaron de agrupamiento al menos una vez.</p><small>El análisis compara agrupamientos territoriales alineados; la composición de causas que distingue cada perfil puede variar entre períodos. Porcentajes calculados sobre los {stable_count + changed_count} departamentos, no sobre defunciones.</small></section>'''
     # The panels share a horizontal grid and retain map-first hierarchy.
@@ -231,7 +255,7 @@ def write_html(assignments, geo, stable_count, changed_count):
 
 def generate_composition_png(assignments, geo, output, stable_count, changed_count):
     # Rasteriza la misma composición SVG con Pillow, sin backend gráfico externo.
-    image = Image.new("RGB", (3300, 1380), PAGE)
+    image = Image.new("RGB", (7800, 2600), PAGE)
     draw = ImageDraw.Draw(image)
     font_dir = Path("/System/Library/Fonts/Supplemental")
     regular = font_dir / "Arial.ttf"
@@ -246,20 +270,21 @@ def generate_composition_png(assignments, geo, output, stable_count, changed_cou
         except OSError:
             return ImageFont.load_default()
 
-    draw.text((90, 28), "Evolución territorial de los perfiles de mortalidad", fill=TEXT, font=font(38, True))
-    draw.text((90, 77), "Guatemala | 2009–2024", fill=SECONDARY, font=font(24))
-    draw.text((3210, 44), "C1–C3 y colores alineados; composición epidemiológica variable entre períodos", fill=SECONDARY, font=font(17), anchor="ra")
+    draw.text((100, 28), "Evolución territorial de los perfiles de mortalidad", fill=TEXT, font=font(116, True))
+    draw.text((105, 170), "Guatemala | 2009–2024", fill=SECONDARY, font=font(72))
+    draw.text((7700, 75), "C1–C3 y colores alineados; composición epidemiológica variable entre períodos", fill=SECONDARY, font=font(42), anchor="ra")
     minx, maxx, miny, maxy, xscale = geometry_bounds(geo)
-    mw, mh = 600, 785
+    mw, mh = MAP_BOX[2], MAP_BOX[3]
     scale = min(mw / (maxx-minx), mh / (maxy-miny))
     draw_w, draw_h = (maxx-minx)*scale, (maxy-miny)*scale
     for i, period in enumerate(PERIODS):
-        xbase = i * 1100
-        draw.rounded_rectangle((xbase+10, 105, xbase+990, 1120), radius=24, fill="white", outline=CARD_BORDER, width=2)
-        draw.text((xbase+52, 124), period["title"], fill=TEXT, font=font(34, True))
-        draw.text((xbase+52, 164), period["years"], fill=SECONDARY, font=font(23))
-        map_x = xbase + 52 + (mw-draw_w)/2
-        map_y = 145 + (mh-draw_h)/2
+        xbase = i * 2600
+        panel_y = 250
+        draw.rounded_rectangle((xbase+10, panel_y+18, xbase+2550, panel_y+2028), radius=34, fill="white", outline=CARD_BORDER, width=3)
+        draw.text((xbase+70, panel_y+62), period["title"], fill=TEXT, font=font(108, True))
+        draw.text((xbase+72, panel_y+165), period["years"], fill=SECONDARY, font=font(78))
+        map_x = xbase + MAP_BOX[0] + (mw-draw_w)/2
+        map_y = panel_y + MAP_BOX[1] + (mh-draw_h)/2
         rows = assignments[assignments.periodo == period["key"]].set_index("depto_res").to_dict("index")
 
         def project(lon, lat):
@@ -272,16 +297,19 @@ def generate_composition_png(assignments, geo, output, stable_count, changed_cou
                 for ring in polygon[:1]:
                     points = [project(lon, lat) for lon, lat in ring]
                     draw.polygon(points, fill=COLORS[cluster], outline=BOUNDARY, width=2)
-        lx, ly = xbase+690, 175
-        draw.text((lx, ly-5), "Perfiles del período", fill=TEXT, font=font(21, True))
+        lx, ly = xbase+LEGEND_X, panel_y+LEGEND_Y
+        draw.text((lx, ly-5), "Perfiles del período", fill=TEXT, font=font(68, True))
         for j, (cluster, (name, count)) in enumerate(period["profiles"].items()):
-            yy = ly+48+j*104
-            draw.rounded_rectangle((lx, yy-22, lx+22, yy), radius=2, fill=COLORS[cluster])
-            draw.text((lx+36, yy-6), f"C{cluster} · {name}", fill=TEXT, font=font(18, True))
-            draw.text((lx+36, yy+25), f"{count} departamentos · {count/22*100:.1f}%", fill=SECONDARY, font=font(16))
+            yy = ly+220+j*380
+            draw.rounded_rectangle((lx, yy-56, lx+68, yy+12), radius=8, fill=COLORS[cluster])
+            name_x, name_y = lx+102, yy-72
+            for line_no, line in enumerate(wrap_profile_svg(name)):
+                draw.text((name_x, name_y+line_no*82), line, fill=TEXT, font=font(76, True))
+            draw.text((name_x, yy+150), f"{count} departamentos", fill=SECONDARY, font=font(64))
+            draw.text((xbase+2500, yy+143), f"{count/22*100:.1f}%", fill=TEXT, font=font(74, True), anchor="ra")
 
-        bx, by, bw, bh = xbase+52, 1016, 890, 24
-        draw.text((bx, by-31), "Distribución de los 22 departamentos", fill=TEXT, font=font(21, True))
+        bx, by, bw, bh = xbase+70, panel_y+BAR_Y, 2420, 42
+        draw.text((bx, by-78), "Distribución de los 22 departamentos", fill=TEXT, font=font(68, True))
         dx = 0
         for cluster, (_, count) in period["profiles"].items():
             seg = bw*count/22
@@ -290,10 +318,10 @@ def generate_composition_png(assignments, geo, output, stable_count, changed_cou
 
     total_departments = stable_count + changed_count
     changed_pct = changed_count / total_departments * 100
-    draw.text((90, 1190), f"{changed_pct:.1f}%", fill=COLORS[2], font=font(58, True))
-    draw.text((355, 1198), f"{changed_count} de los {total_departments} departamentos cambiaron de agrupamiento al menos una vez", fill=TEXT, font=font(27, True))
-    draw.text((355, 1240), f"Agrupamientos alineados; la composición de causas puede variar. Porcentajes sobre {total_departments} departamentos, no defunciones.", fill=SECONDARY, font=font(18))
-    draw.text((90, 1320), "Fuente: estabilidad temporal corregida · Geometrías: minfin-bi, Mapas-TopoJSON-Guatemala, deptos.json (f7f11ab) · lic. no declarada", fill=SECONDARY, font=font(16))
+    draw.text((100, 2310), f"{changed_pct:.1f}%", fill=COLORS[2], font=font(120, True))
+    draw.text((490, 2322), f"{changed_count} de los {total_departments} departamentos cambiaron de agrupamiento al menos una vez", fill=TEXT, font=font(60, True))
+    draw.text((490, 2405), f"Agrupamientos alineados; la composición de causas puede variar. Porcentajes sobre {total_departments} departamentos, no defunciones.", fill=SECONDARY, font=font(42))
+    draw.text((100, 2520), "Fuente: estabilidad temporal corregida · Geometrías: minfin-bi, Mapas-TopoJSON-Guatemala, deptos.json (f7f11ab) · licencia no declarada", fill=SECONDARY, font=font(32))
     image.save(output.with_suffix(".png"), dpi=(300, 300), optimize=True)
 
 
@@ -317,21 +345,21 @@ def main():
     # Individual SVGs.
     for period, slug in zip(PERIODS, ["prepandemia", "pandemia", "postpandemia"]):
         body = panel_svg(period, assignments, geo)
-        (ASSETS / f"mapa_{slug}.svg").write_text(svg_document(body, 1000, 1120), encoding="utf-8")
+        (ASSETS / f"mapa_{slug}.svg").write_text(svg_document(body, PANEL_W, PANEL_H), encoding="utf-8")
 
     # Composición vectorial completa, con título y síntesis final.
-    comp = ['<text x="90" y="70" style="font-size:38px;font-weight:700">Evolución territorial de los perfiles de mortalidad</text>',
-            '<text x="90" y="112" style="font-size:24px;fill:#555555">Guatemala | 2009–2024</text>',
-            '<text x="3210" y="92" text-anchor="end" style="font-size:17px;fill:#555555">C1–C3 y colores alineados; composición epidemiológica variable entre períodos</text>']
+    comp = ['<text x="100" y="125" style="font-size:116px;font-weight:700;fill:#16324F">Evolución territorial de los perfiles de mortalidad</text>',
+            '<text x="105" y="205" style="font-size:72px;font-weight:600;fill:#536579">Guatemala | 2009–2024</text>',
+            '<text x="7700" y="125" text-anchor="end" style="font-size:42px;fill:#536579">C1–C3 y colores alineados; composición epidemiológica variable entre períodos</text>']
     for i, period in enumerate(PERIODS):
-        comp.append(f'<g transform="translate(0 90)">{panel_svg(period, assignments, geo, x=i*1100)}</g>')
+        comp.append(f'<g transform="translate(0 270)">{panel_svg(period, assignments, geo, x=i*2600)}</g>')
     total_departments = stable_count + changed_count
     changed_pct = changed_count / total_departments * 100
-    comp.append(f'<text x="90" y="1260" style="font-size:58px;font-weight:700;fill="#C96A4A">{changed_pct:.1f}%</text>')
-    comp.append(f'<text x="355" y="1248" style="font-size:27px;font-weight:700">{changed_count} de los {total_departments} departamentos cambiaron de agrupamiento al menos una vez</text>')
-    comp.append(f'<text x="355" y="1290" style="font-size:18px;fill:#536579">Agrupamientos territoriales alineados; su composición de causas puede variar entre períodos. Porcentajes sobre {total_departments} departamentos, no defunciones.</text>')
-    comp.append('<text x="90" y="1350" style="font-size:16px;fill:#536579">Fuente: estabilidad temporal corregida · Geometrías: minfin-bi, Mapas-TopoJSON-Guatemala, deptos.json (f7f11ab) · licencia no declarada</text>')
-    comp_svg = svg_document("\n".join(comp), 3300, 1380, "0 0 3300 1380")
+    comp.append(f'<text x="100" y="2415" style=\'font-size:120px;font-weight:700;fill:#C96A4A\'>{changed_pct:.1f}%</text>')
+    comp.append(f'<text x="490" y="2365" style="font-size:60px;font-weight:700;fill:#16324F">{changed_count} de los {total_departments} departamentos cambiaron de agrupamiento al menos una vez</text>')
+    comp.append(f'<text x="490" y="2445" style="font-size:42px;fill:#536579">Agrupamientos territoriales alineados; su composición de causas puede variar entre períodos. Porcentajes sobre {total_departments} departamentos, no defunciones.</text>')
+    comp.append('<text x="100" y="2555" style="font-size:32px;fill:#536579">Fuente: estabilidad temporal corregida · Geometrías: minfin-bi, Mapas-TopoJSON-Guatemala, deptos.json (f7f11ab) · licencia no declarada</text>')
+    comp_svg = svg_document("\n".join(comp), 7800, 2600, "0 0 7800 2600")
     (ASSETS / "composicion_mapas_temporales.svg").write_text(comp_svg, encoding="utf-8")
     generate_composition_png(assignments, geo, ASSETS / "composicion_mapas_temporales", stable_count, changed_count)
 
