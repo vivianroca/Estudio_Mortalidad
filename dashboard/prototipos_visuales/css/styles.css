@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  --blue: #3A6EA5;
+  --terracotta: #C96A4A;
+  --sage: #6B8E5E;
+  --ink: #202B33;
+  --muted: #555555;
+  --paper: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
+}
+
+.page {
+  width: min(100%, 1920px);
+  margin: 0 auto;
+  padding: 28px 34px 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 36px;
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(27px, 2.2vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.method-note {
+  max-width: 470px;
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 14px;
+  width: 100%;
+}
+
+.period-panel { min-width: 0; }
+
+.period-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 18px;
+  row-gap: 2px;
+  margin: 5px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e8ecef;
+}
+
+.finding strong {
+  grid-row: span 2;
+  color: var(--terracotta);
+  font-size: clamp(27px, 3vw, 42px);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+.finding p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.finding small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+footer {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1050px) {
+  .page-header { align-items: start; flex-direction: column; gap: 12px; }
+  .method-note { max-width: 760px; }
+  .map-grid { grid-template-columns: 1fr; gap: 4px; }
+  .period-panel { max-width: 860px; margin: 0 auto; }
+}
+
+@media (max-width: 560px) {
+  .page { padding: 20px 14px; }
+  .method-note { font-size: 12px; }
+  .finding { column-gap: 10px; }
+  .finding p { font-size: 14px; }
+  .finding small { font-size: 11px; }
+}
+
+@media print {
+  .page { width: 100%; max-width: none; padding: 10mm; }
+  .page-header { margin-bottom: 2mm; }
+  .map-grid { gap: 2mm; }
+  .finding { break-inside: avoid; }
+}
