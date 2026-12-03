@@ -241,18 +241,18 @@ display_figure("scatter_pca_ward_top20_k3", "Proyección PCA de los 22 departame
 
 ## Mapa departamental
 
-Los números del mapa son códigos `depto_res` y corresponden al GeoJSON departamental validado que ya existía en `data/geo/`. El mapa visualiza la asignación de referencia y no comunica tasas ni riesgo poblacional.
+Las etiquetas del mapa señalan departamentos representativos de cada perfil; se omiten códigos numéricos para facilitar la lectura. Los polígonos corresponden al GeoJSON departamental validado que ya existía en `data/geo/`. El mapa visualiza la asignación de referencia y no comunica tasas ni riesgo poblacional.
 
 ```{python}
 #| label: mapa
-display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa departamental de la solución Ward de referencia. El color identifica el perfil; los números corresponden a depto_res 1–22. Las causas que distinguen cada perfil se resumen en la leyenda.", 1500)
+display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa departamental de la solución Ward de referencia. El color identifica el perfil; los nombres son callouts selectivos de departamentos representativos. Las causas distintivas se resumen en la leyenda.", 1500)
 ```
 
 ## Enfermedades que distinguen los perfiles
 
 La tabla muestra las cinco causas con mayor diferencia positiva entre la proporción media del cluster y la proporción media de los 22 departamentos. Describe composición relativa; no significa mayor incidencia o riesgo.
 
-La gráfica compara, para cada causa, la proporción media del perfil con el promedio de los 22 departamentos. Los colores identifican perfiles; el gris representa el promedio departamental general. Los tres paneles comparten una escala porcentual. La clave de perfiles identifica las enfermedades que distinguen cada grupo.
+La gráfica compara, para cada causa, la proporción media del perfil con el promedio simple de los 22 departamentos. Los colores identifican perfiles; el gris representa el promedio departamental general. Los tres paneles comparten una escala porcentual y muestran la diferencia en puntos porcentuales (pp). La clave de perfiles identifica las enfermedades que distinguen cada grupo.
 
 ```{python}
 #| label: perfiles
@@ -268,7 +268,7 @@ display_table(ref_profiles[["perfil", "feature", "departamentos_cluster", "prome
 
 ```{python}
 #| label: perfil-figura
-display_figure("perfil_enfermedades_clusters_ward_top20_k3", "Cinco causas que más distinguen cada perfil, según su diferencia positiva frente al promedio de los 22 departamentos. Barras de color: media del perfil; gris: media departamental. Porcentajes de defunciones registradas, no tasas.", 1750)
+display_figure("perfil_enfermedades_clusters_ward_top20_k3", "Cinco causas que más distinguen cada perfil. Barras de color: promedio departamental dentro del perfil; gris: promedio simple de los 22 departamentos; Δ: diferencia en puntos porcentuales. No son tasas poblacionales.", 1750)
 ```
 
 # Sensibilidad a COVID-19 y PCA

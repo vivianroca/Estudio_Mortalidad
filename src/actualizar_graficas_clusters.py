@@ -65,6 +65,10 @@ def render_reference_map() -> None:
     if assigned.depto_res.nunique() != 22 or set(assigned.cluster_id.astype(int)) != {1, 2, 3}:
         raise ValueError("Las asignaciones guardadas no corresponden a la referencia Ward Top 20, k=3.")
     labels = assigned.set_index("depto_res").cluster_id.astype(int)
+    dept_names = pd.read_csv(ROOT / "data/geo/correspondencia_departamentos.csv", encoding="utf-8-sig")
+    dept_names = dept_names.drop_duplicates("depto_res").set_index("depto_res").departamento_merge.astype(str)
+    matrix = pd.read_csv(OUT / "matriz_top20_covid_incluido.csv", encoding="utf-8-sig").set_index("depto_res")
+    matrix = matrix.drop(columns=["defunciones_departamento"], errors="ignore")
     geo = json.loads(geo_file.read_text(encoding="utf-8"))
     features = geo["features"]
     codes = {int(f["properties"]["depto_res"]) for f in features}
@@ -74,11 +78,15 @@ def render_reference_map() -> None:
     fig, ax = plt.subplots(figsize=(12.8, 9.3))
     ax.set_position([.015, .055, .60, .85])
     polygons, colors = [], []
+    centers = {}
     for feature in features:
         code = int(feature["properties"]["depto_res"])
         for ring in geometry_rings(feature["geometry"]):
             polygons.append(Polygon(ring[:, :2], closed=True))
             colors.append(COLORS[int(labels.loc[code])])
+        ring = max(geometry_rings(feature["geometry"]),
+                   key=lambda p: abs(np.ptp(p[:, 0]) * np.ptp(p[:, 1])))
+        centers[code] = ring[:-1, :2].mean(axis=0)
     ax.add_collection(PatchCollection(polygons, facecolor=colors, edgecolor=WHITE, linewidth=.75))
     points = np.vstack([polygon.get_xy() for polygon in polygons])
     xmin, ymin = points.min(axis=0)
@@ -86,21 +94,23 @@ def render_reference_map() -> None:
     ax.set_xlim(xmin - .2, xmax + .2)
     ax.set_ylim(ymin - .2, ymax + .2)
     ax.set_aspect("equal")
-    for feature in features:
-        code = int(feature["properties"]["depto_res"])
-        ring = max(geometry_rings(feature["geometry"]),
-                   key=lambda p: abs(np.ptp(p[:, 0]) * np.ptp(p[:, 1])))
-        center = ring[:-1, :2].mean(axis=0)
-        ax.text(center[0], center[1], str(code), ha="center", va="center", fontsize=8.5,
-                fontweight="bold", color="#111827",
-                bbox={"boxstyle": "circle,pad=.18", "fc": "white", "ec": "white", "alpha": .92})
+    representatives = []
+    for cluster in (1, 2, 3):
+        members = labels.index[labels.eq(cluster)]
+        centroid = matrix.loc[members].mean(axis=0)
+        representatives.append(int(((matrix.loc[members] - centroid) ** 2).sum(axis=1).idxmin()))
+    for cluster, code, offset in zip((1, 2, 3), representatives, [(24, 28), (26, -2), (24, -32)]):
+        ax.annotate(dept_names.loc[code], xy=centers[code], xycoords="data", xytext=offset,
+                    textcoords="offset points", fontsize=9, fontweight="bold", color="#111827",
+                    bbox={"boxstyle":"round,pad=.22", "fc":"white", "ec":COLORS[cluster], "lw":1.3, "alpha":.98},
+                    arrowprops={"arrowstyle":"-", "color":COLORS[cluster], "lw":1.2}, zorder=8)
     handles = [Patch(facecolor=COLORS[c], label=f"{PROFILE_NAMES[c]}\n{PROFILE_DETAILS[c]}") for c in (1, 2, 3)]
     fig.legend(handles=handles, title="Perfil y causas que más lo distinguen", loc="center left",
                bbox_to_anchor=(.64, .52), frameon=True, fontsize=9, title_fontsize=10,
                labelspacing=1.55, handlelength=1.5)
     fig.suptitle("Perfiles departamentales de mortalidad registrada\nWard · Top 20 · k=3 · referencia descriptiva",
                  fontsize=15, fontweight="bold", y=.975)
-    fig.text(.64, .13, "Los números indican el código\ndepartamental (depto_res 1–22).\n\nEl color muestra la asignación\nde perfil. No representa tasas\npoblacionales.", fontsize=9,
+    fig.text(.64, .13, "Las etiquetas identifican departamentos\nrepresentativos de cada perfil.\n\nEl color muestra la asignación;\nno representa tasas poblacionales.", fontsize=9,
              color="#374151", ha="left", va="bottom")
     ax.axis("off")
     export(fig, "mapa_guatemala_clusters_ward_top20_k3")
@@ -112,7 +122,9 @@ def render_profile_bars() -> None:
     if len(top) != 15 or set(top.cluster.astype(int)) != {1, 2, 3}:
         raise ValueError("Se esperaban las cinco causas guardadas para cada uno de los tres perfiles de referencia.")
     top["feature"] = top.feature.str.removeprefix("causa__")
-    fig, axes = plt.subplots(1, 3, figsize=(18, 8.2), sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(19, 8.2), sharex=True)
+    common_max = max(float(top.media_cluster.max()), float(top.media_departamentos.max())) * 100
+    common_max = max(1.0, common_max)
     for cluster, ax in zip((1, 2, 3), axes):
         part = top.loc[top.cluster.astype(int).eq(cluster)].sort_values(
             "diferencia_vs_promedio_departamental", ascending=True).copy()
@@ -128,7 +140,11 @@ def render_profile_bars() -> None:
         ax.set_axisbelow(True)
         ax.spines[["top", "right", "left"]].set_visible(False)
         ax.tick_params(axis="y", length=0, pad=6)
-        ax.set_xlim(left=0)
+        ax.set_xlim(0, common_max * 1.36)
+        for yi, item in enumerate(part.itertuples()):
+            delta = (item.media_cluster - item.media_departamentos) * 100
+            ax.text(common_max * 1.04, yi, f"Δ {delta:+.2f} pp", va="center", ha="left",
+                    fontsize=7.8, color="#334155")
     fig.supxlabel("Proporción media de defunciones registradas (%)", fontsize=11, y=.09)
     handles = [Patch(facecolor="#1f77b4", label="Promedio del perfil (color identificador del cluster)"),
                Patch(facecolor="#8b95a5", label="Promedio de los 22 departamentos")]
@@ -166,7 +182,10 @@ def relabel_scatter_legend() -> None:
     path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n", encoding="utf-8")
     rendered = subprocess.run(["rsvg-convert", "-d", "300", "-p", "300", str(path)],
                               check=True, capture_output=True).stdout
-    Image.open(BytesIO(rendered)).save(FIG / "scatter_pca_ward_top20_k3.png", dpi=(300, 300))
+    raster = Image.open(BytesIO(rendered)).convert("RGBA")
+    background = Image.new("RGBA", raster.size, WHITE)
+    background.alpha_composite(raster)
+    background.convert("RGB").save(FIG / "scatter_pca_ward_top20_k3.png", dpi=(300, 300))
 
 
 def run() -> None:
