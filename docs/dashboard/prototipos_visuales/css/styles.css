@@ -3,9 +3,10 @@
   --blue: #3A6EA5;
   --terracotta: #C96A4A;
   --sage: #6B8E5E;
-  --ink: #202B33;
-  --muted: #555555;
-  --paper: #FFFFFF;
+  --ink: #16324F;
+  --muted: #536579;
+  --paper: #F4F7FA;
+  --panel-border: #DCE5ED;
 }
 
 * { box-sizing: border-box; }
@@ -78,6 +79,7 @@ h1 {
   width: 100%;
   height: auto;
   overflow: visible;
+  filter: drop-shadow(0 2px 4px rgb(22 50 79 / 5%));
 }
 
 .finding {
