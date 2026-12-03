@@ -152,11 +152,10 @@ def map_paths_svg(geo, assignments_for_period, panel_x=0, panel_y=0, width=1000,
                 if not points:
                     continue
                 d.append("M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in points) + " Z")
-        title = f"{name} · {assignments_for_period[code]['periodo']} · {profile} (C{cluster})"
         chunks.append(
-            f'<path class="department" data-department="{esc(name)}" data-cluster="C{cluster}" '
+            f'<path class="department" data-cluster="C{cluster}" '
             f'd="{" ".join(d)}" fill="{COLORS[cluster]}" fill-rule="evenodd" '
-            f'stroke="{BOUNDARY}" stroke-width="2.2" stroke-linejoin="round"><title>{esc(title)}</title></path>'
+            f'stroke="{BOUNDARY}" stroke-width="2.2" stroke-linejoin="round"></path>'
         )
 
     return "\n".join(chunks), (left, top, drawn_w, drawn_h), project
