@@ -15,14 +15,13 @@ h1 { margin:0; font-size:clamp(27px,1.9vw,45px); line-height:1.02; letter-spacin
 .period-corner,.cluster-corner { display:flex; align-items:center; padding-left:8px; }
 .period-band { display:flex; justify-content:center; align-items:baseline; gap:.35em; min-height:34px; padding:4px 3px 3px; border-radius:7px; background:#EAF0F5; font-size:1.385vw; line-height:1.05; font-weight:800; text-align:center; white-space:nowrap; }
 .period-band span { font-weight:650; }
-.cluster-head { display:flex; min-width:0; min-height:116px; flex-direction:column; align-items:center; justify-content:flex-start; gap:3px; padding:5px 3px 4px; border:1px solid var(--panel-border); border-top:5px solid var(--cluster); border-radius:7px; background:#fff; text-align:center; }
+.cluster-head { display:flex; min-width:0; min-height:82px; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:5px 3px 4px; border:1px solid var(--panel-border); border-top:5px solid var(--cluster); border-radius:7px; background:#fff; text-align:center; }
 .cluster-id { color:var(--cluster); font-size:1.4vw; line-height:1; font-weight:850; }
-.profile-name { display:block; max-width:100%; font-size:1.16vw; line-height:1.08; font-weight:500; overflow-wrap:anywhere; hyphens:none; }
-.cluster-count { display:block; margin-top:auto; color:var(--muted); font-size:1.1025vw; line-height:1.02; font-weight:400; }
-.section-row { grid-column:1/-1; display:flex; align-items:center; min-height:30px; margin-top:1px; padding:1px 5px 0; border-top:1px solid #9AABBA; color:var(--muted); font-size:1.2725vw; line-height:1.05; font-weight:500; }
-.cause-name { display:flex; align-items:center; min-width:0; min-height:48px; padding:3px 5px; font-size:1.35625vw; line-height:1.02; font-weight:400; overflow-wrap:anywhere; }
-.value-cell { display:flex; align-items:center; justify-content:center; min-width:0; min-height:48px; padding:2px; border-radius:5px; background:var(--cell); color:var(--cell-text); font-size:1.1025vw; line-height:1; font-weight:400; font-variant-numeric:tabular-nums; }
-.sum-label,.sum-cell { display:flex; align-items:center; min-height:53px; padding:3px 6px; background:#E4EDF5; }
+.cluster-count { display:block; color:var(--muted); font-size:1.1025vw; line-height:1.02; font-weight:400; }
+.section-row { grid-column:1/-1; display:flex; align-items:center; min-height:26px; margin-top:1px; padding:1px 5px 0; border-top:1px solid #9AABBA; color:var(--muted); font-size:1vw; line-height:1.05; font-weight:500; }
+.cause-name { display:flex; align-items:center; min-width:0; min-height:56px; padding:3px 5px; font-size:1.35625vw; line-height:1.02; font-weight:400; overflow-wrap:anywhere; }
+.value-cell { display:flex; align-items:center; justify-content:center; min-width:0; min-height:56px; padding:2px; border-radius:5px; background:var(--cell); color:var(--cell-text); font-size:1.1025vw; line-height:1; font-weight:400; font-variant-numeric:tabular-nums; }
+.sum-label,.sum-cell { display:flex; align-items:center; min-height:56px; padding:3px 6px; background:#E4EDF5; }
 .sum-label { font-size:1.25vw; line-height:1.05; font-weight:850; }
 .sum-cell { justify-content:center; border-left:2px solid #fff; font-size:1.15vw; font-weight:850; font-variant-numeric:tabular-nums; }
 .color-note { margin:4px 2px 0; color:var(--muted); font-size:13px; line-height:1.25; }

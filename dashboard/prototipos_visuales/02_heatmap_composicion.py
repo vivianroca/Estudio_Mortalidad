@@ -124,11 +124,11 @@ def load_values():
 
 def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map: dict[tuple[str, int], int]) -> tuple[str, dict]:
     # Fixed poster dimensions: 23 × 11.73 inches at 300 dpi.
-    width, height = 6900, 3300
+    width, height = 6900, 3260
     left, label_w, cell_w = 70, 1200, 620
     table_x = left + label_w
     top = 170
-    group_h, cluster_h = 130, 570
+    group_h, cluster_h = 130, 210
     main_header_y = top + group_h + cluster_h
     rows = [
         ("section", "Principales causas de mortalidad"),
@@ -139,7 +139,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
     ]
     y0 = main_header_y + 32
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="23in" height="11in" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="23in" height="10.8667in" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Composición de los perfiles de mortalidad</title>',
         '<desc id="desc">Heatmap de diez causas en nueve combinaciones de período y perfil. Las celdas muestran el promedio porcentual departamental.</desc>',
         f'<rect width="{width}" height="{height}" fill="#FFFFFF"/>',
@@ -157,15 +157,10 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
             cluster = ci + 1
             x = gx + ci * cell_w
             n = counts_map[(period, cluster)]
-            name = PROFILE_NAMES[(period, cluster)]
             parts.append(f'<rect x="{x+5}" y="{top+group_h+3}" width="{cell_w-10}" height="{cluster_h-10}" rx="15" fill="#FFFFFF" stroke="{GRID}" stroke-width="2"/>')
             parts.append(f'<rect x="{x+5}" y="{top+group_h+3}" width="{cell_w-10}" height="18" rx="8" fill="{COLORS[cluster]}"/>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+96}" text-anchor="middle" font-size="100" font-weight="800" fill="{COLORS[cluster]}">C{cluster}</text>')
-            profile_lines = wrap_profile(name)
-            for line_no, line in enumerate(profile_lines):
-                parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+178+line_no*88}" text-anchor="middle" font-size="82" font-weight="500">{esc(line)}</text>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+460}" text-anchor="middle" font-size="78" font-weight="400" fill="{MUTED}">{n}</text>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+525}" text-anchor="middle" font-size="70" font-weight="400" fill="{MUTED}">departamentos</text>')
+            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+90}" text-anchor="middle" font-size="100" font-weight="800" fill="{COLORS[cluster]}">C{cluster}</text>')
+            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+180}" text-anchor="middle" font-size="78" font-weight="400" fill="{MUTED}">n={n}</text>')
 
     # Column-level counts agree with prototype 01 and sum to 22.
     values = {}
@@ -179,11 +174,11 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
     cell_records = []
     cumulative_records = []
     for kind, label in rows:
-        row_h = 110 if kind == "section" else (195 if kind == "sum" else 190)
+        row_h = 90 if kind == "section" else (195 if kind == "sum" else 220)
         if kind == "section":
             if main_n:
                 parts.append(f'<line x1="{left}" y1="{y+8}" x2="{table_x+9*cell_w}" y2="{y+8}" stroke="#9AABBA" stroke-width="4"/>')
-            parts.append(f'<text x="{left}" y="{y+92}" font-size="90" font-weight="500" fill="{MUTED}">{esc(label)}</text>')
+            parts.append(f'<text x="{left}" y="{y+70}" font-size="80" font-weight="500" fill="{MUTED}">{esc(label)}</text>')
             y += row_h
             if main_n == 0:
                 main_n = 1
@@ -220,7 +215,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
                 cell_records.append({"tipo_fila":"causa","bloque":group,"periodo":period,"cluster":f"C{cluster}","perfil_descriptivo":PROFILE_NAMES[(period,cluster)],"departamentos":counts_map[(period,cluster)],"causa_visible":display,"causa_generalizada_v2":exact,"promedio_departamental_cluster_pct":val,"valor_mostrado_pct":round(val,1)})
         y += row_h
 
-    parts.append(f'<text x="{left}" y="3260" font-size="38" fill="{MUTED}">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</text>')
+    parts.append(f'<text x="{left}" y="3210" font-size="38" fill="{MUTED}">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</text>')
     parts.append('</g></svg>')
     counts_by_cause = feature_catalog.set_index("causa_generalizada_v2")["defunciones_catalogo_v2"].to_dict()
     for record in cell_records:
@@ -278,14 +273,11 @@ def render_html_heatmap(meta: dict, counts_map: dict[tuple[str, int], int]) -> s
     pieces.append('<div class="cluster-corner" aria-hidden="true"></div>')
     for period, _, _ in PERIODS:
         for cluster in (1, 2, 3):
-            name = PROFILE_NAMES[(period, cluster)]
             n = counts_map[(period, cluster)]
-            # Add a soft break inside the longest compound while preserving its visible wording.
-            safe_name = esc(name).replace("Cardiovascular", "Cardio<wbr>vascular").replace("cardiorrespiratorio", "cardio<wbr>respiratorio")
             pieces.append(
                 f'<div class="cluster-head" style="--cluster:{COLORS[cluster]}">'
-                f'<b class="cluster-id">C{cluster}</b><span class="profile-name">{safe_name}</span>'
-                f'<span class="cluster-count">{n} departamentos</span></div>'
+                f'<b class="cluster-id">C{cluster}</b>'
+                f'<span class="cluster-count">n={n}</span></div>'
             )
 
     for display, exact, group in CAUSES:
