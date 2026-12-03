@@ -14,13 +14,13 @@ body {
   margin: 0; color: var(--ink); background: var(--paper);
   font-family: Inter, "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
 }
-.page { width: min(100%, 2500px); margin: 0 auto; padding: 26px 30px 24px; }
+.page { width: min(100%, 2500px); margin: 0 auto; padding: 10px 20px 18px; }
 .page-header { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 12px; }
 .eyebrow { margin: 0 0 7px; color: var(--muted); font-size: 13px; font-weight: 750; letter-spacing: .13em; }
 h1 { margin: 0; font-size: clamp(31px, 2.5vw, 56px); line-height: 1.1; letter-spacing: -.025em; font-weight: 750; }
 .subtitle { margin: 9px 0 0; color: var(--muted); font-size: clamp(17px, 1.2vw, 24px); }
 .method-note { max-width: 610px; margin: 0 0 3px; color: var(--muted); font-size: 16px; line-height: 1.45; }
-.heatmap-figure { margin: 8px 0 0; padding: 0; }
+.heatmap-figure { margin: 0; padding: 0; }
 .heatmap-figure img { display: block; width: 100%; height: auto; background: white; }
 .heatmap-figure figcaption { margin: 8px 3px 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
 .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.45; }
