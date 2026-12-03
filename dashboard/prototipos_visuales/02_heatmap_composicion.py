@@ -124,7 +124,7 @@ def load_values():
 
 def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map: dict[tuple[str, int], int]) -> tuple[str, dict]:
     # Fixed poster dimensions: 23 × 11.73 inches at 300 dpi.
-    width, height = 6900, 3520
+    width, height = 6900, 3300
     left, label_w, cell_w = 70, 1200, 620
     table_x = left + label_w
     top = 170
@@ -139,10 +139,9 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
     ]
     y0 = main_header_y + 32
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="23in" height="11.7333in" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="23in" height="11in" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Composición de los perfiles de mortalidad</title>',
         '<desc id="desc">Heatmap de diez causas en nueve combinaciones de período y perfil. Las celdas muestran el promedio porcentual departamental.</desc>',
-        '<defs><linearGradient id="scale" x1="0" x2="1"><stop offset="0%" stop-color="#EFF6FF"/><stop offset="35%" stop-color="#93C5E8"/><stop offset="70%" stop-color="#3B82BE"/><stop offset="100%" stop-color="#18487D"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" fill="#FFFFFF"/>',
         f'<g font-family="Inter, Avenir Next, Arial, sans-serif" fill="{INK}">',
         '<text x="70" y="96" font-size="108" font-weight="750">Composición de los perfiles de mortalidad</text>',
@@ -200,7 +199,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
                     total=sum(values[(period,cluster,exact)] for _,exact,_ in CAUSES)
                     cumulative_records.append({"tipo_fila":"Participación acumulada","periodo":period,"cluster":f"C{cluster}","departamentos":counts_map[(period,cluster)],"causa_visible":"Participación acumulada","causa_generalizada_v2":"","promedio_departamental_cluster_pct":total,"valor_mostrado_pct":round(total,1)})
                     parts.append(f'<rect x="{x+5}" y="{y+5}" width="{cell_w-10}" height="{row_h-16}" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>')
-                    parts.append(f'<text x="{x+cell_w/2}" y="{y+132}" text-anchor="middle" font-size="78" font-weight="850">{total:.1f}%</text>')
+                    parts.append(f'<text x="{x+cell_w/2}" y="{y+132}" text-anchor="middle" font-size="78" font-weight="400">{total:.1f}%</text>')
             y += row_h
             continue
 
@@ -208,7 +207,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
         label_lines = wrap_label(display, 20)
         first_baseline = y + (82 if len(label_lines) > 1 else 132)
         for line_no, line in enumerate(label_lines):
-            parts.append(f'<text x="{left+18}" y="{first_baseline+line_no*82}" font-size="96" font-weight="650">{esc(line)}</text>')
+            parts.append(f'<text x="{left+18}" y="{first_baseline+line_no*82}" font-size="96" font-weight="400">{esc(line)}</text>')
         for pi, (period, _, _) in enumerate(PERIODS):
             for ci in range(3):
                 cluster=ci+1; col=pi*3+ci; x=table_x+col*cell_w
@@ -217,23 +216,11 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
                 text_color=INK if luminance(fill)>0.45 else "#FFFFFF"
                 label_value=f"{val:.1f}%"
                 parts.append(f'<rect x="{x+5}" y="{y+5}" width="{cell_w-10}" height="{row_h-10}" rx="9" fill="{fill}" stroke="#FFFFFF" stroke-width="4"/>')
-                parts.append(f'<text x="{x+cell_w/2}" y="{y+132}" text-anchor="middle" font-size="78" font-weight="700" fill="{text_color}">{label_value}</text>')
+                parts.append(f'<text x="{x+cell_w/2}" y="{y+132}" text-anchor="middle" font-size="78" font-weight="400" fill="{text_color}">{label_value}</text>')
                 cell_records.append({"tipo_fila":"causa","bloque":group,"periodo":period,"cluster":f"C{cluster}","perfil_descriptivo":PROFILE_NAMES[(period,cluster)],"departamentos":counts_map[(period,cluster)],"causa_visible":display,"causa_generalizada_v2":exact,"promedio_departamental_cluster_pct":val,"valor_mostrado_pct":round(val,1)})
         y += row_h
 
-    # Shared legend: use actual values, not normalized row/column scores.
-    lx, ly, lw = 4250, 3320, 1380
-    parts.append(f'<text x="{left}" y="{height-48}" font-size="38" fill="{MUTED}">Escala común · porcentaje promedio dentro del perfil; celdas gris claro = 0.0%; guion = dato faltante.</text>')
-    parts.append(f'<text x="{lx}" y="{ly-52}" font-size="58" font-weight="700" fill="{MUTED}">Participación promedio (%)</text>')
-    parts.append(f'<rect x="{lx}" y="{ly}" width="{lw}" height="54" rx="27" fill="url(#scale)"/>')
-    for frac in (0, .25, .5, .75, 1):
-        val=vmax*frac; tx=lx+lw*frac
-        parts.append(f'<line x1="{tx}" y1="{ly+52}" x2="{tx}" y2="{ly+68}" stroke="{MUTED}" stroke-width="3"/>')
-        parts.append(f'<text x="{tx}" y="{ly+105}" text-anchor="middle" font-size="50" fill="{MUTED}">{val:.1f}%</text>')
-    parts.append(f'<rect x="{lx+lw+90}" y="{ly}" width="52" height="52" rx="8" fill="#F1F4F7" stroke="{GRID}"/>')
-    parts.append(f'<text x="{lx+lw+158}" y="{ly+43}" font-size="48" fill="{MUTED}">0.0%</text>')
-    parts.append(f'<rect x="{lx+lw+355}" y="{ly}" width="52" height="52" rx="8" fill="#E2E6EA" stroke="{GRID}"/>')
-    parts.append(f'<text x="{lx+lw+423}" y="{ly+43}" font-size="48" fill="{MUTED}">— faltante</text>')
+    # La composición no incluye barra cromática, por solicitud de presentación.
     parts.append('</g></svg>')
     counts_by_cause = feature_catalog.set_index("causa_generalizada_v2")["defunciones_catalogo_v2"].to_dict()
     for record in cell_records:
@@ -285,10 +272,10 @@ def render_html_heatmap(meta: dict, counts_map: dict[tuple[str, int], int]) -> s
     values = meta["values"]
     vmax = meta["vmax"]
     pieces = ['<div class="heatmap-grid" role="grid" aria-label="Composición porcentual de enfermedades por período y perfil">']
-    pieces.append('<div class="period-corner">Causas</div>')
+    pieces.append('<div class="period-corner" aria-hidden="true"></div>')
     for period, period_title, years in PERIODS:
         pieces.append(f'<div class="period-band" style="grid-column:span 3">{esc(period_title)} <span>{esc(years)}</span></div>')
-    pieces.append('<div class="cluster-corner">Causa</div>')
+    pieces.append('<div class="cluster-corner" aria-hidden="true"></div>')
     for period, _, _ in PERIODS:
         for cluster in (1, 2, 3):
             name = PROFILE_NAMES[(period, cluster)]
@@ -336,7 +323,6 @@ def write_page(svg: str, meta: dict, counts_map: dict[tuple[str, int], int]) -> 
 <body><main class="page"><header class="page-header"><p class="eyebrow">ESTUDIO DE MORTALIDAD · GUATEMALA</p><h1>Composición de los perfiles de mortalidad</h1><p class="subtitle">Participación porcentual promedio de cada causa de muerte dentro de los perfiles departamentales · 2009–2024</p></header>
 <div class="heatmap-viewport">{grid}</div>
 <p class="figure-note">Las seis causas principales son el conjunto Top 6 por defunciones del catálogo V2 (Neumonía ocupa el segundo lugar e Infarto del miocardio el tercero; se conserva el orden visual solicitado). “Gastroenteritis y colitis” y “Accidente cerebrovascular” son etiquetas de presentación; la tabla conserva sus categorías exactas. Las cuatro causas analíticas también están en las características del Top 20 corregido: COVID-19 promedia 0.0% antes de la pandemia, entre 8.3% y 10.5% durante ella y menos de 1% en la pospandemia.</p>
-<section class="scale-row"><div class="scale-title">Participación promedio (%)</div><div class="gradient-wrap"><div class="gradient"></div><div class="scale-ticks"><span>0.0%</span><span>{meta['vmax']*.25:.1f}%</span><span>{meta['vmax']*.50:.1f}%</span><span>{meta['vmax']*.75:.1f}%</span><span>{meta['vmax']:.1f}%</span></div></div><span class="scale-key zero">0.0%</span><span class="scale-key missing">— faltante</span></section>
 <section class="notes"><p><strong>Lectura:</strong> cada celda es el promedio de las proporciones departamentales dentro de ese cluster. El denominador es el total de defunciones registradas de cada departamento. Los porcentajes no se reescalaron por fila ni por columna; la participación acumulada suma los diez valores sin redondear y no representa el 100% de las defunciones.</p>
 <p><strong>Perfiles:</strong> los nombres descriptivos se basan en causas distintivas de cada período y se conservan los identificadores C1–C3 para referencia. “Departamentos” indica el tamaño del cluster (de 22).</p>
 <p><a href="assets/heatmap_composicion_valores.csv">Descargar tabla de respaldo (CSV)</a> · <a href="assets/heatmap_composicion.svg">Abrir figura SVG</a> · <a href="assets/heatmap_composicion.png">Abrir figura PNG</a></p></section>
