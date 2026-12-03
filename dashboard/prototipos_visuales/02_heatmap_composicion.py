@@ -163,9 +163,9 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
             parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+96}" text-anchor="middle" font-size="100" font-weight="800" fill="{COLORS[cluster]}">C{cluster}</text>')
             profile_lines = wrap_profile(name)
             for line_no, line in enumerate(profile_lines):
-                parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+178+line_no*88}" text-anchor="middle" font-size="82" font-weight="700">{esc(line)}</text>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+460}" text-anchor="middle" font-size="78" font-weight="750" fill="{MUTED}">{n}</text>')
-            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+525}" text-anchor="middle" font-size="70" font-weight="650" fill="{MUTED}">departamentos</text>')
+                parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+178+line_no*88}" text-anchor="middle" font-size="82" font-weight="500">{esc(line)}</text>')
+            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+460}" text-anchor="middle" font-size="78" font-weight="400" fill="{MUTED}">{n}</text>')
+            parts.append(f'<text x="{x+cell_w/2}" y="{top+group_h+525}" text-anchor="middle" font-size="70" font-weight="400" fill="{MUTED}">departamentos</text>')
 
     # Column-level counts agree with prototype 01 and sum to 22.
     values = {}
@@ -183,7 +183,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
         if kind == "section":
             if main_n:
                 parts.append(f'<line x1="{left}" y1="{y+8}" x2="{table_x+9*cell_w}" y2="{y+8}" stroke="#9AABBA" stroke-width="4"/>')
-            parts.append(f'<text x="{left}" y="{y+92}" font-size="90" font-weight="850" letter-spacing="1.2" fill="{MUTED}">{esc(label.upper())}</text>')
+            parts.append(f'<text x="{left}" y="{y+92}" font-size="90" font-weight="500" fill="{MUTED}">{esc(label)}</text>')
             y += row_h
             if main_n == 0:
                 main_n = 1
@@ -199,7 +199,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
                     total=sum(values[(period,cluster,exact)] for _,exact,_ in CAUSES)
                     cumulative_records.append({"tipo_fila":"Participación acumulada","periodo":period,"cluster":f"C{cluster}","departamentos":counts_map[(period,cluster)],"causa_visible":"Participación acumulada","causa_generalizada_v2":"","promedio_departamental_cluster_pct":total,"valor_mostrado_pct":round(total,1)})
                     parts.append(f'<rect x="{x+5}" y="{y+5}" width="{cell_w-10}" height="{row_h-16}" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>')
-                    parts.append(f'<text x="{x+cell_w/2}" y="{y+132}" text-anchor="middle" font-size="78" font-weight="400">{total:.1f}%</text>')
+                    parts.append(f'<text x="{x+cell_w/2}" y="{y+132}" text-anchor="middle" font-size="78" font-weight="850">{total:.1f}%</text>')
             y += row_h
             continue
 
@@ -220,7 +220,7 @@ def render_svg(selected: pd.DataFrame, feature_catalog: pd.DataFrame, counts_map
                 cell_records.append({"tipo_fila":"causa","bloque":group,"periodo":period,"cluster":f"C{cluster}","perfil_descriptivo":PROFILE_NAMES[(period,cluster)],"departamentos":counts_map[(period,cluster)],"causa_visible":display,"causa_generalizada_v2":exact,"promedio_departamental_cluster_pct":val,"valor_mostrado_pct":round(val,1)})
         y += row_h
 
-    # La composición no incluye barra cromática, por solicitud de presentación.
+    parts.append(f'<text x="{left}" y="3260" font-size="38" fill="{MUTED}">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</text>')
     parts.append('</g></svg>')
     counts_by_cause = feature_catalog.set_index("causa_generalizada_v2")["defunciones_catalogo_v2"].to_dict()
     for record in cell_records:
@@ -322,6 +322,7 @@ def write_page(svg: str, meta: dict, counts_map: dict[tuple[str, int], int]) -> 
 <title>Composición de los perfiles de mortalidad</title><link rel="stylesheet" href="css/02_heatmap.css"></head>
 <body><main class="page"><header class="page-header"><p class="eyebrow">ESTUDIO DE MORTALIDAD · GUATEMALA</p><h1>Composición de los perfiles de mortalidad</h1><p class="subtitle">Participación porcentual promedio de cada causa de muerte dentro de los perfiles departamentales · 2009–2024</p></header>
 <div class="heatmap-viewport">{grid}</div>
+<p class="color-note">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</p>
 <p class="figure-note">Las seis causas principales son el conjunto Top 6 por defunciones del catálogo V2 (Neumonía ocupa el segundo lugar e Infarto del miocardio el tercero; se conserva el orden visual solicitado). “Gastroenteritis y colitis” y “Accidente cerebrovascular” son etiquetas de presentación; la tabla conserva sus categorías exactas. Las cuatro causas analíticas también están en las características del Top 20 corregido: COVID-19 promedia 0.0% antes de la pandemia, entre 8.3% y 10.5% durante ella y menos de 1% en la pospandemia.</p>
 <section class="notes"><p><strong>Lectura:</strong> cada celda es el promedio de las proporciones departamentales dentro de ese cluster. El denominador es el total de defunciones registradas de cada departamento. Los porcentajes no se reescalaron por fila ni por columna; la participación acumulada suma los diez valores sin redondear y no representa el 100% de las defunciones.</p>
 <p><strong>Perfiles:</strong> los nombres descriptivos se basan en causas distintivas de cada período y se conservan los identificadores C1–C3 para referencia. “Departamentos” indica el tamaño del cluster (de 22).</p>

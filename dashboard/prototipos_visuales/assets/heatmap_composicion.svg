@@ -10,72 +10,72 @@
 <rect x="1275" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="1275" y="303" width="610" height="18" rx="8" fill="#3A6EA5"/>
 <text x="1580.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#3A6EA5">C1</text>
-<text x="1580.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Metabólico-</text>
-<text x="1580.0" y="566" text-anchor="middle" font-size="82" font-weight="700">renal</text>
-<text x="1580.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">6</text>
-<text x="1580.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="1580.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Metabólico-</text>
+<text x="1580.0" y="566" text-anchor="middle" font-size="82" font-weight="500">renal</text>
+<text x="1580.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">6</text>
+<text x="1580.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="1895" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="1895" y="303" width="610" height="18" rx="8" fill="#C96A4A"/>
 <text x="2200.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#C96A4A">C2</text>
-<text x="2200.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Cardio</text>
-<text x="2200.0" y="566" text-anchor="middle" font-size="82" font-weight="700">vascular</text>
-<text x="2200.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">12</text>
-<text x="2200.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="2200.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Cardio</text>
+<text x="2200.0" y="566" text-anchor="middle" font-size="82" font-weight="500">vascular</text>
+<text x="2200.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">12</text>
+<text x="2200.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="2515" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="2515" y="303" width="610" height="18" rx="8" fill="#6B8E5E"/>
 <text x="2820.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#6B8E5E">C3</text>
-<text x="2820.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Infeccioso-</text>
-<text x="2820.0" y="566" text-anchor="middle" font-size="82" font-weight="700">nutricional</text>
-<text x="2820.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">4</text>
-<text x="2820.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="2820.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Infeccioso-</text>
+<text x="2820.0" y="566" text-anchor="middle" font-size="82" font-weight="500">nutricional</text>
+<text x="2820.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">4</text>
+<text x="2820.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="3130" y="170" width="1860" height="121" rx="15" fill="#EAF0F5"/>
 <text x="4060.0" y="273" text-anchor="middle" font-size="98" font-weight="750">Pandemia · 2020–2021</text>
 <rect x="3135" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="3135" y="303" width="610" height="18" rx="8" fill="#3A6EA5"/>
 <text x="3440.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#3A6EA5">C1</text>
-<text x="3440.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Metabólico-</text>
-<text x="3440.0" y="566" text-anchor="middle" font-size="82" font-weight="700">infeccioso</text>
-<text x="3440.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">14</text>
-<text x="3440.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="3440.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Metabólico-</text>
+<text x="3440.0" y="566" text-anchor="middle" font-size="82" font-weight="500">infeccioso</text>
+<text x="3440.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">14</text>
+<text x="3440.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="3755" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="3755" y="303" width="610" height="18" rx="8" fill="#C96A4A"/>
 <text x="4060.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#C96A4A">C2</text>
-<text x="4060.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Cardio</text>
-<text x="4060.0" y="566" text-anchor="middle" font-size="82" font-weight="700">vascular</text>
-<text x="4060.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">5</text>
-<text x="4060.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="4060.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Cardio</text>
+<text x="4060.0" y="566" text-anchor="middle" font-size="82" font-weight="500">vascular</text>
+<text x="4060.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">5</text>
+<text x="4060.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="4375" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="4375" y="303" width="610" height="18" rx="8" fill="#6B8E5E"/>
 <text x="4680.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#6B8E5E">C3</text>
-<text x="4680.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Renal-</text>
-<text x="4680.0" y="566" text-anchor="middle" font-size="82" font-weight="700">hipertensivo</text>
-<text x="4680.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">3</text>
-<text x="4680.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="4680.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Renal-</text>
+<text x="4680.0" y="566" text-anchor="middle" font-size="82" font-weight="500">hipertensivo</text>
+<text x="4680.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">3</text>
+<text x="4680.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="4990" y="170" width="1860" height="121" rx="15" fill="#EAF0F5"/>
 <text x="5920.0" y="273" text-anchor="middle" font-size="98" font-weight="750">Pospandemia · 2022–2024</text>
 <rect x="4995" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="4995" y="303" width="610" height="18" rx="8" fill="#3A6EA5"/>
 <text x="5300.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#3A6EA5">C1</text>
-<text x="5300.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Cardiorrenal-</text>
-<text x="5300.0" y="566" text-anchor="middle" font-size="82" font-weight="700">infeccioso</text>
-<text x="5300.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">5</text>
-<text x="5300.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="5300.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Cardiorrenal-</text>
+<text x="5300.0" y="566" text-anchor="middle" font-size="82" font-weight="500">infeccioso</text>
+<text x="5300.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">5</text>
+<text x="5300.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="5615" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="5615" y="303" width="610" height="18" rx="8" fill="#C96A4A"/>
 <text x="5920.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#C96A4A">C2</text>
-<text x="5920.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Metabólico-</text>
-<text x="5920.0" y="566" text-anchor="middle" font-size="82" font-weight="700">cardio-</text>
-<text x="5920.0" y="654" text-anchor="middle" font-size="82" font-weight="700">respiratorio</text>
-<text x="5920.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">14</text>
-<text x="5920.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
+<text x="5920.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Metabólico-</text>
+<text x="5920.0" y="566" text-anchor="middle" font-size="82" font-weight="500">cardio-</text>
+<text x="5920.0" y="654" text-anchor="middle" font-size="82" font-weight="500">respiratorio</text>
+<text x="5920.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">14</text>
+<text x="5920.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
 <rect x="6235" y="303" width="610" height="560" rx="15" fill="#FFFFFF" stroke="#DCE5ED" stroke-width="2"/>
 <rect x="6235" y="303" width="610" height="18" rx="8" fill="#6B8E5E"/>
 <text x="6540.0" y="396" text-anchor="middle" font-size="100" font-weight="800" fill="#6B8E5E">C3</text>
-<text x="6540.0" y="478" text-anchor="middle" font-size="82" font-weight="700">Renal-</text>
-<text x="6540.0" y="566" text-anchor="middle" font-size="82" font-weight="700">infeccioso</text>
-<text x="6540.0" y="760" text-anchor="middle" font-size="78" font-weight="750" fill="#536579">3</text>
-<text x="6540.0" y="825" text-anchor="middle" font-size="70" font-weight="650" fill="#536579">departamentos</text>
-<text x="70" y="994" font-size="90" font-weight="850" letter-spacing="1.2" fill="#536579">PRINCIPALES CAUSAS DE MORTALIDAD</text>
+<text x="6540.0" y="478" text-anchor="middle" font-size="82" font-weight="500">Renal-</text>
+<text x="6540.0" y="566" text-anchor="middle" font-size="82" font-weight="500">infeccioso</text>
+<text x="6540.0" y="760" text-anchor="middle" font-size="78" font-weight="400" fill="#536579">3</text>
+<text x="6540.0" y="825" text-anchor="middle" font-size="70" font-weight="400" fill="#536579">departamentos</text>
+<text x="70" y="994" font-size="90" font-weight="500" fill="#536579">Principales causas de mortalidad</text>
 <text x="88" y="1144" font-size="96" font-weight="400">Diabetes mellitus</text>
 <rect x="1275" y="1017" width="610" height="180" rx="9" fill="#67A3D3" stroke="#FFFFFF" stroke-width="4"/>
 <text x="1580.0" y="1144" text-anchor="middle" font-size="78" font-weight="400" fill="#FFFFFF">8.1%</text>
@@ -195,7 +195,7 @@
 <rect x="6235" y="1967" width="610" height="180" rx="9" fill="#E7F2FD" stroke="#FFFFFF" stroke-width="4"/>
 <text x="6540.0" y="2094" text-anchor="middle" font-size="78" font-weight="400" fill="#16324F">0.5%</text>
 <line x1="70" y1="2160" x2="6850" y2="2160" stroke="#9AABBA" stroke-width="4"/>
-<text x="70" y="2244" font-size="90" font-weight="850" letter-spacing="1.2" fill="#536579">CAUSAS DE INTERÉS ANALÍTICO</text>
+<text x="70" y="2244" font-size="90" font-weight="500" fill="#536579">Causas de interés analítico</text>
 <text x="88" y="2394" font-size="96" font-weight="400">COVID-19</text>
 <rect x="1275" y="2267" width="610" height="180" rx="9" fill="#F1F4F7" stroke="#FFFFFF" stroke-width="4"/>
 <text x="1580.0" y="2394" text-anchor="middle" font-size="78" font-weight="400" fill="#16324F">0.0%</text>
@@ -278,21 +278,22 @@
 <text x="88" y="3094" font-size="90" font-weight="850">Participación</text>
 <text x="88" y="3182" font-size="90" font-weight="850">acumulada</text>
 <rect x="1275" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="1580.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">31.1%</text>
+<text x="1580.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">31.1%</text>
 <rect x="1895" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="2200.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">37.9%</text>
+<text x="2200.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">37.9%</text>
 <rect x="2515" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="2820.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">39.0%</text>
+<text x="2820.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">39.0%</text>
 <rect x="3135" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="3440.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">46.2%</text>
+<text x="3440.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">46.2%</text>
 <rect x="3755" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="4060.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">50.5%</text>
+<text x="4060.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">50.5%</text>
 <rect x="4375" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="4680.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">29.0%</text>
+<text x="4680.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">29.0%</text>
 <rect x="4995" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="5300.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">36.6%</text>
+<text x="5300.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">36.6%</text>
 <rect x="5615" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="5920.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">39.9%</text>
+<text x="5920.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">39.9%</text>
 <rect x="6235" y="3027" width="610" height="179" rx="9" fill="#EAF0F5" stroke="#FFFFFF" stroke-width="4"/>
-<text x="6540.0" y="3154" text-anchor="middle" font-size="78" font-weight="400">21.0%</text>
+<text x="6540.0" y="3154" text-anchor="middle" font-size="78" font-weight="850">21.0%</text>
+<text x="70" y="3260" font-size="38" fill="#536579">Mayor intensidad del azul indica mayor participación porcentual. Los valores faltantes se identifican con —; este conjunto no presenta faltantes.</text>
 </g></svg>
