@@ -53,6 +53,7 @@ def build_maps() -> None:
                     lambda m: f' y="{2200 + (int(m.group(1))-2770)//95*84}" font-size="76"', source)
     source = re.sub(r' y="(\d+)" text-anchor="end" font-size="68"',
                     lambda m: f' y="{2200 + (int(m.group(1))-2770)//95*84}" text-anchor="end" font-size="68"', source)
+    source = source.replace('text-anchor="end" font-size="68"', 'text-anchor="end" font-size="72"')
     source = re.sub(r' x="(\d+)" y="(\d+)" text-anchor="middle" font-size="70"',
                     lambda m: f' x="{m.group(1)}" y="{int(m.group(2))}" text-anchor="middle" font-size="70"', source)
     if re.findall(r'<path class="department"[^>]+ d="([^"]+)"', source) != old_paths:
@@ -212,13 +213,13 @@ def build_sankey() -> None:
         if x is None: x,y=(sx+ex)/2,(sy+ty)/2
         occupied.append((x,y,i))
         color="#FFFFFF" if n>=7 else "#202B33"
-        svg.append(f'<text x="{x:.1f}" y="{y+7:.1f}" text-anchor="middle" font-size="27" font-weight="400" fill="{color}">{n}</text>')
+        svg.append(f'<text x="{x:.1f}" y="{y+8:.1f}" text-anchor="middle" font-size="30" font-weight="400" fill="{color}">{n}</text>')
     for i,period in enumerate(module.PERIOD_KEYS):
         for cluster in (1,2,3):
             y=tops[(i,cluster)]
             n=observed[(period,cluster)]
             svg.append(f'<rect x="{xs[i]}" y="{y}" width="{node_w}" height="{n*unit}" rx="3" fill="{COLORS[cluster]}"/>')
-            svg.append(f'<text x="{xs[i]+node_w/2}" y="{y+n*unit/2+8}" text-anchor="middle" font-size="27" font-weight="500" fill="#FFFFFF">C{cluster} · {n}</text>')
+            svg.append(f'<text x="{xs[i]+node_w/2}" y="{y+n*unit/2+9}" text-anchor="middle" font-size="30" font-weight="500" fill="#FFFFFF">C{cluster} · {n}</text>')
     svg.append('</svg>')
     (ASSETS / "sankey_v5.svg").write_text("\n".join(svg), encoding="utf-8")
 
