@@ -1,189 +1,469 @@
 <!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Póster científico preliminar sobre perfiles territoriales de mortalidad en Guatemala, 2009–2024.">
-  <title>Perfiles territoriales de mortalidad en Guatemala, 2009–2024</title>
-  <link rel="preload" href="assets/SourceSans3-VF.ttf?v=poster-v3" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=poster-v3">
-</head>
-<body>
-  <nav class="viewer-controls" aria-label="Controles de visualización del póster">
-    <button type="button" id="fit-view">Ajustar a pantalla</button>
-    <button type="button" id="zoom-out" aria-label="Disminuir zoom">−</button>
-    <output id="zoom-label" aria-live="polite">100%</output>
-    <button type="button" id="zoom-in" aria-label="Aumentar zoom">+</button>
-    <button type="button" id="zoom-reset">100%</button>
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Póster científico preliminar sobre perfiles territoriales de mortalidad en Guatemala, 2009–2024." name="description"/>
+  <title>
+   Perfiles territoriales de mortalidad en Guatemala, 2009–2024
+  </title>
+  <link as="font" crossorigin="" href="assets/SourceSans3-VF.ttf?v=poster-v4" rel="preload" type="font/ttf"/>
+  <link href="styles.css?v=poster-v4" rel="stylesheet"/>
+ </head>
+ <body>
+  <nav aria-label="Controles de visualización del póster" class="viewer-controls">
+   <button id="fit-view" type="button">
+    Ajustar a pantalla
+   </button>
+   <button aria-label="Disminuir zoom" id="zoom-out" type="button">
+    −
+   </button>
+   <output aria-live="polite" id="zoom-label">
+    100%
+   </output>
+   <button aria-label="Aumentar zoom" id="zoom-in" type="button">
+    +
+   </button>
+   <button id="zoom-reset" type="button">
+    100%
+   </button>
   </nav>
-  <main class="poster-frame" id="poster-frame" aria-label="Póster científico; use los controles de zoom o desplácese para revisar los detalles">
-    <div class="poster-stage" id="poster-stage">
-      <article class="poster" id="poster">
-        <header class="poster-header">
-          <div class="logo-window" aria-hidden="true">
-            <img class="institution-logo" src="assets/logo_universidad_galileo.png?v=poster-v3" alt="">
-          </div>
-          <div class="header-copy">
-            <p class="program">Postgrado en Análisis y Predicción de Datos</p>
-            <h1 id="poster-title">Perfiles territoriales de mortalidad y su estabilidad temporal en Guatemala, 2009–2024</h1>
-            <div class="authors" aria-label="Autores">
-              <div class="author"><span>Vivian Roca</span><a href="mailto:vivian.roca@galileo.edu">vivian.roca@galileo.edu</a></div>
-              <div class="author"><span>Carmen Mena</span><a href="mailto:carmen.mena@galileo.edu">carmen.mena@galileo.edu</a></div>
-              <div class="author"><span>Geovanny Mendoza</span><a href="mailto:geovanny.mendoza@galileo.edu">geovanny.mendoza@galileo.edu</a></div>
-            </div>
-          </div>
-        </header>
-        <div class="header-rule" aria-hidden="true"></div>
-
-        <p class="central-message">Los agrupamientos territoriales de mortalidad en Guatemala presentan baja estabilidad temporal.</p>
-
-        <section class="poster-main" aria-label="Contenido científico">
-          <aside class="column column-left">
-            <section class="section">
-              <h2>Introducción y problema</h2>
-              <p>Analizar los departamentos de Guatemala como unidades homogéneas puede ocultar diferencias territoriales en las causas de mortalidad y en la calidad de su certificación. La evidencia local revisada se ha centrado principalmente en causas aisladas, dejando espacio para investigar perfiles multicausales de mortalidad y su estabilidad ante crisis sanitarias.</p>
-              <p class="citation">(Flores Villatoro, 2024; Cerón, 2023)</p>
-            </section>
-
-            <section class="section">
-              <h2>Pregunta de investigación</h2>
-              <p class="question">¿Qué perfiles de mortalidad, según la composición de las causas de defunción, caracterizan a los departamentos de Guatemala durante el período 2009–2024, y qué tan estables son estos agrupamientos territoriales a lo largo de las fases prepandémica, pandémica y pospandémica?</p>
-            </section>
-
-            <section class="section">
-              <h2>Objetivo general</h2>
-              <p>Identificar y caracterizar los perfiles territoriales de mortalidad de los departamentos de Guatemala mediante técnicas de agrupamiento no supervisado, y evaluar su estabilidad temporal entre las fases prepandémica, pandémica y pospandémica durante el período 2009–2024.</p>
-            </section>
-
-            <section class="section data-method">
-              <h2>Datos y metodología</h2>
-              <div class="data-counts" aria-label="Universos de análisis">
-                <div><strong>1,323,982</strong><span>Defunciones registradas en el consolidado general</span></div>
-                <div><strong>1,226,152</strong><span>Registros de residentes en los 22 departamentos (universo territorial)</span></div>
-              </div>
-              <p class="coverage">22 departamentos · 16 años · 2009–2024</p>
-              <p class="source-note">Microdatos de estadísticas vitales del INE. Para el análisis territorial se excluyeron residencia extranjera y desconocida; el año corresponde al registro.</p>
-              <ol class="method-flow" aria-label="Flujo metodológico">
-                <li>Microdatos de defunciones del INE</li>
-                <li>Integración y depuración</li>
-                <li>Normalización de causas con catálogo CIE-10 V2</li>
-                <li>Proporciones departamentales de 20 causas</li>
-                <li>Clustering jerárquico Ward, k = 3</li>
-                <li>Comparación temporal mediante ARI</li>
-              </ol>
-              <p class="method-note">El cruce V2 conserva el vínculo con códigos y descripciones CIE-10 originales. Se aplicó una escala común a las 66 observaciones departamento–período y se ajustó Ward por separado en cada período. Las medidas son proporciones de defunciones registradas, no tasas poblacionales.</p>
-              <div class="period-list" aria-label="Períodos de análisis">
-                <span>Prepandemia <b>2009–2019</b></span>
-                <span>Pandemia <b>2020–2021</b></span>
-                <span>Pospandemia <b>2022–2024</b></span>
-              </div>
-            </section>
-          </aside>
-
-          <section class="column column-center" aria-label="Mapas y composición de perfiles">
-            <figure class="visual visual-maps">
-              <h2 class="figure-title">Evolución territorial de los perfiles de mortalidad</h2>
-              <img src="assets/mapas_v3.svg?v=poster-v3" alt="Mapas de Guatemala para prepandemia, pandemia y pospandemia, con leyendas y distribución de los departamentos.">
-              <div class="map-finding"><strong>59.1%</strong><span><b>13 de 22 departamentos</b> cambiaron de agrupamiento al menos una vez.</span></div>
-              <figcaption>Los identificadores C1–C3 están alineados entre períodos para comparar la pertenencia territorial; su composición epidemiológica puede variar.</figcaption>
-            </figure>
-
-            <figure class="visual visual-heatmap">
-              <h2 class="figure-title">Composición de los perfiles de mortalidad</h2>
-              <img src="assets/heatmap_v3.svg?v=poster-v3" alt="Heatmap con la participación porcentual promedio de diez enfermedades en los nueve perfiles período–cluster.">
-              <figcaption>La intensidad del azul representa mayor participación porcentual promedio departamental dentro del perfil.</figcaption>
-            </figure>
-          </section>
-
-          <aside class="column column-right">
-            <figure class="visual visual-sankey">
-              <h2 class="figure-title">Transición territorial entre perfiles de mortalidad</h2>
-              <img src="assets/sankey_v3.svg?v=poster-v3" alt="Diagrama Sankey con los conteos de los departamentos que permanecen o cambian de perfil entre los tres períodos.">
-              <figcaption>El grosor de los flujos representa el número de departamentos que permanecen o cambian de agrupamiento. Los identificadores C1–C3 están alineados entre períodos, aunque su composición puede variar.</figcaption>
-            </figure>
-
-            <section class="section ari-section">
-              <h2 class="figure-title">Estabilidad temporal de los agrupamientos</h2>
-              <p class="subheading">Índice de Rand ajustado (ARI)</p>
-              <table class="ari-matrix" aria-label="Comparaciones del ARI entre períodos">
-                <thead><tr><th></th><th>Prepandemia</th><th>Pandemia</th></tr></thead>
-                <tbody>
-                  <tr><th>Pandemia</th><td>0.033</td><td class="empty"></td></tr>
-                  <tr><th>Pospandemia</th><td>0.246</td><td>0.213</td></tr>
-                </tbody>
-              </table>
-              <p>El ARI compara qué tan similares son los agrupamientos de departamentos entre períodos. Los valores cercanos a 0 indican un acuerdo similar al esperado por azar y los cercanos a 1 indican agrupamientos iguales.</p>
-              <p class="ari-conclusion">La mayor diferencia entre los agrupamientos se observó entre la prepandemia y la pandemia.</p>
-            </section>
-
-            <section class="section silhouette-section">
-              <h2 class="figure-title">¿Qué tan diferenciados están los perfiles?</h2>
-              <p class="subheading">Coeficiente de Silhouette</p>
-              <div class="silhouette-values" aria-label="Valores Silhouette por período">
-                <div><span>Prepandemia</span><strong>0.153</strong></div>
-                <div><span>Pandemia</span><strong>0.132</strong></div>
-                <div><span>Pospandemia</span><strong>0.155</strong></div>
-              </div>
-              <div class="silhouette-scale" aria-label="Referencia de la escala de menos uno a uno">
-                <div class="scale-line"><span class="zero-tick"></span><span class="observed-range" title="Rango observado: 0.132 a 0.155"></span></div>
-                <div class="scale-numbers"><span>−1</span><span>0</span><span>1</span></div>
-                <div class="scale-meaning"><span>Asignaciones poco adecuadas</span><span>Grupos poco diferenciados</span><span>Grupos bien diferenciados</span></div>
-              </div>
-              <p>Los departamentos de distintos grupos pueden presentar composiciones de causas de muerte similares. Los valores cercanos a cero indican que los perfiles identificados no están claramente separados y deben interpretarse como patrones exploratorios.</p>
-            </section>
-
-            <section class="section validation">
-              <h2>Validación y sensibilidad</h2>
-              <p>Al excluir COVID-19 como característica del modelo, los agrupamientos se mantuvieron sin cambios dentro de cada período (ARI = 1.000). Esto no implica que COVID-19 no haya tenido impacto sobre la mortalidad.</p>
-            </section>
-
-            <section class="section discussion">
-              <h2>Discusión y limitaciones</h2>
-              <ul>
-                <li>La configuración territorial de los perfiles varía entre períodos.</li>
-                <li>La calidad y cobertura del registro pueden influir en los patrones observados.</li>
-                <li>Se analizó la composición de defunciones registradas, sin denominadores poblacionales ni ajuste o estandarización por edad.</li>
-                <li>El análisis exploratorio no permite atribuir causalidad a la pandemia ni inferir riesgo poblacional.</li>
-              </ul>
-            </section>
-
-            <section class="section conclusions">
-              <h2>Conclusiones</h2>
-              <ol>
-                <li>Se identificaron perfiles departamentales según la composición de causas, aunque con separación limitada.</li>
-                <li><strong>13 de 22 departamentos (59.1%)</strong> cambiaron de agrupamiento al menos una vez.</li>
-                <li>La diferencia mayor entre particiones fue prepandemia–pandemia (ARI = 0.033).</li>
-                <li>El enfoque multicausal complementa el análisis territorial de causas individuales.</li>
-              </ol>
-            </section>
-          </aside>
-        </section>
-
-        <footer class="poster-footer">
-          <div class="references">
-            <h2>Fuentes y referencias</h2>
-            <p><strong>Datos:</strong> Instituto Nacional de Estadística de Guatemala. Estadísticas vitales, defunciones (2009–2024). <a href="https://www.ine.gob.gt/" target="_blank" rel="noreferrer">ine.gob.gt</a>.</p>
-            <p>Flores Villatoro, A. L. (2024). <em>Análisis de las tendencias en la mortalidad por enfermedades crónicas no transmisibles en Guatemala.</em> USAC. <a href="http://www.repositorio.usac.edu.gt/id/eprint/19082/" target="_blank" rel="noreferrer">Repositorio</a>.</p>
-            <p>Cerón, A. (2023). Environmental and social factors associated with high chronic kidney disease mortality rates in municipalities of Guatemala. <em>IJERPH, 20</em>(8), 5532. <a href="https://doi.org/10.3390/ijerph20085532" target="_blank" rel="noreferrer">doi:10.3390/ijerph20085532</a>.</p>
-            <p>Menezes de Araújo, P., Gormley, I. C., &amp; Murphy, T. B. (2026). Clustering all-cause mortality data: A review. <em>International Statistical Review.</em> <a href="https://doi.org/10.1111/insr.70065" target="_blank" rel="noreferrer">doi:10.1111/insr.70065</a>.</p>
-          </div>
-          <div class="access-links">
-            <h2>Proyecto reproducible</h2>
-            <div class="qr-grid">
-              <a class="qr-link" href="https://github.com/vivianroca/Estudio_Mortalidad" target="_blank" rel="noreferrer">
-                <img src="assets/qr_repo.svg?v=poster-v3" alt="Código QR para abrir el repositorio del proyecto">
-                <span>Repositorio del proyecto</span><small>Código y documentación</small>
-              </a>
-              <a class="qr-link" href="https://vivianroca.github.io/Estudio_Mortalidad/dashboard/poster_cientifico/index.html" target="_blank" rel="noreferrer">
-                <img src="assets/qr_poster.svg?v=poster-v3" alt="Código QR para consultar el póster digital">
-                <span>Póster digital</span><small>Consulta en línea</small>
-              </a>
-            </div>
-          </div>
-        </footer>
-      </article>
-    </div>
+  <main aria-label="Póster científico; use los controles de zoom o desplácese para revisar los detalles" class="poster-frame" id="poster-frame">
+   <div class="poster-stage" id="poster-stage">
+    <article class="poster" id="poster">
+     <header class="poster-header">
+      <div aria-hidden="true" class="logo-window">
+       <img alt="" class="institution-logo" src="assets/logo_universidad_galileo.png?v=poster-v4"/>
+      </div>
+      <div class="header-copy">
+       <p class="program">
+        Postgrado en Análisis y Predicción de Datos
+       </p>
+       <h1 id="poster-title">
+        Perfiles territoriales de mortalidad y su estabilidad temporal en Guatemala, 2009–2024
+       </h1>
+       <div aria-label="Autores" class="authors">
+        <div class="author">
+         <span>
+          Vivian Roca
+         </span>
+         <a href="mailto:vivian.roca@galileo.edu">
+          vivian.roca@galileo.edu
+         </a>
+        </div>
+        <div class="author">
+         <span>
+          Carmen Mena
+         </span>
+         <a href="mailto:carmen.mena@galileo.edu">
+          carmen.mena@galileo.edu
+         </a>
+        </div>
+        <div class="author">
+         <span>
+          Geovanny Mendoza
+         </span>
+         <a href="mailto:geovanny.mendoza@galileo.edu">
+          geovanny.mendoza@galileo.edu
+         </a>
+        </div>
+       </div>
+      </div>
+     </header>
+     <div aria-hidden="true" class="header-rule">
+     </div>
+     <p class="central-message">
+      Los agrupamientos territoriales de mortalidad en Guatemala presentan baja estabilidad temporal.
+     </p>
+     <section aria-label="Contexto y resultados del estudio" class="poster-main">
+      <div class="column column-left">
+       <section class="section">
+        <h2>
+         Introducción y problema
+        </h2>
+        <p>
+         Analizar los departamentos de Guatemala como unidades homogéneas puede ocultar diferencias territoriales en las causas de mortalidad y en la calidad de su certificación. La evidencia local revisada se ha centrado principalmente en causas aisladas, dejando espacio para investigar perfiles multicausales de mortalidad y su estabilidad ante crisis sanitarias.
+        </p>
+        <p class="citation">
+         (Flores Villatoro, 2024; Cerón, 2023)
+        </p>
+       </section>
+       <section class="section">
+        <h2>
+         Pregunta de investigación
+        </h2>
+        <p class="question">
+         ¿Qué perfiles de mortalidad, según la composición de las causas de defunción, caracterizan a los departamentos de Guatemala durante el período 2009–2024, y qué tan estables son estos agrupamientos territoriales a lo largo de las fases prepandémica, pandémica y pospandémica?
+        </p>
+       </section>
+       <section class="section">
+        <h2>
+         Objetivo general
+        </h2>
+        <p>
+         Identificar y caracterizar los perfiles territoriales de mortalidad de los departamentos de Guatemala mediante técnicas de agrupamiento no supervisado, y evaluar su estabilidad temporal entre las fases prepandémica, pandémica y pospandémica durante el período 2009–2024.
+        </p>
+       </section>
+       <section class="section data-method">
+        <h2>
+         Datos y metodología
+        </h2>
+        <div aria-label="Universos de análisis" class="data-counts">
+         <div>
+          <strong>
+           1,323,982
+          </strong>
+          <span>
+           Defunciones registradas en el consolidado general
+          </span>
+         </div>
+         <div>
+          <strong>
+           1,226,152
+          </strong>
+          <span>
+           Registros de residentes en los 22 departamentos (universo territorial)
+          </span>
+         </div>
+        </div>
+        <p class="coverage">
+         22 departamentos · 16 años · 2009–2024
+        </p>
+        <p class="source-note">
+         Microdatos de estadísticas vitales del INE. Para el análisis territorial se excluyeron residencia extranjera y desconocida; el año corresponde al registro.
+        </p>
+        <ol aria-label="Flujo metodológico" class="method-flow">
+         <li>
+          Microdatos de defunciones del INE
+         </li>
+         <li>
+          Integración y depuración
+         </li>
+         <li>
+          Normalización de causas con catálogo CIE-10 V2
+         </li>
+         <li>
+          Proporciones departamentales de 20 causas
+         </li>
+         <li>
+          Clustering jerárquico Ward, k = 3
+         </li>
+         <li>
+          Comparación temporal mediante ARI
+         </li>
+        </ol>
+        <p class="method-note">
+         El cruce V2 conserva el vínculo con códigos y descripciones CIE-10 originales. Se aplicó una escala común a las 66 observaciones departamento–período y se ajustó Ward por separado en cada período. Las medidas son proporciones de defunciones registradas, no tasas poblacionales.
+        </p>
+        <div aria-label="Períodos de análisis" class="period-list">
+         <span>
+          Prepandemia
+          <b>
+           2009–2019
+          </b>
+         </span>
+         <span>
+          Pandemia
+          <b>
+           2020–2021
+          </b>
+         </span>
+         <span>
+          Pospandemia
+          <b>
+           2022–2024
+          </b>
+         </span>
+        </div>
+       </section>
+       <figure class="visual visual-sankey">
+        <h2 class="figure-title">
+         Transición territorial entre perfiles de mortalidad
+        </h2>
+        <img alt="Diagrama Sankey con los conteos de los departamentos que permanecen o cambian de perfil entre los tres períodos." src="assets/sankey_v4.svg?v=poster-v4"/>
+        <figcaption>
+         El grosor de los flujos representa cuántos departamentos permanecen o cambian de agrupamiento. Los identificadores C1–C3 están alineados entre períodos, aunque su composición puede variar.
+        </figcaption>
+       </figure>
+       <section class="section ari-section">
+        <h2 class="figure-title">
+         Estabilidad temporal de los agrupamientos
+        </h2>
+        <p class="subheading">
+         Índice de Rand ajustado (ARI)
+        </p>
+        <table aria-label="Comparaciones del ARI entre períodos" class="ari-matrix">
+         <thead>
+          <tr>
+           <th>
+           </th>
+           <th>
+            Prepandemia
+           </th>
+           <th>
+            Pandemia
+           </th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr>
+           <th>
+            Pandemia
+           </th>
+           <td>
+            0.033
+           </td>
+           <td class="empty">
+           </td>
+          </tr>
+          <tr>
+           <th>
+            Pospandemia
+           </th>
+           <td>
+            0.246
+           </td>
+           <td>
+            0.213
+           </td>
+          </tr>
+         </tbody>
+        </table>
+        <p>
+         El ARI compara qué tan similares son los agrupamientos de departamentos entre períodos. Los valores cercanos a 0 indican una coincidencia similar a la esperada por azar y los cercanos a 1 indican agrupamientos iguales.
+        </p>
+        <p class="ari-conclusion">
+         La mayor diferencia entre los agrupamientos se observó entre la prepandemia y la pandemia.
+        </p>
+       </section>
+       <section class="section silhouette-section">
+        <h2 class="figure-title">
+         ¿Qué tan diferenciados están los perfiles?
+        </h2>
+        <p class="subheading">
+         Coeficiente de Silhouette
+        </p>
+        <div aria-label="Valores Silhouette por período" class="silhouette-values">
+         <div>
+          <span>
+           Prepandemia
+          </span>
+          <strong>
+           0.153
+          </strong>
+         </div>
+         <div>
+          <span>
+           Pandemia
+          </span>
+          <strong>
+           0.132
+          </strong>
+         </div>
+         <div>
+          <span>
+           Pospandemia
+          </span>
+          <strong>
+           0.155
+          </strong>
+         </div>
+        </div>
+        <div aria-label="Referencia de la escala de menos uno a uno" class="silhouette-scale">
+         <div class="scale-line">
+          <span class="zero-tick">
+          </span>
+          <span class="observed-range" title="Rango observado: 0.132 a 0.155">
+          </span>
+         </div>
+         <div class="scale-numbers">
+          <span>
+           −1
+          </span>
+          <span>
+           0
+          </span>
+          <span>
+           1
+          </span>
+         </div>
+         <div class="scale-meaning">
+          <span>
+           Asignaciones poco adecuadas
+          </span>
+          <span>
+           Grupos poco diferenciados
+          </span>
+          <span>
+           Grupos bien diferenciados
+          </span>
+         </div>
+        </div>
+        <p>
+         Los departamentos de distintos grupos pueden presentar composiciones de causas de muerte similares. Los valores cercanos a cero indican que los perfiles identificados no están claramente separados y deben interpretarse como patrones exploratorios.
+        </p>
+       </section>
+       <section class="section validation">
+        <h2>
+         Validación y sensibilidad
+        </h2>
+        <p>
+         Al excluir COVID-19 como característica del modelo, los agrupamientos se mantuvieron sin cambios dentro de cada período (ARI = 1.000). Esto no implica que COVID-19 no haya tenido impacto sobre la mortalidad.
+        </p>
+       </section>
+      </div>
+      <div class="column column-right">
+       <figure class="visual visual-maps">
+        <h2 class="figure-title">
+         Evolución territorial de los perfiles de mortalidad
+        </h2>
+        <img alt="Mapas de Guatemala para prepandemia, pandemia y pospandemia, con leyendas y distribución de los departamentos." src="assets/mapas_v4.svg?v=poster-v4"/>
+        <div class="map-finding">
+         <strong>
+          59.1%
+         </strong>
+         <span>
+          <b>
+           13 de 22 departamentos
+          </b>
+          cambiaron de agrupamiento al menos una vez.
+         </span>
+        </div>
+        <figcaption>
+         Los identificadores C1–C3 están alineados entre períodos para comparar la pertenencia territorial; su composición epidemiológica puede variar.
+        </figcaption>
+       </figure>
+       <figure class="visual visual-heatmap">
+        <h2 class="figure-title">
+         Composición de los perfiles de mortalidad
+        </h2>
+        <img alt="Heatmap con la participación porcentual promedio de diez enfermedades en los nueve perfiles período–cluster." src="assets/heatmap_v4.svg?v=poster-v4"/>
+        <figcaption>
+         Cada celda representa el promedio de los porcentajes departamentales de defunciones atribuidas a una causa dentro del perfil. Una mayor intensidad de azul indica una mayor participación.
+        </figcaption>
+       </figure>
+       <section class="section discussion">
+        <h2>
+         Discusión y limitaciones
+        </h2>
+        <ul>
+         <li>
+          La configuración territorial de los perfiles varía entre períodos.
+         </li>
+         <li>
+          La calidad y cobertura del registro pueden influir en los patrones observados.
+         </li>
+         <li>
+          Se analizó la composición de defunciones registradas, sin denominadores poblacionales ni ajuste o estandarización por edad.
+         </li>
+         <li>
+          El análisis exploratorio no permite atribuir causalidad a la pandemia ni inferir riesgo poblacional.
+         </li>
+        </ul>
+       </section>
+       <section class="section conclusions">
+        <h2>
+         Conclusiones
+        </h2>
+        <ol>
+         <li>
+          Se identificaron perfiles departamentales según la composición de causas, aunque con separación limitada.
+         </li>
+         <li>
+          <strong>
+           13 de 22 departamentos (59.1%)
+          </strong>
+          cambiaron de agrupamiento al menos una vez.
+         </li>
+         <li>
+          La diferencia mayor entre particiones fue prepandemia–pandemia (ARI = 0.033).
+         </li>
+         <li>
+          El enfoque multicausal complementa el análisis territorial de causas individuales.
+         </li>
+        </ol>
+       </section>
+      </div>
+     </section>
+     <footer class="poster-footer">
+      <div class="references">
+       <h2>
+        Fuentes y referencias
+       </h2>
+       <p>
+        <strong>
+         Datos:
+        </strong>
+        Instituto Nacional de Estadística de Guatemala. Estadísticas vitales, defunciones (2009–2024).
+        <a href="https://www.ine.gob.gt/" rel="noreferrer" target="_blank">
+         ine.gob.gt
+        </a>
+        .
+       </p>
+       <p>
+        Flores Villatoro, A. L. (2024).
+        <em>
+         Análisis de las tendencias en la mortalidad por enfermedades crónicas no transmisibles en Guatemala.
+        </em>
+        USAC.
+        <a href="http://www.repositorio.usac.edu.gt/id/eprint/19082/" rel="noreferrer" target="_blank">
+         Repositorio
+        </a>
+        .
+       </p>
+       <p>
+        Cerón, A. (2023). Environmental and social factors associated with high chronic kidney disease mortality rates in municipalities of Guatemala.
+        <em>
+         IJERPH, 20
+        </em>
+        (8), 5532.
+        <a href="https://doi.org/10.3390/ijerph20085532" rel="noreferrer" target="_blank">
+         doi:10.3390/ijerph20085532
+        </a>
+        .
+       </p>
+       <p>
+        Menezes de Araújo, P., Gormley, I. C., &amp; Murphy, T. B. (2026). Clustering all-cause mortality data: A review.
+        <em>
+         International Statistical Review.
+        </em>
+        <a href="https://doi.org/10.1111/insr.70065" rel="noreferrer" target="_blank">
+         doi:10.1111/insr.70065
+        </a>
+        .
+       </p>
+      </div>
+      <div class="access-links">
+       <h2>
+        Proyecto reproducible
+       </h2>
+       <div class="qr-grid">
+        <a class="qr-link" href="https://github.com/vivianroca/Estudio_Mortalidad" rel="noreferrer" target="_blank">
+         <img alt="Código QR para abrir el repositorio del proyecto" src="assets/qr_repo.svg?v=poster-v4"/>
+         <span>
+          Repositorio del proyecto
+         </span>
+         <small>
+          Código y documentación
+         </small>
+        </a>
+        <a class="qr-link" href="https://vivianroca.github.io/Estudio_Mortalidad/dashboard/poster_cientifico/index.html" rel="noreferrer" target="_blank">
+         <img alt="Código QR para consultar el póster digital" src="assets/qr_poster.svg?v=poster-v4"/>
+         <span>
+          Póster digital
+         </span>
+         <small>
+          Consulta en línea
+         </small>
+        </a>
+       </div>
+      </div>
+     </footer>
+    </article>
+   </div>
   </main>
-  <script src="assets/viewer_v3.js?v=poster-v3" defer></script>
-</body>
+  <script defer="" src="assets/viewer_v4.js?v=poster-v4">
+  </script>
+ </body>
 </html>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1270" viewBox="0 0 1500 1270" role="img" aria-labelledby="sankey-desc">
+<defs><style>@font-face{font-family:'Source Sans 3';src:url('SourceSans3-VF.ttf?v=poster-v4') format('truetype');font-weight:200 900}text{font-family:'Source Sans 3',Arial,sans-serif}</style></defs>
+<title id="sankey-desc">Transición de los departamentos entre perfiles</title>
+<text x="205.0" y="220" text-anchor="middle" font-size="58" font-weight="600" fill="#153B59">Prepandemia</text>
+<text x="750.0" y="220" text-anchor="middle" font-size="58" font-weight="600" fill="#153B59">Pandemia</text>
+<text x="1295.0" y="220" text-anchor="middle" font-size="58" font-weight="600" fill="#153B59">Pospandemia</text>
+<path d="M 280,300.00 C 453.80,300.00 501.20,300.00 675,300.00 L 675,452.00 C 501.20,452.00 453.80,452.00 280,452.00 Z" fill="#3A6EA5" fill-opacity="0.42" stroke="none"/>
+<path d="M 280,452.00 C 453.80,452.00 501.20,1054.00 675,1054.00 L 675,1130.00 C 501.20,1130.00 453.80,528.00 280,528.00 Z" fill="#3A6EA5" fill-opacity="0.42" stroke="none"/>
+<path d="M 280,544.00 C 453.80,544.00 501.20,452.00 675,452.00 L 675,718.00 C 501.20,718.00 453.80,810.00 280,810.00 Z" fill="#C96A4A" fill-opacity="0.42" stroke="none"/>
+<path d="M 280,810.00 C 453.80,810.00 501.20,848.00 675,848.00 L 675,1038.00 C 501.20,1038.00 453.80,1000.00 280,1000.00 Z" fill="#C96A4A" fill-opacity="0.42" stroke="none"/>
+<path d="M 280,1016.00 C 453.80,1016.00 501.20,718.00 675,718.00 L 675,832.00 C 501.20,832.00 453.80,1130.00 280,1130.00 Z" fill="#6B8E5E" fill-opacity="0.42" stroke="none"/>
+<path d="M 280,1130.00 C 453.80,1130.00 501.20,1130.00 675,1130.00 L 675,1168.00 C 501.20,1168.00 453.80,1168.00 280,1168.00 Z" fill="#6B8E5E" fill-opacity="0.42" stroke="none"/>
+<path d="M 825,300.00 C 998.80,300.00 1046.20,300.00 1220,300.00 L 1220,490.00 C 1046.20,490.00 998.80,490.00 825,490.00 Z" fill="#3A6EA5" fill-opacity="0.42" stroke="none"/>
+<path d="M 825,490.00 C 998.80,490.00 1046.20,506.00 1220,506.00 L 1220,848.00 C 1046.20,848.00 998.80,832.00 825,832.00 Z" fill="#3A6EA5" fill-opacity="0.42" stroke="none"/>
+<path d="M 825,848.00 C 998.80,848.00 1046.20,848.00 1220,848.00 L 1220,1038.00 C 1046.20,1038.00 998.80,1038.00 825,1038.00 Z" fill="#C96A4A" fill-opacity="0.42" stroke="none"/>
+<path d="M 825,1054.00 C 998.80,1054.00 1046.20,1054.00 1220,1054.00 L 1220,1168.00 C 1046.20,1168.00 998.80,1168.00 825,1168.00 Z" fill="#6B8E5E" fill-opacity="0.42" stroke="none"/>
+<text x="477.5" y="642.0" text-anchor="middle" font-size="40" font-weight="400" fill="#FFFFFF">7</text>
+<text x="477.5" y="935.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">5</text>
+<text x="477.5" y="387.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">4</text>
+<text x="437.2" y="987.6" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">3</text>
+<text x="477.5" y="802.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">2</text>
+<text x="477.5" y="1160.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">1</text>
+<text x="1022.5" y="680.0" text-anchor="middle" font-size="40" font-weight="400" fill="#FFFFFF">9</text>
+<text x="1022.5" y="406.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">5</text>
+<text x="1022.5" y="954.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">5</text>
+<text x="1022.5" y="1122.0" text-anchor="middle" font-size="40" font-weight="400" fill="#202B33">3</text>
+<rect x="130" y="300" width="150" height="228" rx="3" fill="#3A6EA5"/>
+<text x="205.0" y="426.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C1 · 6</text>
+<rect x="130" y="544" width="150" height="456" rx="3" fill="#C96A4A"/>
+<text x="205.0" y="784.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C2 · 12</text>
+<rect x="130" y="1016" width="150" height="152" rx="3" fill="#6B8E5E"/>
+<text x="205.0" y="1104.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C3 · 4</text>
+<rect x="675" y="300" width="150" height="532" rx="3" fill="#3A6EA5"/>
+<text x="750.0" y="578.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C1 · 14</text>
+<rect x="675" y="848" width="150" height="190" rx="3" fill="#C96A4A"/>
+<text x="750.0" y="955.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C2 · 5</text>
+<rect x="675" y="1054" width="150" height="114" rx="3" fill="#6B8E5E"/>
+<text x="750.0" y="1123.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C3 · 3</text>
+<rect x="1220" y="300" width="150" height="190" rx="3" fill="#3A6EA5"/>
+<text x="1295.0" y="407.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C1 · 5</text>
+<rect x="1220" y="506" width="150" height="532" rx="3" fill="#C96A4A"/>
+<text x="1295.0" y="784.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C2 · 14</text>
+<rect x="1220" y="1054" width="150" height="114" rx="3" fill="#6B8E5E"/>
+<text x="1295.0" y="1123.0" text-anchor="middle" font-size="38" font-weight="500" fill="#FFFFFF">C3 · 3</text>
+</svg>

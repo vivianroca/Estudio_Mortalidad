@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Source Sans 3";
-  src: url("assets/SourceSans3-VF.ttf?v=poster-v3") format("truetype");
+  src: url("assets/SourceSans3-VF.ttf?v=poster-v4") format("truetype");
   font-style: normal;
   font-weight: 200 900;
   font-display: swap;
@@ -15,7 +15,6 @@
   --blue: #3A6EA5;
   --terracotta: #C96A4A;
   --sage: #6B8E5E;
-  --gold: #C5A65A;
   --rule: #D9E1E7;
   --paper: #FFFFFF;
   font-synthesis: none;
@@ -76,7 +75,7 @@ body {
   align-items: center;
   gap: 28px;
   padding: 9px 16px 11px;
-  background: linear-gradient(90deg, #E1ECF3 0%, #FFFFFF 100%);
+  background: #E8EFF4;
 }
 .logo-window { position: relative; width: 430px; height: 132px; overflow: hidden; }
 .institution-logo { position: absolute; top: -60.5px; left: 0; display: block; width: 430px; height: auto; }
@@ -102,8 +101,7 @@ body {
 .header-rule { height: 2px; margin: 0; background: var(--ink); }
 .central-message {
   margin: 12px 0 9px;
-  padding: 0 0 0 14px;
-  border-left: 3px solid var(--gold);
+  padding: 0;
   color: var(--ink);
   font-size: 31px;
   font-weight: 600;
@@ -112,7 +110,7 @@ body {
 
 .poster-main {
   display: grid;
-  grid-template-columns: 22fr 52fr 26fr;
+  grid-template-columns: 38fr 62fr;
   gap: 24px;
   align-items: start;
   padding-top: 4px;
@@ -142,7 +140,7 @@ body {
 .method-flow { list-style: none; padding: 0 0 0 4px; margin: 8px 0 6px; border-left: 2px solid #C8D7E4; }
 .method-flow li { position: relative; margin: 0; padding: 2px 0 4px 17px; font-size: 16px; line-height: 1.18; }
 .method-flow li::before { content: ""; position: absolute; left: -6px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
-.method-flow li:not(:last-child)::after { content: "↓"; display: block; padding: 1px 0 0; color: var(--gold); font-size: 14px; line-height: 1; }
+.method-flow li:not(:last-child)::after { content: "↓"; display: block; padding: 1px 0 0; color: #8AA4B8; font-size: 14px; line-height: 1; }
 .period-list { display: grid; gap: 2px; margin-top: 5px; color: var(--muted); font-size: 15px; }
 .period-list span { display: flex; justify-content: space-between; gap: 8px; }
 .period-list b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -158,7 +156,7 @@ body {
   text-align: left;
 }
 .visual img { display: block; width: 100%; height: auto; }
-.visual figcaption { margin: 4px 2px 0; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.2; }
+.visual figcaption { margin: 4px 2px 0; color: var(--muted); font-size: 18px; font-weight: 400; line-height: 1.2; }
 .map-finding { display: flex; align-items: baseline; gap: 13px; margin: 3px 0 2px; color: var(--text); }
 .map-finding strong { color: var(--terracotta); font-size: 34px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; }
 .map-finding span { font-size: 17px; font-weight: 400; }
@@ -167,8 +165,8 @@ body {
 .visual-heatmap figcaption { margin-top: 1px; }
 
 .column-right { gap: 11px; }
-.visual-sankey img { width: 94%; margin-inline: auto; }
-.visual-sankey figcaption { margin-top: 3px; font-size: 14px; line-height: 1.18; }
+.visual-sankey img { width: 100%; margin-inline: auto; }
+.visual-sankey figcaption { margin-top: 3px; font-size: 18px; line-height: 1.18; }
 .section .figure-title { border: 0; padding: 0; margin-bottom: 2px; }
 .subheading { margin: 0 0 4px !important; color: var(--muted); font-size: 15px !important; font-weight: 400 !important; }
 .ari-matrix { width: 100%; border-collapse: separate; border-spacing: 5px; table-layout: fixed; margin: 1px 0 3px; }
@@ -178,7 +176,7 @@ body {
 .ari-matrix td { border-radius: 3px; background: #EAF2F9; color: var(--ink); font-size: 23px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .ari-matrix tr:last-child td { background: #DCEAF5; }
 .ari-matrix td.empty { background: transparent; }
-.ari-section p:not(.subheading) { margin-bottom: 4px; font-size: 15px; line-height: 1.2; }
+.ari-section p:not(.subheading) { margin-bottom: 4px; font-size: 17px; line-height: 1.2; }
 .ari-conclusion { color: var(--ink); font-weight: 500 !important; }
 .silhouette-values { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--rule); margin: 4px 0 8px; }
 .silhouette-values div { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 2px; text-align: center; }
@@ -193,17 +191,17 @@ body {
 .zero-tick { left: 50%; bottom: -5px; }
 .observed-range { position: absolute; left: 56.6%; bottom: -4px; width: 1.15%; min-width: 8px; height: 8px; background: var(--terracotta); border-radius: 4px; }
 .scale-numbers, .scale-meaning { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.scale-numbers { color: var(--ink); font-size: 13px; font-weight: 400; }
+.scale-numbers { color: var(--ink); font-size: 16px; font-weight: 400; }
 .scale-numbers span:nth-child(2) { text-align: center; }
 .scale-numbers span:last-child { text-align: right; }
-.scale-meaning span { color: var(--muted); font-size: 12px; font-weight: 400; line-height: 1.12; }
+.scale-meaning span { color: var(--muted); font-size: 15px; font-weight: 400; line-height: 1.12; }
 .scale-meaning span:nth-child(2) { text-align: center; }
 .scale-meaning span:last-child { text-align: right; }
-.silhouette-section > p:last-child { font-size: 15px; line-height: 1.2; }
+.silhouette-section > p:last-child { font-size: 17px; line-height: 1.2; }
 .discussion ul, .conclusions ol { margin: 4px 0 0; padding-left: 18px; }
 .discussion li, .conclusions li { margin: 0 0 3px; font-size: 16px; line-height: 1.22; }
-.conclusions { padding-left: 10px; border-left: 3px solid var(--gold); }
-.conclusions h2 { border-color: #E9DFC2; }
+.conclusions { padding-left: 10px; border-left: 2px solid var(--rule); }
+.conclusions h2 { border-color: var(--rule); }
 .conclusions strong { font-weight: 600; }
 
 .poster-footer {
@@ -216,7 +214,7 @@ body {
   border-top: 1px solid var(--rule);
 }
 .poster-footer h2 { margin-bottom: 5px; font-size: 18px; }
-.references p { margin: 2px 0; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.18; }
+.references p { margin: 2px 0; color: var(--muted); font-size: 16px; font-weight: 400; line-height: 1.18; }
 .references strong { font-weight: 500; }
 .references a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .access-links { display: flex; flex-direction: column; align-items: stretch; }
