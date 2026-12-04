@@ -1,0 +1,21 @@
+﻿causa_generalizada_v2,categorias_enfermedad_normalizada,enfermedad_normalizada_origen,codigos_cie10,defunciones_catalogo_v2
+Diabetes mellitus,5,"Diabetes mellitus, no especificada | Diabetes mellitus no insulinodependiente | Diabetes mellitus insulinodependiente | Diabetes mellitus asociada con desnutrición | Otras diabetes mellitus especificadas",E100 | E101 | E102 | E104 | E105 | E106 | E107 | E108 | E109 | E110 | E111 | E112 | E113 | E114 | E115 | E116 | E117 | E118 | E119 | E120 | E121 | E122 | E124 | E125 | E126 | E127 | E128 | E129 | E131 | E135 | E136 | E138 | E139 | E140 | E141 | E142 | E143 | E144 | E145 | E146 | E147 | E148 | E149,106216
+Infarto del miocardio,2,Infarto agudo del miocardio | Infarto subsecuente del miocardio,I210 | I211 | I213 | I214 | I219 | I220 | I221 | I228 | I229,98072
+Neumonía,5,"Neumonía, organismo no especificado | Neumonía bacteriana, no clasificada en otra parte | Neumonía viral, no clasificada en otra parte | Neumonía debida a Streptococcus pneumoniae | Neumonía debida a Haemophilus influenzae",J121 | J128 | J129 | J13X | J14X | J150 | J151 | J152 | J153 | J154 | J155 | J156 | J157 | J158 | J159 | J180 | J181 | J182 | J188 | J189,98148
+Fibrosis y cirrosis del hígado,1,Fibrosis y cirrosis del hígado,K740 | K741 | K742 | K743 | K744 | K745 | K746,38941
+Otras gastroenteritis y colitis de origen infeccioso y no especificado,1,Otras gastroenteritis y colitis de origen infeccioso y no especificado,A090,32771
+"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",1,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",I64X,26635
+COVID-19,1,COVID-19 (Infección por SARS-CoV-2),U071 | U072,24594
+Insuficiencia cardíaca,1,Insuficiencia cardíaca,I500 | I501 | I509,23535
+Enfermedad renal crónica,1,Enfermedad renal crónica,N180 | N183 | N184 | N185 | N188 | N189,23315
+Tumor maligno del hígado y de las vías biliares intrahepáticas,1,Tumor maligno del hígado y de las vías biliares intrahepáticas,C220 | C221 | C222 | C223 | C224 | C227 | C229,22410
+Tumor maligno del estómago,1,Tumor maligno del estómago,C160 | C161 | C162 | C163 | C164 | C165 | C166 | C168 | C169,20204
+Desnutrición proteicocalórica,3,"Desnutrición proteicocalórica, no especificada | Desnutrición proteicocalórica severa, no especificada | Desnutrición proteicocalórica de grado moderado y leve",E43X | E440 | E441 | E46X,17930
+Sepsis,2,Otras sepsis | Sepsis estreptocócica,A403 | A408 | A409 | A410 | A411 | A412 | A414 | A415 | A418 | A419,17948
+Insuficiencia renal,1,Insuficiencia renal no especificada,N19X,15683
+Hipertensión esencial,1,Hipertensión esencial (primaria),I10X,12572
+Otras enfermedades cerebrovasculares,1,Otras enfermedades cerebrovasculares,I670 | I671 | I672 | I673 | I674 | I675 | I676 | I677 | I678 | I679,12391
+Enfermedad alcohólica del hígado,1,Enfermedad alcohólica del hígado,K700 | K701 | K702 | K703 | K704 | K709,12257
+Otras enfermedades pulmonares obstructivas crónicas,1,Otras enfermedades pulmonares obstructivas crónicas,J440 | J441 | J448 | J449,11339
+Otras enfermedades del sistema digestivo,1,Otras enfermedades del sistema digestivo,K920 | K921 | K922 | K928 | K929,9648
+Tumor maligno de la próstata,1,Tumor maligno de la próstata,C61X,9255

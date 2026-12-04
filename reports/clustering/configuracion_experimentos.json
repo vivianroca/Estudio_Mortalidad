@@ -1,0 +1,54 @@
+{
+  "registros_departamentos_1_22": 1226152,
+  "categorias_generalizadas": 1144,
+  "categorias_elegibles": 893,
+  "categorias_excluidas": 251,
+  "exclusion_rule": "Se excluyen etiquetas con al menos un grupo epidemiológico Causas Externas o Signos y Causas Mal Definidas.",
+  "covid_labels": [
+    "COVID-19"
+  ],
+  "departments": 22,
+  "department_denominators": {
+    "1": 312967,
+    "2": 17327,
+    "3": 28360,
+    "4": 46654,
+    "5": 71787,
+    "6": 35139,
+    "7": 29883,
+    "8": 38614,
+    "9": 71180,
+    "10": 49151,
+    "11": 29359,
+    "12": 77654,
+    "13": 68353,
+    "14": 63155,
+    "15": 21241,
+    "16": 72419,
+    "17": 32398,
+    "18": 33363,
+    "19": 23951,
+    "20": 32738,
+    "21": 26919,
+    "22": 43540
+  },
+  "denominator": "Total de defunciones registradas de residentes del departamento; incluye categorías excluidas del numerador.",
+  "feature_scale": "Proporciones 0–1; StandardScaler aplicado por matriz/variante antes del clustering.",
+  "pca": "PCA conserva 95% de varianza explicada; comparación contra características estandarizadas sin PCA.",
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "kmeans": {
+    "random_state": 42,
+    "n_init": 50
+  },
+  "hierarchical": {
+    "linkage": "Ward",
+    "metric": "euclidean"
+  },
+  "reference_visualization": "Ward k=3, Top20, COVID incluido, sin PCA. Solo para visualizar; no es modelo ganador."
+}

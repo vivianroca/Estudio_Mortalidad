@@ -1,0 +1,212 @@
+---
+title: "Estabilidad temporal de perfiles departamentales"
+subtitle: "Resultados corregidos · Guatemala · 2009–2024"
+lang: es
+jupyter: python3
+format:
+  html:
+    theme: default
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+execute:
+  enabled: true
+  echo: false
+  warning: false
+  message: false
+  error: false
+  cache: false
+---
+
+```{python}
+#| label: cargar-resultados-corregidos
+#| include: false
+from pathlib import Path
+import base64, html, json
+import pandas as pd
+from IPython.display import HTML, display
+
+ROOT = Path.cwd()
+OUT = ROOT / "reports/clustering/estabilidad_temporal_corregida"
+if not OUT.exists():
+    ROOT = ROOT.parent
+    OUT = ROOT / "reports/clustering/estabilidad_temporal_corregida"
+FIG = OUT / "figuras"
+summary = json.loads((OUT / "resumen_estabilidad.json").read_text(encoding="utf-8"))
+ari = pd.read_csv(OUT / "ari_estabilidad_temporal.csv", encoding="utf-8-sig")
+assignments = pd.read_csv(OUT / "asignaciones_cluster_periodo.csv", encoding="utf-8-sig")
+stability = pd.read_csv(OUT / "estabilidad_departamental.csv", encoding="utf-8-sig")
+sizes = pd.read_csv(OUT / "departamentos_por_cluster.csv", encoding="utf-8-sig")
+transitions = pd.read_csv(OUT / "transiciones_clusters.csv", encoding="utf-8-sig")
+profiles = pd.read_csv(OUT / "composicion_perfiles_detalle.csv", encoding="utf-8-sig")
+causes = pd.read_csv(OUT / "causas_distintivas_por_perfil.csv", encoding="utf-8-sig")
+features = summary["top20_enfermedades_referencia"]
+periods = ["Prepandemia (2009–2019)", "Pandemia (2020–2021)", "Pospandemia (2022–2024)"]
+colors = {1: "#1f77b4", 2: "#ff7f0e", 3: "#2ca02c"}
+if len(features) != 20 or len(set(features)) != 20:
+    raise ValueError("El resultado corregido no contiene exactamente 20 características únicas.")
+if assignments.groupby("periodo").depto_res.nunique().reindex(periods).ne(22).any():
+    raise ValueError("Las asignaciones no contienen 22 departamentos en cada período.")
+if set(ari.loc[ari.version.eq("COVID-19 incluido"), "ARI"].notna()) != {True}:
+    raise ValueError("Faltan resultados ARI corregidos.")
+
+def show_table(frame):
+    display(HTML('<div class="table-scroll">' + frame.to_html(index=False, escape=True, border=0, classes="result-table") + '</div>'))
+
+def show_figure(stem, caption, width=1300):
+    payload = base64.b64encode((FIG / f"{stem}.svg").read_bytes()).decode("ascii")
+    display(HTML(f'<figure><img class="figure-img" src="data:image/svg+xml;base64,{payload}" alt="{html.escape(caption, quote=True)}" style="width:{width}px"><figcaption>{html.escape(caption)}</figcaption></figure>'))
+
+def period_label(p):
+    return {periods[0]:"Prepandemia (2009–2019)", periods[1]:"Pandemia (2020–2021)", periods[2]:"Postpandemia (2022–2024)"}.get(p, p)
+
+def profile_name(c):
+    return f"Perfil C{int(c)}"
+```
+
+<style>
+.table-scroll {max-width:100%; overflow-x:auto; margin:1rem 0 1.5rem}
+.result-table {width:100%; border-collapse:collapse; font-size:.9rem}
+.result-table th {background:#eef2f7; text-align:left}
+.result-table th,.result-table td {padding:.48rem .62rem; border-bottom:1px solid #d8dee8; vertical-align:top; white-space:normal; overflow-wrap:anywhere}
+figure {margin:1.2rem auto 2rem; max-width:100%; overflow-x:auto}
+.figure-img {display:block; max-width:none; height:auto; margin:auto}
+figcaption {text-align:center; color:#536174; font-size:.9rem; margin-top:.55rem}
+.profile-key {border:1px solid #cbd5e1; border-left:5px solid #64748b; border-radius:.4rem; padding:.8rem 1rem; background:#f8fafc}
+</style>
+
+# Propósito y alcance
+
+Este reporte documenta la estabilidad de los perfiles de mortalidad departamentales en tres cortes temporales. **Todas las figuras y tablas temporales se generan exclusivamente desde `reports/clustering/estabilidad_temporal_corregida/`**, cuya fuente fue `merge_final.parquet` unido al catálogo de causas generalizadas V2. No se vuelven a procesar enfermedades ni se ajustan modelos durante el render.
+
+Las medidas son proporciones de causas entre defunciones registradas por departamento, no tasas de mortalidad poblacionales. Los perfiles son una solución exploratoria y no una clasificación epidemiológica definitiva.
+
+## Cobertura
+
+```{python}
+#| label: cobertura
+rows=[]
+for p in periods:
+    info=summary["cobertura"][p]
+    rows.append({"Período":period_label(p),"Años con registros":", ".join(map(str,info["anios_presentes"])),
+                 "Defunciones en 22 departamentos":f'{info["registros_22_departamentos"]:,}',"Departamentos":info["departamentos"]})
+show_table(pd.DataFrame(rows))
+```
+
+# Perfiles y comparabilidad
+
+La alineación matemática de etiquetas facilita seguir las particiones, pero no implica que un perfil tenga el mismo significado epidemiológico a través del tiempo. La comparación corregida de composición y causas distintivas muestra cambios suficientes para **no asignar nombres clínicos persistentes**. Por eso se usan identificadores neutrales C1–C3, con colores constantes; cada figura y tabla presenta las causas que distinguen cada combinación período–perfil.
+
+```{python}
+#| label: causas-perfil
+key=[]
+for p in periods:
+    for c in (1,2,3):
+        part=causes.loc[causes.version.eq("COVID-19 incluido") & causes.periodo.eq(p) & causes.cluster_alineado.eq(c)].sort_values("orden").head(3)
+        key.append({"Período":period_label(p),"Perfil":profile_name(c),"Departamentos":int(part.departamentos.iloc[0]),
+                    "Causas distintivas (Top 3)":"; ".join(part.causa_generalizada_v2.astype(str))})
+show_table(pd.DataFrame(key))
+```
+
+Los colores se mantienen como identificadores visuales: <span style="color:#1f77b4"><b>C1 azul</b></span>, <span style="color:#ff7f0e"><b>C2 naranja</b></span> y <span style="color:#2ca02c"><b>C3 verde</b></span>. No son nombres de enfermedades ni implican equivalencia entre períodos.
+
+## Composición de causas distintivas
+
+Cada par de barras compara el promedio simple de las proporciones departamentales dentro del cluster con el promedio simple de los 22 departamentos. La diferencia se expresa en puntos porcentuales (pp); ambos promedios tienen el mismo denominador conceptual y no son tasas ni proporciones nacionales ponderadas por volumen.
+
+```{python}
+#| label: barras-causas
+show_figure("causas_distintivas_temporales", "Causas distintivas por período y perfil: azul/naranja/verde identifican C1/C2/C3; gris muestra el promedio departamental general. Δ es la diferencia en puntos porcentuales.", 1800)
+```
+
+# Reconfiguración temporal
+
+## Índice de estabilidad temporal (ARI)
+
+El Adjusted Rand Index compara la semejanza entre dos particiones. Cerca de 0 indica que los grupos cambian mucho; cerca de 1 indica particiones parecidas. No es un porcentaje de departamentos que cambió ni evidencia causal.
+
+```{python}
+#| label: ari-narrativo
+show_figure("ari_temporal_narrativo", "Comparación narrativa del ARI entre los tres períodos, calculada con las asignaciones corregidas y COVID-19 incluido.", 1450)
+ari_main=ari.loc[ari.version.eq("COVID-19 incluido")].copy()
+ari_main["ARI"] = ari_main.ARI.map(lambda x:f"{x:.3f}")
+ari_main["periodo_a"] = ari_main.periodo_a.map(period_label)
+ari_main["periodo_b"] = ari_main.periodo_b.map(period_label)
+show_table(ari_main.rename(columns={"periodo_a":"Período A","periodo_b":"Período B","ARI":"Adjusted Rand Index"}))
+```
+
+Formalmente, el ARI mide el acuerdo entre dos particiones ajustado por el acuerdo esperado bajo asignaciones aleatorias, y toma valores hasta 1. En los resultados corregidos, la comparación prepandemia–pandemia es la más baja; las comparaciones con postpandemia son mayores, aunque siguen indicando reconfiguración apreciable.
+
+## Sensibilidad a COVID-19
+
+```{python}
+#| label: sensibilidad-covid
+show_figure("sensibilidad_covid_temporal", "ARI entre las asignaciones con COVID-19 y sin esa característica, por período; los conteos bajo cada panel indican registros COVID-19 presentes en los datos de ese corte.", 1450)
+sens=ari.loc[ari.version.eq("Sensibilidad COVID: con vs. sin")].copy()
+sens["Período"] = sens.periodo_a.map(period_label)
+sens["ARI con vs. sin COVID-19"] = sens.ARI.map(lambda x:f"{x:.3f}")
+sens["Registros COVID-19"] = sens.periodo_a.map(summary["covid_registros_por_periodo"])
+show_table(sens[["Período","Registros COVID-19","ARI con vs. sin COVID-19"]])
+```
+
+La exclusión fue efectiva: la corrida de sensibilidad usa las 19 enfermedades restantes y conserva el total de defunciones departamental como denominador. El ARI 1.000 indica que las particiones resultantes fueron idénticas dentro de cada período; no significa que COVID-19 careciera de registros ni que su contribución clínica fuera nula.
+
+## Estabilidad departamental
+
+```{python}
+#| label: matriz-estabilidad
+show_figure("matriz_estabilidad_temporal", "Matriz temporal: cada fila representa un departamento, las columnas los períodos y el color el perfil neutral C1–C3. La tabla lateral presenta conteos y porcentajes sobre 22 departamentos.", 1500)
+stab=stability.loc[stability.version.eq("COVID-19 incluido")]
+stable=int(stab.estado.eq("Estable").sum()); changed=int(stab.estado.eq("Cambió").sum())
+if stable+changed != 22: raise ValueError("Los indicadores de estabilidad no suman 22 departamentos.")
+display(HTML(f'<div class="profile-key"><b>Conservaron el perfil:</b> {stable} de 22 ({stable/22*100:.1f}%). &nbsp; <b>Cambiaron al menos una vez:</b> {changed} de 22 ({changed/22*100:.1f}%).</div>'))
+changed_table=stab.loc[stab.estado.eq("Cambió"),["departamento_merge",*periods]].copy()
+changed_table=changed_table.rename(columns={"departamento_merge":"Departamento",periods[0]:"Prepandemia (2009–2019)",periods[1]:"Pandemia (2020–2021)",periods[2]:"Postpandemia (2022–2024)"})
+for col in changed_table.columns[1:]: changed_table[col]=changed_table[col].map(profile_name)
+show_table(changed_table.sort_values("Departamento"))
+```
+
+## Transiciones entre perfiles
+
+Los nodos y flujos cuentan departamentos; no representan movimientos de personas. Los conteos se validan contra las asignaciones de cada par de períodos.
+
+```{python}
+#| label: sankey
+show_figure("sankey_transiciones_temporales", "Transición de los 22 departamentos entre perfiles C1–C3 durante los tres períodos. Los conteos aparecen en nodos y flujos; los colores son consistentes entre períodos.", 1650)
+trans=transitions.loc[transitions.version.eq("COVID-19 incluido")].copy()
+for col in ["periodo_a","periodo_b"]: trans[col]=trans[col].map(period_label)
+trans["cluster_a"]=trans.cluster_a.map(profile_name); trans["cluster_b"]=trans.cluster_b.map(profile_name)
+show_table(trans.rename(columns={"periodo_a":"Período inicial","cluster_a":"Perfil inicial","periodo_b":"Período siguiente","cluster_b":"Perfil siguiente","departamentos":"Departamentos"}).sort_values(["Período inicial","Departamentos"],ascending=[True,False]))
+```
+
+# Distribución territorial
+
+Los tres mapas comparten escala, orientación, geometría y colores. Las etiquetas de departamento son selectivas; los polígonos corresponden a los códigos 1–22 validados. El resumen superior de cada panel expresa la presencia territorial como conteo y porcentaje de departamentos, no como proporción de defunciones.
+
+```{python}
+#| label: mapas-temporales
+show_figure("mapas_temporales_clusters", "Mapas comparativos de los perfiles corregidos: prepandemia, pandemia y postpandemia. Cada panel presenta los 22 departamentos con la misma escala geográfica y colores neutrales C1–C3.", 1800)
+```
+
+# Composición epidemiológica
+
+El heatmap incluye las 20 enfermedades de la referencia V2. Cada celda muestra el promedio simple de la participación porcentual departamental para la causa dentro de la combinación período–perfil. La escala cromática es común; 0.0% representa ausencia observada y no dato faltante.
+
+```{python}
+#| label: heatmap-composicion
+show_figure("heatmap_composicion_perfiles_temporales", "Composición porcentual de las 20 enfermedades V2 en los nueve perfiles período–cluster. Encabezados agrupan los períodos; color y barras identifican C1, C2 y C3; n indica departamentos.", 1850)
+```
+
+# Metodología y limitaciones
+
+La preparación corregida reutiliza el cruce muchos-a-uno por `enfermedad_normalizada` con el catálogo V2 usado por el clustering departamental general. La cardinalidad se validó: 1,323,982 filas antes y después del cruce, 1,217 categorías cubiertas y cero filas sin correspondencia. Las 20 características son exclusivamente etiquetas `causa_generalizada_v2`; no se incluyeron variables administrativas, temporales ni identificadores.
+
+Para cada período se construyeron proporciones sobre el total de defunciones registradas del departamento. Se mantuvieron fijas las 20 causas y se aplicó una estandarización común a las 66 observaciones departamento–período. Ward con k=3 se ajustó independientemente en cada período y las etiquetas se alinearon matemáticamente a la referencia prepandémica. Esta alineación no asegura equivalencia semántica, por lo que se usan códigos neutrales y se muestran causas distintivas actualizadas.
+
+El análisis está limitado a tres cortes agregados y a 22 departamentos; no estima tasas poblacionales, no infiere causalidad y no garantiza estabilidad año por año. Las diferencias de cobertura y calidad de registro entre períodos pueden afectar las composiciones observadas.
+
+```{python}
+#| label: fuente-archivos
+display(HTML('<p>Las figuras se regeneran con <code>src/visualizar_estabilidad_temporal_corregida.py</code> exclusivamente desde los resultados guardados en <code>reports/clustering/estabilidad_temporal_corregida/</code>. El script solo produce figuras; no recalcula modelos. SVG y PNG se exportan a 300 DPI (para PNG).</p>'))
+```

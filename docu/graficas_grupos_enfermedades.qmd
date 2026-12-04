@@ -1,0 +1,16 @@
+---
+title: "Grupos epidemiológicos y enfermedades"
+subtitle: "Resultados preliminares · Guatemala, 2009–2024"
+lang: es
+format:
+  docx:
+    toc: false
+---
+
+## Grupos epidemiológicos
+
+![Top 10 grupos epidemiológicos, de mayor a menor](preview_visuales_actividad3_assets/04_grupos_epidemiologicos.svg){width=6.4in}
+
+## Enfermedades normalizadas
+
+![Top 10 enfermedades normalizadas, de mayor a menor](preview_visuales_actividad3_assets/04_enfermedades_normalizadas.svg){width=6.4in}

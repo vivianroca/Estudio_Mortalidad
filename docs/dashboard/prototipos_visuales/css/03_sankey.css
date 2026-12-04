@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light;
+  --blue: #3A6EA5;
+  --terracotta: #C96A4A;
+  --sage: #6B8E5E;
+  --ink: #16324F;
+  --muted: #536579;
+  --paper: #F4F7FA;
+  --panel-border: #DCE5ED;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, "Avenir Next", Avenir, Helvetica, Arial, sans-serif;
+}
+.page { width: min(100%, 2100px); margin: 0 auto; padding: 12px 20px 18px; }
+.sankey-figure { margin: 0; }
+.sankey-figure img { display: block; width: 100%; height: auto; }
+.downloads { display: flex; flex-wrap: wrap; gap: 18px; margin: 8px 8px 0; font-size: 14px; }
+.downloads a { color: var(--blue); font-weight: 650; text-underline-offset: 2px; }
+footer { margin: 9px 8px 0; padding-top: 7px; border-top: 1px solid var(--panel-border); color: var(--muted); font-size: 13px; line-height: 1.4; }
+@media (max-width: 700px) { .page { padding: 8px 10px 14px; } .downloads, footer { font-size: 12px; } }
+@media print { .page { width: 100%; max-width: none; padding: 0; } .downloads, footer { display: none; } }

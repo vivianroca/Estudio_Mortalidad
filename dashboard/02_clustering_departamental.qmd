@@ -1,0 +1,287 @@
+---
+title: "Perfiles departamentales de mortalidad: fase experimental de clustering"
+subtitle: "Guatemala · defunciones registradas 2009–2024"
+lang: es
+jupyter: python3
+format:
+  html:
+    theme: default
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    code-fold: false
+execute:
+  enabled: true
+  echo: false
+  warning: false
+  message: false
+  error: false
+  cache: false
+---
+
+```{python}
+#| label: insumos-precalculados
+#| include: false
+from pathlib import Path
+import json
+import base64
+import html
+import pandas as pd
+from IPython.display import display, HTML, Markdown
+
+ROOT = Path.cwd()
+if not (ROOT / "reports/clustering/metricas_experimentos.csv").exists():
+    ROOT = ROOT.parent
+assert (ROOT / "reports/clustering/metricas_experimentos.csv").exists(), "Faltan los resultados precalculados de clustering."
+OUT = ROOT / "reports/clustering"
+FIG = OUT / "figuras"
+summary = json.loads((OUT / "resumen_experimentacion.json").read_text(encoding="utf-8"))
+metrics = pd.read_csv(OUT / "metricas_experimentos.csv")
+assignments = pd.read_csv(OUT / "asignaciones_departamentales.csv")
+cluster_sizes = pd.read_csv(OUT / "tamano_clusters_departamentales.csv")
+profiles = pd.read_csv(OUT / "perfiles_clusters.csv")
+top_profiles = pd.read_csv(OUT / "top5_causas_distintivas_por_cluster.csv")
+excluded = pd.read_csv(OUT / "categorias_excluidas_modelo_principal.csv")
+pd.set_option("display.max_colwidth", None)
+pd.set_option("display.width", 0)
+profile_meta = {
+    1: {"name":"Respiratorio–metabólico (C1)", "color":"#1f77b4",
+        "causes":"Neumonía, diabetes mellitus y desnutrición proteicocalórica."},
+    2: {"name":"Cardiovascular–cerebrovascular (C2)", "color":"#ff7f0e",
+        "causes":"Infarto del miocardio, accidente vascular encefálico y tumor maligno del estómago."},
+    3: {"name":"Renal–hepático (C3)", "color":"#2ca02c",
+        "causes":"Insuficiencia renal, fibrosis y cirrosis del hígado, y enfermedad renal crónica."},
+}
+
+def profile_name(cluster):
+    return profile_meta[int(cluster)]["name"]
+
+def show_profile_key():
+    rows = "".join(
+        f'<tr><td><span class="profile-swatch" style="background:{profile_meta[c]["color"]}"></span>'
+        f'<strong>{profile_meta[c]["name"]}</strong></td><td>{profile_meta[c]["causes"]}</td></tr>'
+        for c in (1, 2, 3)
+    )
+    display(HTML(f'<div class="profile-key"><strong>Perfiles de la referencia gráfica</strong>'
+                 f'<p>Los nombres son rótulos descriptivos basados en las causas que más distinguen cada grupo; no son diagnósticos ni categorías clínicas.</p>'
+                 f'<table>{rows}</table></div>'))
+
+def display_table(frame):
+    table = frame.to_html(index=False, escape=True, border=0, classes="cluster-table", justify="left")
+    display(HTML(f'<div class="cluster-table-wrapper">{table}</div>'))
+
+def display_figure(stem, alt, max_width=1150):
+    svg_path = FIG / f"{stem}.svg"
+    payload = base64.b64encode(svg_path.read_bytes()).decode("ascii")
+    display(HTML(f'<figure class="cluster-figure"><div class="cluster-figure-scroll"><img src="data:image/svg+xml;base64,{payload}" '
+                 f'alt="{html.escape(alt, quote=True)}" style="display:block;width:{max_width}px;height:auto;margin:0 auto"></div>'
+                 f'<figcaption>{html.escape(alt)}</figcaption></figure>'))
+```
+
+<style>
+.cluster-table-wrapper { max-width: 100%; overflow-x: auto; margin: 1rem 0 1.5rem; }
+.cluster-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.cluster-table th { background: #eef2f7; text-align: left; white-space: normal; }
+.cluster-table th, .cluster-table td { padding: .48rem .62rem; border-bottom: 1px solid #d8dee8; vertical-align: top; }
+.cluster-table td { white-space: normal; overflow-wrap: anywhere; word-break: normal; max-width: 28rem; line-height: 1.42; }
+.cluster-figure { width: 100%; margin: 1.2rem auto 2rem; }
+.cluster-figure-scroll { width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.cluster-figure img { object-fit: contain; }
+.cluster-figure figcaption { text-align: center; color: #536174; font-size: .88rem; margin-top: .55rem; }
+.profile-key { border: 1px solid #cbd5e1; border-left: 5px solid #64748b; border-radius: .45rem; padding: .8rem 1rem; margin: 1rem 0 1.5rem; background: #f8fafc; }
+.profile-key p { margin: .35rem 0 .65rem; color: #475569; }
+.profile-key table { width: 100%; border-collapse: collapse; }
+.profile-key td { padding: .42rem .5rem; border-top: 1px solid #dbe3ec; vertical-align: top; }
+.profile-swatch { display: inline-block; width: .85rem; height: .85rem; border-radius: .15rem; margin-right: .45rem; vertical-align: -.05rem; }
+</style>
+
+# Propósito y alcance
+
+Esta fase explora si las proporciones de causas de mortalidad registradas permiten describir perfiles entre los **22 departamentos de residencia**. Se evaluaron K-Means y agrupamiento jerárquico Ward para matrices Top 10, Top 20 y Top 30, con y sin PCA, y con y sin COVID-19.
+
+La unidad de análisis es el departamento (**n = 22**). No se utilizan tasas poblacionales ni se interpretan las proporciones como riesgos. El año del consolidado es año de registro. Este reporte no repite el EDA general y no altera el Parquet ni el catálogo V2.
+
+El reporte usa las métricas y asignaciones previamente calculadas; renderizarlo no vuelve a ajustar K-Means ni Ward.
+
+```{python}
+#| label: alcance
+display_table(pd.DataFrame([
+    {"Elemento": "Filas analizadas", "Resultado": f"{summary['registros_departamentos_1_22']:,}"},
+    {"Elemento": "Departamentos", "Resultado": summary["departments"]},
+    {"Elemento": "Causas elegibles", "Resultado": summary["categorias_elegibles"]},
+    {"Elemento": "Experimentos evaluados", "Resultado": summary["experimentos_evaluados"]},
+    {"Elemento": "Denominador", "Resultado": summary["denominator"]},
+]))
+```
+
+# Preparación de características
+
+## Exclusiones
+
+El modelo principal excluye las etiquetas que, según el grupo epidemiológico existente, pertenecen a **Causas Externas** o a **Signos y Causas Mal Definidas**. La exclusión se aplica a la causa generalizada completa si cualquiera de sus grupos de origen está dentro de esas categorías. No se excluyen las categorías residuales de otros grupos automáticamente ni se reinterpretan clínicamente. El listado completo queda en `reports/clustering/categorias_excluidas_modelo_principal.csv`.
+
+```{python}
+#| label: exclusiones
+display_table(excluded.sort_values("defunciones_22_departamentos", ascending=False).head(15))
+```
+
+## Matrices, denominadores y escalamiento
+
+Para cada tamaño Top N, las causas se vuelven a rankear **después** de aplicar las exclusiones. La variante sin COVID-19 retira COVID-19 del universo elegible y usa la siguiente causa en el ranking para conservar N características. En ambos casos, el denominador de cada departamento es el total de defunciones registradas de sus residentes, incluidas las categorías excluidas del numerador. Por eso, las proporciones de una matriz Top N no necesariamente suman 1.
+
+Cada matriz se estandariza con `StandardScaler`. La variante PCA ajusta PCA después del escalamiento y conserva el 95% de la varianza explicada. Los modelos PCA y sin PCA se evalúan por separado. Los datos de entrada siguen siendo composiciones de defunciones, no tasas poblacionales.
+
+```{python}
+#| label: parametros
+display_table(pd.DataFrame([
+    {"Aspecto": "K-Means", "Configuración": "random_state=42; n_init=50"},
+    {"Aspecto": "Jerárquico", "Configuración": "Ward; distancia euclidiana"},
+    {"Aspecto": "Valores de k", "Configuración": "2, 3, 4, 5 y 6"},
+    {"Aspecto": "PCA", "Configuración": "Retiene 95% de varianza explicada"},
+    {"Aspecto": "COVID-19", "Configuración": "Matrices re-rankeadas con y sin la causa"},
+]))
+```
+
+# Comparación de métricas
+
+Silhouette más alto, Davies–Bouldin más bajo y Calinski–Harabasz más alto pueden aportar evidencia diferente; ninguno por sí solo decide el modelo. También importan los tamaños, los clusters unitarios, la estabilidad ante PCA y COVID-19, y la coherencia de los perfiles. La tabla muestra promedios de las métricas sobre k=2–6 para facilitar la lectura; los resultados completos por experimento y k están en `metricas_experimentos.csv`.
+
+```{python}
+#| label: tabla-metricas
+metric_summary = (metrics.groupby(["top_n", "covid_included", "pca", "metodo"], as_index=False)
+                  .agg(silhouette_promedio=("silhouette", "mean"),
+                       davies_bouldin_promedio=("davies_bouldin", "mean"),
+                       calinski_harabasz_promedio=("calinski_harabasz", "mean"),
+                       configuraciones_con_unitarios=("clusters_unitarios", lambda x: int((x > 0).sum()))))
+metric_summary["COVID-19"] = metric_summary.covid_included.map({True: "Incluido", False: "Excluido"})
+metric_summary["PCA"] = metric_summary.pca.map({True: "95% varianza", False: "Sin PCA"})
+display_table(metric_summary[["top_n", "COVID-19", "PCA", "metodo", "silhouette_promedio", "davies_bouldin_promedio", "calinski_harabasz_promedio", "configuraciones_con_unitarios"]]
+        .round(3).rename(columns={"top_n":"Top N", "metodo":"Método", "silhouette_promedio":"Silhouette medio",
+            "davies_bouldin_promedio":"Davies–Bouldin medio", "calinski_harabasz_promedio":"Calinski–Harabasz medio",
+            "configuraciones_con_unitarios":"k con cluster unitario"}))
+```
+
+```{python}
+#| label: metricas-figuras
+for name, caption in [
+    ("metricas_silhouette", "Silhouette Score"),
+    ("metricas_davies_bouldin", "Davies–Bouldin Index"),
+    ("metricas_calinski_harabasz", "Calinski–Harabasz Index"),
+]:
+    display(Markdown(f"### {caption}"))
+    display_figure(name, caption, max_width=1500)
+```
+
+## Tamaños y clusters unitarios
+
+Se consideran unitarios los clusters que contienen un solo departamento. Se registran explícitamente por experimento; su presencia puede indicar particiones frágiles o departamentos muy distintos bajo esa representación y merece revisión sustantiva.
+
+```{python}
+#| label: clusters-unitarios
+singletons = pd.read_csv(OUT / "clusters_unitarios.csv")
+display_table(singletons.head(30))
+```
+
+La tabla siguiente muestra la cantidad y los nombres de departamentos por cluster para la configuración de referencia. La distribución de todos los experimentos está en `tamano_clusters_departamentales.csv`.
+
+```{python}
+#| label: tamanos-referencia
+reference_sizes = cluster_sizes[cluster_sizes.experimento.eq(summary["referencia_visual"])].copy()
+reference_sizes["perfil"] = reference_sizes.cluster_id.map(profile_name)
+display_table(reference_sizes[
+    ["perfil", "departamentos_cluster", "departamentos", "cluster_unitario"]
+].rename(columns={"perfil":"Perfil de referencia", "departamentos_cluster":"N departamentos",
+    "departamentos":"Departamentos", "cluster_unitario":"Unitario"}))
+```
+
+# Estructura y perfiles
+
+Las figuras siguientes muestran una **configuración de referencia descriptiva** (Ward, Top 20, COVID-19 incluido, sin PCA, k=3). Se utiliza para poder representar el dendrograma, el mapa y perfiles de manera legible; no fue seleccionada como ganadora por las métricas.
+
+La tabla sirve como clave de lectura para los códigos numéricos del mapa y la proyección PCA.
+
+```{python}
+#| label: asignacion-referencia
+reference = assignments[assignments.experimento.eq(summary["referencia_visual"])].merge(
+    pd.read_csv(ROOT / "data/geo/correspondencia_departamentos.csv", encoding="utf-8-sig")[["depto_res", "departamento_merge"]],
+    on="depto_res", validate="many_to_one")
+reference["perfil"] = reference.cluster_id.map(profile_name)
+display_table(reference[["depto_res", "departamento_merge", "perfil"]].sort_values("depto_res")
+        .rename(columns={"depto_res":"Código", "departamento_merge":"Departamento", "perfil":"Perfil de referencia"}))
+```
+
+```{python}
+#| label: clave-perfiles
+show_profile_key()
+```
+
+## Dendrograma Ward
+
+```{python}
+#| label: dendrograma
+display_figure("dendrograma_ward_top20", "Dendrograma de Ward con distancia euclidiana para la configuración descriptiva Top 20, k=3. La altura de unión indica disimilitud; las etiquetas identifican departamentos.", 1750)
+```
+
+## Heatmap de causas por departamento
+
+```{python}
+#| label: heatmap
+display_figure("heatmap_enfermedades_departamento_top20", "Filas: departamentos; columnas: causas generalizadas Top 20. El color representa la proporción de defunciones registradas dentro del total departamental. No son tasas poblacionales.", 1900)
+```
+
+## Proyección PCA coloreada por cluster
+
+Los ejes son los dos primeros componentes principales; el color conserva las asignaciones Ward de referencia obtenidas en el espacio estandarizado completo, sin PCA.
+
+```{python}
+#| label: scatter-pca
+display_figure("scatter_pca_ward_top20_k3", "Proyección PCA de los 22 departamentos. Los ejes muestran los dos componentes principales; los colores corresponden a los perfiles definidos por Ward sin PCA. La proximidad en esta vista no sustituye la asignación del modelo.", 1500)
+```
+
+## Mapa departamental
+
+Las etiquetas del mapa señalan departamentos representativos de cada perfil; se omiten códigos numéricos para facilitar la lectura. Los polígonos corresponden al GeoJSON departamental validado que ya existía en `data/geo/`. El mapa visualiza la asignación de referencia y no comunica tasas ni riesgo poblacional.
+
+```{python}
+#| label: mapa
+display_figure("mapa_guatemala_clusters_ward_top20_k3", "Mapa departamental de la solución Ward de referencia. El color identifica el perfil; los nombres son callouts selectivos de departamentos representativos. Las causas distintivas se resumen en la leyenda.", 1500)
+```
+
+## Enfermedades que distinguen los perfiles
+
+La tabla muestra las cinco causas con mayor diferencia positiva entre la proporción media del cluster y la proporción media de los 22 departamentos. Describe composición relativa; no significa mayor incidencia o riesgo.
+
+La gráfica compara, para cada causa, la proporción media del perfil con el promedio simple de los 22 departamentos. Los colores identifican perfiles; el gris representa el promedio departamental general. Los tres paneles comparten una escala porcentual y muestran la diferencia en puntos porcentuales (pp). La clave de perfiles identifica las enfermedades que distinguen cada grupo.
+
+```{python}
+#| label: perfiles
+ref_profiles = top_profiles[top_profiles.experimento.eq(summary["referencia_visual"])].copy()
+ref_profiles["feature"] = ref_profiles.feature.str.removeprefix("causa__")
+ref_profiles["perfil"] = ref_profiles.cluster.map(profile_name)
+ref_profiles["promedio_cluster_pct"] = ref_profiles.media_cluster * 100
+ref_profiles["diferencia_pct_puntos"] = ref_profiles.diferencia_vs_promedio_departamental * 100
+display_table(ref_profiles[["perfil", "feature", "departamentos_cluster", "promedio_cluster_pct", "diferencia_pct_puntos"]]
+        .round(3).rename(columns={"perfil":"Perfil", "feature":"Causa generalizada", "departamentos_cluster":"Departamentos",
+            "promedio_cluster_pct":"Proporción media del cluster (%)", "diferencia_pct_puntos":"Diferencia vs. promedio (p.p.)"}))
+```
+
+```{python}
+#| label: perfil-figura
+display_figure("perfil_enfermedades_clusters_ward_top20_k3", "Cinco causas que más distinguen cada perfil. Barras de color: promedio departamental dentro del perfil; gris: promedio simple de los 22 departamentos; Δ: diferencia en puntos porcentuales. No son tasas poblacionales.", 1750)
+```
+
+# Sensibilidad a COVID-19 y PCA
+
+El archivo de métricas permite contrastar cada N, k y algoritmo con COVID-19 incluido/excluido y PCA activado/desactivado. Una conclusión territorial que cambie sustancialmente bajo estas variantes debe reportarse como inestable. El ejercicio es exploratorio: n=22 departamentos y varias representaciones de características pueden producir particiones distintas.
+
+# Limitaciones y siguientes decisiones
+
+- Los denominadores son conteos de defunciones registradas por residencia; no hay población departamental compatible en esta preparación y no se estiman tasas.
+- `anio` identifica registro. El modelo actual agrega el período 2009–2024 y no evalúa estabilidad temporal de clusters.
+- Las etiquetas generalizadas V2 se usan tal como están y se excluyen grupos según su clasificación existente; no se hacen nuevas inferencias clínicas.
+- Las diferencias en calidad, cobertura y codificación entre años pueden afectar la composición agregada.
+- Debe revisarse estabilidad, clusters unitarios, perfiles y coherencia epidemiológica junto con las métricas, antes de fijar una solución para el póster o para análisis posteriores.
+- No se declara un modelo ganador automático. La referencia gráfica k=3 solo ilustra la interpretación de un conjunto de asignaciones.
+
+Los CSV de métricas, asignaciones y perfiles, así como las figuras vectoriales SVG y PNG a 300 DPI, están bajo `reports/clustering/`. Las figuras incluidas en este HTML están embebidas para que sigan disponibles al publicar el sitio.

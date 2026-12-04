@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520">
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="48" y="48" style="font:700 27px Arial,sans-serif;fill:#17324D">Defunciones registradas por año</text>
+<text x="48" y="78" style="font:15px Arial,sans-serif;fill:#607386">INE · Año de registro · Conteos de registros; no son tasas poblacionales</text>
+<line x1="95" y1="440.0" x2="1085" y2="440.0" stroke="#DCE4E9"/>
+<text x="83" y="445.0" text-anchor="end" style="font:13px Arial,sans-serif;fill:#526577">0</text>
+<line x1="95" y1="358.8" x2="1085" y2="358.8" stroke="#DCE4E9"/>
+<text x="83" y="363.8" text-anchor="end" style="font:13px Arial,sans-serif;fill:#526577">32,162</text>
+<line x1="95" y1="277.5" x2="1085" y2="277.5" stroke="#DCE4E9"/>
+<text x="83" y="282.5" text-anchor="end" style="font:13px Arial,sans-serif;fill:#526577">64,323</text>
+<line x1="95" y1="196.2" x2="1085" y2="196.2" stroke="#DCE4E9"/>
+<text x="83" y="201.2" text-anchor="end" style="font:13px Arial,sans-serif;fill:#526577">96,485</text>
+<line x1="95" y1="115.0" x2="1085" y2="115.0" stroke="#DCE4E9"/>
+<text x="83" y="120.0" text-anchor="end" style="font:13px Arial,sans-serif;fill:#526577">128,647</text>
+<text x="95.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2009</text>
+<text x="227.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2011</text>
+<text x="359.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2013</text>
+<text x="491.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2015</text>
+<text x="623.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2017</text>
+<text x="755.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2019</text>
+<text x="887.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2021</text>
+<text x="1019.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2023</text>
+<text x="1085.0" y="468" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">2024</text>
+<polyline points="95.0,261.8 161.0,259.4 227.0,260.3 293.0,260.9 359.0,250.9 425.0,248.5 491.0,240.3 557.0,236.4 623.0,239.2 689.0,236.6 755.0,230.5 821.0,206.5 887.0,149.8 953.0,207.3 1019.0,207.7 1085.0,199.3" fill="none" stroke="#2878A5" stroke-width="4"/>
+<circle cx="95.0" cy="261.8" r="5" fill="#148A8A"/>
+<circle cx="161.0" cy="259.4" r="5" fill="#148A8A"/>
+<circle cx="227.0" cy="260.3" r="5" fill="#148A8A"/>
+<circle cx="293.0" cy="260.9" r="5" fill="#148A8A"/>
+<circle cx="359.0" cy="250.9" r="5" fill="#148A8A"/>
+<circle cx="425.0" cy="248.5" r="5" fill="#148A8A"/>
+<circle cx="491.0" cy="240.3" r="5" fill="#148A8A"/>
+<circle cx="557.0" cy="236.4" r="5" fill="#148A8A"/>
+<circle cx="623.0" cy="239.2" r="5" fill="#148A8A"/>
+<circle cx="689.0" cy="236.6" r="5" fill="#148A8A"/>
+<circle cx="755.0" cy="230.5" r="5" fill="#148A8A"/>
+<circle cx="821.0" cy="206.5" r="5" fill="#148A8A"/>
+<circle cx="887.0" cy="149.8" r="5" fill="#148A8A"/>
+<line x1="887.0" y1="143.8214285714286" x2="932.0" y2="94.82142857142861" stroke="#D88A3D" stroke-width="2"/>
+<text x="937.0" y="90.82142857142861" style="font:700 13px Arial,sans-serif;fill:#17324D">2021 · 114,863</text>
+<circle cx="953.0" cy="207.3" r="5" fill="#148A8A"/>
+<circle cx="1019.0" cy="207.7" r="5" fill="#148A8A"/>
+<circle cx="1085.0" cy="199.3" r="5" fill="#148A8A"/>
+<text x="590.0" y="505" text-anchor="middle" style="font:13px Arial,sans-serif;fill:#526577">Año de registro</text>
+</svg>
