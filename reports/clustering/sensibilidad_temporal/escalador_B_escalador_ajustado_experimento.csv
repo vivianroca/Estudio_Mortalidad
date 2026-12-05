@@ -1,0 +1,21 @@
+﻿experimento,configuracion,causa_generalizada_v2,media_escalador,escala_escalador,escalador_ajustado_sobre
+B,escalador_ajustado_experimento,Diabetes mellitus,0.0819375288821816,0.022032474505546296,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Infarto del miocardio,0.08427722204609585,0.04318398655835206,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Neumonía,0.07585770900536548,0.044075601402941006,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Fibrosis y cirrosis del hígado,0.027376605063991435,0.008557185278884532,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.022352583498222212,0.020604975036508873,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.02647251337083012,0.014907662303276831,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,COVID-19,0.018243493967758897,0.026928963630090414,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Insuficiencia cardíaca,0.020293100311198266,0.011280327399686811,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Enfermedad renal crónica,0.016825058746409185,0.0077936887805389295,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.01711311344563042,0.004869895138947583,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Tumor maligno del estómago,0.017547881652927786,0.006929232564864555,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Desnutrición proteicocalórica,0.012488969872613344,0.010693572770772717,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Sepsis,0.01062982177311409,0.0035618856827683044,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Insuficiencia renal,0.01293380853839387,0.007370043010891363,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Hipertensión esencial,0.00954585511668098,0.005187904714018449,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras enfermedades cerebrovasculares,0.010407181862777096,0.0050977371353600545,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Enfermedad alcohólica del hígado,0.0096259494814326,0.008685342768926853,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras enfermedades pulmonares obstructivas crónicas,0.010317857626426192,0.0045191102317645475,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras enfermedades del sistema digestivo,0.006686205770768517,0.001988030417362644,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Tumor maligno de la próstata,0.007967736837809514,0.0030871851229378935,observaciones departamento-ventana de este experimento

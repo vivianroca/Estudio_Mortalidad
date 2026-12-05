@@ -1,0 +1,81 @@
+﻿experimento,configuracion,causa_generalizada_v2,media_escalador,escala_escalador,escalador_ajustado_sobre
+A,escalador_ajustado_experimento,Diabetes mellitus,0.08092944950312043,0.02259356534829125,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Infarto del miocardio,0.08385273251865291,0.044386393091657234,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Neumonía,0.0762756329495807,0.044259698103305066,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Fibrosis y cirrosis del hígado,0.027388029805999248,0.008815555341740262,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.022929381932460257,0.021323861040913418,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.026003065575696503,0.01468309023106582,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,COVID-19,0.015326188065271307,0.018818739368264205,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Insuficiencia cardíaca,0.02033422925990367,0.01138566647306691,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Enfermedad renal crónica,0.016712661410620534,0.007896982319300022,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.016999054212144083,0.004946154175856102,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Tumor maligno del estómago,0.017383095151542582,0.006934277523584012,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Desnutrición proteicocalórica,0.012995513070886089,0.01179654818528708,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Sepsis,0.011194520782342121,0.003863097237863808,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Insuficiencia renal,0.012618741354636354,0.0068977258069474875,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Hipertensión esencial,0.009559005693985122,0.0051646160876674535,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Otras enfermedades cerebrovasculares,0.010253828001941344,0.0050141643121624745,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Enfermedad alcohólica del hígado,0.009609205201576772,0.008669023020836483,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Otras enfermedades pulmonares obstructivas crónicas,0.010172185309016884,0.004528092435134234,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Otras enfermedades del sistema digestivo,0.006736031969101042,0.0020032518273789385,observaciones departamento-ventana de este experimento
+A,escalador_ajustado_experimento,Tumor maligno de la próstata,0.007851382804588095,0.003143416806123527,observaciones departamento-ventana de este experimento
+A,escalador_temporal_original,Diabetes mellitus,0.09059688244672484,0.023472376963373433,66 observaciones de la segmentación original
+A,escalador_temporal_original,Infarto del miocardio,0.09456146897822679,0.04828636054052161,66 observaciones de la segmentación original
+A,escalador_temporal_original,Neumonía,0.05890720621846012,0.03732903400077453,66 observaciones de la segmentación original
+A,escalador_temporal_original,Fibrosis y cirrosis del hígado,0.02847068783908287,0.009775261675148196,66 observaciones de la segmentación original
+A,escalador_temporal_original,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.01891218781272615,0.022563799996112195,66 observaciones de la segmentación original
+A,escalador_temporal_original,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.024549014434279225,0.014407830822906937,66 observaciones de la segmentación original
+A,escalador_temporal_original,COVID-19,0.0360665906889719,0.04976793113888477,66 observaciones de la segmentación original
+A,escalador_temporal_original,Insuficiencia cardíaca,0.017463064218430184,0.009517410146968174,66 observaciones de la segmentación original
+A,escalador_temporal_original,Enfermedad renal crónica,0.017703764630758838,0.007939055696998416,66 observaciones de la segmentación original
+A,escalador_temporal_original,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.016699414463673366,0.0051410263318415845,66 observaciones de la segmentación original
+A,escalador_temporal_original,Tumor maligno del estómago,0.015280175048934032,0.006366965229275283,66 observaciones de la segmentación original
+A,escalador_temporal_original,Desnutrición proteicocalórica,0.009483481776568829,0.008689997448099281,66 observaciones de la segmentación original
+A,escalador_temporal_original,Sepsis,0.011080874640234634,0.004814475151257545,66 observaciones de la segmentación original
+A,escalador_temporal_original,Insuficiencia renal,0.01297462321899671,0.0065043073708276776,66 observaciones de la segmentación original
+A,escalador_temporal_original,Hipertensión esencial,0.011109234544219866,0.005818732855210818,66 observaciones de la segmentación original
+A,escalador_temporal_original,Otras enfermedades cerebrovasculares,0.009953868053721645,0.004826322382280871,66 observaciones de la segmentación original
+A,escalador_temporal_original,Enfermedad alcohólica del hígado,0.009308030203007125,0.008562730024761501,66 observaciones de la segmentación original
+A,escalador_temporal_original,Otras enfermedades pulmonares obstructivas crónicas,0.009406129690603667,0.004118019826065667,66 observaciones de la segmentación original
+A,escalador_temporal_original,Otras enfermedades del sistema digestivo,0.006522482589152163,0.002270139288191871,66 observaciones de la segmentación original
+A,escalador_temporal_original,Tumor maligno de la próstata,0.007699069060072022,0.003074652034075554,66 observaciones de la segmentación original
+B,escalador_ajustado_experimento,Diabetes mellitus,0.0819375288821816,0.022032474505546296,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Infarto del miocardio,0.08427722204609585,0.04318398655835206,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Neumonía,0.07585770900536548,0.044075601402941006,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Fibrosis y cirrosis del hígado,0.027376605063991435,0.008557185278884532,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.022352583498222212,0.020604975036508873,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.02647251337083012,0.014907662303276831,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,COVID-19,0.018243493967758897,0.026928963630090414,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Insuficiencia cardíaca,0.020293100311198266,0.011280327399686811,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Enfermedad renal crónica,0.016825058746409185,0.0077936887805389295,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.01711311344563042,0.004869895138947583,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Tumor maligno del estómago,0.017547881652927786,0.006929232564864555,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Desnutrición proteicocalórica,0.012488969872613344,0.010693572770772717,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Sepsis,0.01062982177311409,0.0035618856827683044,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Insuficiencia renal,0.01293380853839387,0.007370043010891363,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Hipertensión esencial,0.00954585511668098,0.005187904714018449,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras enfermedades cerebrovasculares,0.010407181862777096,0.0050977371353600545,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Enfermedad alcohólica del hígado,0.0096259494814326,0.008685342768926853,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras enfermedades pulmonares obstructivas crónicas,0.010317857626426192,0.0045191102317645475,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Otras enfermedades del sistema digestivo,0.006686205770768517,0.001988030417362644,observaciones departamento-ventana de este experimento
+B,escalador_ajustado_experimento,Tumor maligno de la próstata,0.007967736837809514,0.0030871851229378935,observaciones departamento-ventana de este experimento
+B,escalador_temporal_original,Diabetes mellitus,0.09059688244672484,0.023472376963373433,66 observaciones de la segmentación original
+B,escalador_temporal_original,Infarto del miocardio,0.09456146897822679,0.04828636054052161,66 observaciones de la segmentación original
+B,escalador_temporal_original,Neumonía,0.05890720621846012,0.03732903400077453,66 observaciones de la segmentación original
+B,escalador_temporal_original,Fibrosis y cirrosis del hígado,0.02847068783908287,0.009775261675148196,66 observaciones de la segmentación original
+B,escalador_temporal_original,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.01891218781272615,0.022563799996112195,66 observaciones de la segmentación original
+B,escalador_temporal_original,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.024549014434279225,0.014407830822906937,66 observaciones de la segmentación original
+B,escalador_temporal_original,COVID-19,0.0360665906889719,0.04976793113888477,66 observaciones de la segmentación original
+B,escalador_temporal_original,Insuficiencia cardíaca,0.017463064218430184,0.009517410146968174,66 observaciones de la segmentación original
+B,escalador_temporal_original,Enfermedad renal crónica,0.017703764630758838,0.007939055696998416,66 observaciones de la segmentación original
+B,escalador_temporal_original,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.016699414463673366,0.0051410263318415845,66 observaciones de la segmentación original
+B,escalador_temporal_original,Tumor maligno del estómago,0.015280175048934032,0.006366965229275283,66 observaciones de la segmentación original
+B,escalador_temporal_original,Desnutrición proteicocalórica,0.009483481776568829,0.008689997448099281,66 observaciones de la segmentación original
+B,escalador_temporal_original,Sepsis,0.011080874640234634,0.004814475151257545,66 observaciones de la segmentación original
+B,escalador_temporal_original,Insuficiencia renal,0.01297462321899671,0.0065043073708276776,66 observaciones de la segmentación original
+B,escalador_temporal_original,Hipertensión esencial,0.011109234544219866,0.005818732855210818,66 observaciones de la segmentación original
+B,escalador_temporal_original,Otras enfermedades cerebrovasculares,0.009953868053721645,0.004826322382280871,66 observaciones de la segmentación original
+B,escalador_temporal_original,Enfermedad alcohólica del hígado,0.009308030203007125,0.008562730024761501,66 observaciones de la segmentación original
+B,escalador_temporal_original,Otras enfermedades pulmonares obstructivas crónicas,0.009406129690603667,0.004118019826065667,66 observaciones de la segmentación original
+B,escalador_temporal_original,Otras enfermedades del sistema digestivo,0.006522482589152163,0.002270139288191871,66 observaciones de la segmentación original
+B,escalador_temporal_original,Tumor maligno de la próstata,0.007699069060072022,0.003074652034075554,66 observaciones de la segmentación original
