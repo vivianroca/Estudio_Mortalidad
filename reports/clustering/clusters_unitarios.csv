@@ -1,0 +1,20 @@
+﻿experimento,top_n,covid_included,pca,metodo,k,depto_res,cluster,cluster_id,departamento_merge
+top10|covid_in|pca_no|Ward|k6,10,True,False,Ward,6,16,5,6,Alta Verapaz
+top10|covid_out|pca_no|Ward|k6,10,False,False,Ward,6,16,5,6,Alta Verapaz
+top10|covid_out|pca_yes|KMeans|k5,10,False,True,KMeans,5,16,2,3,Alta Verapaz
+top10|covid_out|pca_yes|Ward|k6,10,False,True,Ward,6,16,5,6,Alta Verapaz
+top20|covid_in|pca_no|KMeans|k6,20,True,False,KMeans,6,8,3,4,Totonicapán
+top20|covid_in|pca_no|Ward|k6,20,True,False,Ward,6,8,5,6,Totonicapán
+top20|covid_in|pca_yes|KMeans|k6,20,True,True,KMeans,6,8,5,6,Totonicapán
+top20|covid_in|pca_yes|Ward|k5,20,True,True,Ward,5,8,4,5,Totonicapán
+top20|covid_in|pca_yes|Ward|k6,20,True,True,Ward,6,8,4,5,Totonicapán
+top20|covid_out|pca_no|KMeans|k5,20,False,False,KMeans,5,8,4,5,Totonicapán
+top20|covid_out|pca_no|KMeans|k6,20,False,False,KMeans,6,8,2,3,Totonicapán
+top20|covid_out|pca_no|Ward|k5,20,False,False,Ward,5,8,4,5,Totonicapán
+top20|covid_out|pca_no|Ward|k6,20,False,False,Ward,6,8,4,5,Totonicapán
+top20|covid_out|pca_yes|KMeans|k5,20,False,True,KMeans,5,8,3,4,Totonicapán
+top20|covid_out|pca_yes|KMeans|k6,20,False,True,KMeans,6,8,2,3,Totonicapán
+top20|covid_out|pca_yes|Ward|k5,20,False,True,Ward,5,8,4,5,Totonicapán
+top20|covid_out|pca_yes|Ward|k6,20,False,True,Ward,6,8,4,5,Totonicapán
+top30|covid_in|pca_no|Ward|k6,30,True,False,Ward,6,21,5,6,Jalapa
+top30|covid_in|pca_yes|Ward|k6,30,True,True,Ward,6,21,5,6,Jalapa

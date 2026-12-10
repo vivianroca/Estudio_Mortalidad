@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="997.2pt" height="375.984pt" viewBox="0 0 997.2 375.984" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T10:23:42.264766</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 375.984
+L 997.2 375.984
+L 997.2 -0
+L 0 -0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 95.652 256.2912
+L 498.6 256.2912
+L 901.548 256.2912
+" clip-path="url(#p167d2ce9eb)" style="fill: none; stroke: #cbd5e1; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 97.173753 254.987434
+Q 297.128873 84.324873 497.083994 254.99234
+" clip-path="url(#p167d2ce9eb)" style="fill: none; stroke: #64748b; stroke-width: 2.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 500.121753 254.987434
+Q 700.076873 84.324873 900.031994 254.99234
+" clip-path="url(#p167d2ce9eb)" style="fill: none; stroke: #64748b; stroke-width: 2.1; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 97.444287 255.397049
+Q 498.601993 55.710359 899.759699 255.399033
+" clip-path="url(#p167d2ce9eb)" style="fill: none; stroke: #64748b; stroke-width: 2.1; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 56.34 360.972
+L 940.86 360.972
+" clip-path="url(#p167d2ce9eb)" style="fill: none; stroke: #cbd5e1; stroke-width: 2; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(60.214031 301.958243)">Prepandemia</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(66.837312 313.360099)">2009–2019</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(472.253828 301.958243)">Pandemia</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(469.785313 313.360099)">2020–2021</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(863.313469 301.958243)">Postpandemia</text>
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'" transform="translate(872.733313 313.360099)">2022–2024</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #475569" x="56.34" y="353.16" transform="rotate(-0 56.34 353.16)">0 · Los grupos cambian mucho</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="940.86" y="353.16" transform="rotate(-0 940.86 353.16)">1 · Los grupos se parecen mucho</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mab05bebf39" d="M 0 6.708204
+C 1.779036 6.708204 3.485448 6.001385 4.743416 4.743416
+C 6.001385 3.485448 6.708204 1.779036 6.708204 0
+C 6.708204 -1.779036 6.001385 -3.485448 4.743416 -4.743416
+C 3.485448 -6.001385 1.779036 -6.708204 0 -6.708204
+C -1.779036 -6.708204 -3.485448 -6.001385 -4.743416 -4.743416
+C -6.001385 -3.485448 -6.708204 -1.779036 -6.708204 0
+C -6.708204 1.779036 -6.001385 3.485448 -4.743416 4.743416
+C -3.485448 6.001385 -1.779036 6.708204 0 6.708204
+z
+" style="stroke: #ffffff; stroke-width: 2"/>
+    </defs>
+    <g clip-path="url(#p167d2ce9eb)">
+     <use xlink:href="#mab05bebf39" x="95.652" y="256.2912" style="fill: #334155; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p167d2ce9eb)">
+     <use xlink:href="#mab05bebf39" x="498.6" y="256.2912" style="fill: #334155; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p167d2ce9eb)">
+     <use xlink:href="#mab05bebf39" x="901.548" y="256.2912" style="fill: #334155; stroke: #ffffff; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <g id="patch_5">
+     <path d="M 228.883031 184.299144
+L 365.368969 184.299144
+Q 368.868969 184.299144 368.868969 180.799144
+L 368.868969 156.794456
+Q 368.868969 153.294456 365.368969 153.294456
+L 228.883031 153.294456
+Q 225.383031 153.294456 225.383031 156.794456
+L 225.383031 180.799144
+Q 225.383031 184.299144 228.883031 184.299144
+z
+" style="fill: #ffffff; stroke: #cbd5e1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(228.883031 165.39387)">Prepandemia vs. pandemia</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(267.074437 177.395823)">ARI = 0.033</text>
+   </g>
+   <g id="text_7">
+    <g id="patch_6">
+     <path d="M 629.365406 184.299144
+L 770.782594 184.299144
+Q 774.282594 184.299144 774.282594 180.799144
+L 774.282594 156.794456
+Q 774.282594 153.294456 770.782594 153.294456
+L 629.365406 153.294456
+Q 625.865406 153.294456 625.865406 156.794456
+L 625.865406 180.799144
+Q 625.865406 184.299144 629.365406 184.299144
+z
+" style="fill: #ffffff; stroke: #cbd5e1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(629.365406 165.39387)">Pandemia vs. postpandemia</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(670.022438 177.395823)">ARI = 0.213</text>
+   </g>
+   <g id="text_8">
+    <g id="patch_7">
+     <path d="M 419.558594 99.929544
+L 577.641406 99.929544
+Q 581.141406 99.929544 581.141406 96.429544
+L 581.141406 72.424856
+Q 581.141406 68.924856 577.641406 68.924856
+L 419.558594 68.924856
+Q 416.058594 68.924856 416.058594 72.424856
+L 416.058594 96.429544
+Q 416.058594 99.929544 419.558594 99.929544
+z
+" style="fill: #ffffff; stroke: #cbd5e1; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(419.558594 81.02427)">Prepandemia vs. postpandemia</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(468.548438 93.026223)">ARI = 0.246</text>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: middle" x="498.6" y="21.597187" transform="rotate(-0 498.6 21.597187)">Reconfiguración temporal de los perfiles de mortalidad</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p167d2ce9eb">
+   <rect x="7.2" y="56.304" width="982.8" height="312.48"/>
+  </clipPath>
+ </defs>
+</svg>

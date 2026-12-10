@@ -1,0 +1,289 @@
+{
+  "fuente": "data/processed/merge_final.parquet",
+  "catalogo_v2": "category_group_map() reutilizado desde src/clusterizacion_departamental.py",
+  "validacion_cruce_v2": {
+    "parquet_rows": 1323982,
+    "unique_source_disease_categories": 1217,
+    "v2_mapping_categories": 1217,
+    "v2_join_rows": 1323982,
+    "v2_unmatched_rows": 0,
+    "features_not_in_v2": []
+  },
+  "criterios": "depto_res 1–22; años 2009–2024; denominador: todas las defunciones registradas de cada departamento dentro de la ventana; 20 características V2 incl. COVID-19",
+  "metodo": "Ward; distancia euclidiana; k=3; una estandarización común por experimento, no una por período",
+  "configuraciones": {
+    "escalador_ajustado_experimento": "StandardScaler ajustado a todas las observaciones depto-período o depto-ventana del experimento.",
+    "escalador_temporal_original": "Transformación con el StandardScaler reproducido sobre las 66 observaciones de los tres períodos originales."
+  },
+  "alineacion": "Para visualizaciones, el cluster de cada corte se asigna al cluster con máxima coincidencia de departamentos respecto a la primera partición del experimento, mediante asignación húngara. ARI se calcula con etiquetas sin alinear.",
+  "validacion_base": [
+    {
+      "periodo_original": "Prepandemia (2009–2019)",
+      "ARI_vs_asignacion_corregida": 1.0,
+      "silhouette_reproducido": 0.15334121941331677,
+      "silhouette_guardado": 0.15334121941331677,
+      "diferencia_silhouette": 0.0
+    },
+    {
+      "periodo_original": "Pandemia (2020–2021)",
+      "ARI_vs_asignacion_corregida": 1.0,
+      "silhouette_reproducido": 0.13230235093271084,
+      "silhouette_guardado": 0.13230235093271084,
+      "diferencia_silhouette": 0.0
+    },
+    {
+      "periodo_original": "Pospandemia (2022–2024)",
+      "ARI_vs_asignacion_corregida": 1.0,
+      "silhouette_reproducido": 0.15493256134881472,
+      "silhouette_guardado": 0.15493256134881472,
+      "diferencia_silhouette": 0.0
+    }
+  ],
+  "periodos_A": {
+    "P1 (2009–2012)": [
+      2009,
+      2012
+    ],
+    "P2 (2013–2016)": [
+      2013,
+      2016
+    ],
+    "P3 (2017–2020)": [
+      2017,
+      2020
+    ],
+    "P4 (2021–2024)": [
+      2021,
+      2024
+    ]
+  },
+  "ventanas_B": {
+    "2009–2012": [
+      2009,
+      2012
+    ],
+    "2010–2013": [
+      2010,
+      2013
+    ],
+    "2011–2014": [
+      2011,
+      2014
+    ],
+    "2012–2015": [
+      2012,
+      2015
+    ],
+    "2013–2016": [
+      2013,
+      2016
+    ],
+    "2014–2017": [
+      2014,
+      2017
+    ],
+    "2015–2018": [
+      2015,
+      2018
+    ],
+    "2016–2019": [
+      2016,
+      2019
+    ],
+    "2017–2020": [
+      2017,
+      2020
+    ],
+    "2018–2021": [
+      2018,
+      2021
+    ],
+    "2019–2022": [
+      2019,
+      2022
+    ],
+    "2020–2023": [
+      2020,
+      2023
+    ],
+    "2021–2024": [
+      2021,
+      2024
+    ]
+  },
+  "n_observaciones": {
+    "A": 88,
+    "B": 286
+  },
+  "departamentos_por_corte": 22,
+  "caracteristicas": [
+    "Diabetes mellitus",
+    "Infarto del miocardio",
+    "Neumonía",
+    "Fibrosis y cirrosis del hígado",
+    "Otras gastroenteritis y colitis de origen infeccioso y no especificado",
+    "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",
+    "COVID-19",
+    "Insuficiencia cardíaca",
+    "Enfermedad renal crónica",
+    "Tumor maligno del hígado y de las vías biliares intrahepáticas",
+    "Tumor maligno del estómago",
+    "Desnutrición proteicocalórica",
+    "Sepsis",
+    "Insuficiencia renal",
+    "Hipertensión esencial",
+    "Otras enfermedades cerebrovasculares",
+    "Enfermedad alcohólica del hígado",
+    "Otras enfermedades pulmonares obstructivas crónicas",
+    "Otras enfermedades del sistema digestivo",
+    "Tumor maligno de la próstata"
+  ],
+  "cobertura_base": {
+    "Prepandemia (2009–2019)": {
+      "registros_22_departamentos": 780043,
+      "departamentos": 22,
+      "anios_presentes": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "min_registros_departamento_periodo": 10994,
+      "caracteristicas_con_registros": 19,
+      "ceros_por_caracteristica_en_22_departamentos": {
+        "Diabetes mellitus": 0,
+        "Infarto del miocardio": 0,
+        "Neumonía": 0,
+        "Fibrosis y cirrosis del hígado": 0,
+        "Otras gastroenteritis y colitis de origen infeccioso y no especificado": 0,
+        "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico": 0,
+        "COVID-19": 22,
+        "Insuficiencia cardíaca": 0,
+        "Enfermedad renal crónica": 0,
+        "Tumor maligno del hígado y de las vías biliares intrahepáticas": 0,
+        "Tumor maligno del estómago": 0,
+        "Desnutrición proteicocalórica": 0,
+        "Sepsis": 0,
+        "Insuficiencia renal": 0,
+        "Hipertensión esencial": 0,
+        "Otras enfermedades cerebrovasculares": 0,
+        "Enfermedad alcohólica del hígado": 0,
+        "Otras enfermedades pulmonares obstructivas crónicas": 0,
+        "Otras enfermedades del sistema digestivo": 0,
+        "Tumor maligno de la próstata": 0
+      }
+    },
+    "Pandemia (2020–2021)": {
+      "registros_22_departamentos": 191385,
+      "departamentos": 22,
+      "anios_presentes": [
+        2020,
+        2021
+      ],
+      "min_registros_departamento_periodo": 2732,
+      "caracteristicas_con_registros": 20,
+      "ceros_por_caracteristica_en_22_departamentos": {
+        "Diabetes mellitus": 0,
+        "Infarto del miocardio": 0,
+        "Neumonía": 0,
+        "Fibrosis y cirrosis del hígado": 0,
+        "Otras gastroenteritis y colitis de origen infeccioso y no especificado": 0,
+        "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico": 0,
+        "COVID-19": 0,
+        "Insuficiencia cardíaca": 0,
+        "Enfermedad renal crónica": 0,
+        "Tumor maligno del hígado y de las vías biliares intrahepáticas": 0,
+        "Tumor maligno del estómago": 0,
+        "Desnutrición proteicocalórica": 0,
+        "Sepsis": 0,
+        "Insuficiencia renal": 0,
+        "Hipertensión esencial": 0,
+        "Otras enfermedades cerebrovasculares": 0,
+        "Enfermedad alcohólica del hígado": 0,
+        "Otras enfermedades pulmonares obstructivas crónicas": 0,
+        "Otras enfermedades del sistema digestivo": 0,
+        "Tumor maligno de la próstata": 0
+      }
+    },
+    "Pospandemia (2022–2024)": {
+      "registros_22_departamentos": 254724,
+      "departamentos": 22,
+      "anios_presentes": [
+        2022,
+        2023,
+        2024
+      ],
+      "min_registros_departamento_periodo": 3601,
+      "caracteristicas_con_registros": 20,
+      "ceros_por_caracteristica_en_22_departamentos": {
+        "Diabetes mellitus": 0,
+        "Infarto del miocardio": 0,
+        "Neumonía": 0,
+        "Fibrosis y cirrosis del hígado": 0,
+        "Otras gastroenteritis y colitis de origen infeccioso y no especificado": 0,
+        "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico": 0,
+        "COVID-19": 0,
+        "Insuficiencia cardíaca": 0,
+        "Enfermedad renal crónica": 0,
+        "Tumor maligno del hígado y de las vías biliares intrahepáticas": 0,
+        "Tumor maligno del estómago": 0,
+        "Desnutrición proteicocalórica": 0,
+        "Sepsis": 0,
+        "Insuficiencia renal": 0,
+        "Hipertensión esencial": 0,
+        "Otras enfermedades cerebrovasculares": 0,
+        "Enfermedad alcohólica del hígado": 0,
+        "Otras enfermedades pulmonares obstructivas crónicas": 0,
+        "Otras enfermedades del sistema digestivo": 0,
+        "Tumor maligno de la próstata": 0
+      }
+    }
+  },
+  "artefactos": "CSV agregados y por configuración, matrices ARI, mapas A, Sankey A, composiciones, figuras SVG y PNG a 300 DPI.",
+  "cautela_B": "Ventanas consecutivas comparten tres de sus cuatro años, lo que puede aumentar el ARI observado. Un ARI no establece significancia estadística ni causalidad.",
+  "verificaciones": {
+    "observaciones_y_unicidad": {
+      "A_escalador_ajustado_experimento": {
+        "observaciones": 88,
+        "cortes": 4,
+        "departamentos_por_corte": 22,
+        "sin_duplicados": true,
+        "sin_clusters_vacios": true
+      },
+      "A_escalador_temporal_original": {
+        "observaciones": 88,
+        "cortes": 4,
+        "departamentos_por_corte": 22,
+        "sin_duplicados": true,
+        "sin_clusters_vacios": true
+      },
+      "B_escalador_ajustado_experimento": {
+        "observaciones": 286,
+        "cortes": 13,
+        "departamentos_por_corte": 22,
+        "sin_duplicados": true,
+        "sin_clusters_vacios": true
+      },
+      "B_escalador_temporal_original": {
+        "observaciones": 286,
+        "cortes": 13,
+        "departamentos_por_corte": 22,
+        "sin_duplicados": true,
+        "sin_clusters_vacios": true
+      }
+    },
+    "20_caracteristicas_v2": true,
+    "valores_de_perfil_finitos_y_sin_faltantes": true,
+    "conteos_de_causas_conciliados_con_registros_fuente": true,
+    "filas_sin_correspondencia_v2": 0,
+    "notas_sobre_ceros": "Los ceros registrados antes de 2020 para COVID-19 corresponden a ausencia temporal de registros; no son ceros por una unión fallida.",
+    "composiciones_sin_duplicados": true
+  }
+}

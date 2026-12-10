@@ -1,0 +1,363 @@
+{
+  "fuente": "data/processed/merge_final.parquet",
+  "catalogo_v2": "reports/catalogo_causas_generalizadas_v2.xlsx",
+  "cruce": "El mismo category_group_map() utilizado por src/clusterizacion_departamental.py; unión muchos-a-uno por enfermedad_normalizada.",
+  "validacion_cruce": {
+    "parquet_rows": 1323982,
+    "unique_source_disease_categories": 1217,
+    "v2_mapping_categories": 1217,
+    "v2_join_rows": 1323982,
+    "v2_unmatched_rows": 0,
+    "features_not_in_v2": []
+  },
+  "validacion_registros_22_departamentos": 1226152,
+  "covid_registros_por_periodo": {
+    "Prepandemia (2009–2019)": 0,
+    "Pandemia (2020–2021)": 22010,
+    "Pospandemia (2022–2024)": 1994
+  },
+  "periodos": {
+    "Prepandemia (2009–2019)": [
+      2009,
+      2019
+    ],
+    "Pandemia (2020–2021)": [
+      2020,
+      2021
+    ],
+    "Pospandemia (2022–2024)": [
+      2022,
+      2024
+    ]
+  },
+  "top20_enfermedades_referencia": [
+    "Diabetes mellitus",
+    "Infarto del miocardio",
+    "Neumonía",
+    "Fibrosis y cirrosis del hígado",
+    "Otras gastroenteritis y colitis de origen infeccioso y no especificado",
+    "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",
+    "COVID-19",
+    "Insuficiencia cardíaca",
+    "Enfermedad renal crónica",
+    "Tumor maligno del hígado y de las vías biliares intrahepáticas",
+    "Tumor maligno del estómago",
+    "Desnutrición proteicocalórica",
+    "Sepsis",
+    "Insuficiencia renal",
+    "Hipertensión esencial",
+    "Otras enfermedades cerebrovasculares",
+    "Enfermedad alcohólica del hígado",
+    "Otras enfermedades pulmonares obstructivas crónicas",
+    "Otras enfermedades del sistema digestivo",
+    "Tumor maligno de la próstata"
+  ],
+  "caracteristicas_sin_covid": [
+    "Diabetes mellitus",
+    "Infarto del miocardio",
+    "Neumonía",
+    "Fibrosis y cirrosis del hígado",
+    "Otras gastroenteritis y colitis de origen infeccioso y no especificado",
+    "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",
+    "Insuficiencia cardíaca",
+    "Enfermedad renal crónica",
+    "Tumor maligno del hígado y de las vías biliares intrahepáticas",
+    "Tumor maligno del estómago",
+    "Desnutrición proteicocalórica",
+    "Sepsis",
+    "Insuficiencia renal",
+    "Hipertensión esencial",
+    "Otras enfermedades cerebrovasculares",
+    "Enfermedad alcohólica del hígado",
+    "Otras enfermedades pulmonares obstructivas crónicas",
+    "Otras enfermedades del sistema digestivo",
+    "Tumor maligno de la próstata"
+  ],
+  "metodo": "Ward sobre proporciones departamentales; k=3; sin PCA",
+  "estandarizacion": "Un StandardScaler común ajustado sobre las 66 filas departamento-período; se reutiliza en los tres períodos.",
+  "alineacion": "Etiquetas 2020–2021 y 2022–2024 asignadas al cluster prepandemia de perfil estandarizado más cercano mediante asignación húngara.",
+  "cobertura": {
+    "Prepandemia (2009–2019)": {
+      "registros_22_departamentos": 780043,
+      "departamentos": 22,
+      "anios_presentes": [
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "min_registros_departamento_periodo": 10994,
+      "caracteristicas_con_registros": 19,
+      "ceros_por_caracteristica_en_22_departamentos": {
+        "Diabetes mellitus": 0,
+        "Infarto del miocardio": 0,
+        "Neumonía": 0,
+        "Fibrosis y cirrosis del hígado": 0,
+        "Otras gastroenteritis y colitis de origen infeccioso y no especificado": 0,
+        "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico": 0,
+        "COVID-19": 22,
+        "Insuficiencia cardíaca": 0,
+        "Enfermedad renal crónica": 0,
+        "Tumor maligno del hígado y de las vías biliares intrahepáticas": 0,
+        "Tumor maligno del estómago": 0,
+        "Desnutrición proteicocalórica": 0,
+        "Sepsis": 0,
+        "Insuficiencia renal": 0,
+        "Hipertensión esencial": 0,
+        "Otras enfermedades cerebrovasculares": 0,
+        "Enfermedad alcohólica del hígado": 0,
+        "Otras enfermedades pulmonares obstructivas crónicas": 0,
+        "Otras enfermedades del sistema digestivo": 0,
+        "Tumor maligno de la próstata": 0
+      }
+    },
+    "Pandemia (2020–2021)": {
+      "registros_22_departamentos": 191385,
+      "departamentos": 22,
+      "anios_presentes": [
+        2020,
+        2021
+      ],
+      "min_registros_departamento_periodo": 2732,
+      "caracteristicas_con_registros": 20,
+      "ceros_por_caracteristica_en_22_departamentos": {
+        "Diabetes mellitus": 0,
+        "Infarto del miocardio": 0,
+        "Neumonía": 0,
+        "Fibrosis y cirrosis del hígado": 0,
+        "Otras gastroenteritis y colitis de origen infeccioso y no especificado": 0,
+        "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico": 0,
+        "COVID-19": 0,
+        "Insuficiencia cardíaca": 0,
+        "Enfermedad renal crónica": 0,
+        "Tumor maligno del hígado y de las vías biliares intrahepáticas": 0,
+        "Tumor maligno del estómago": 0,
+        "Desnutrición proteicocalórica": 0,
+        "Sepsis": 0,
+        "Insuficiencia renal": 0,
+        "Hipertensión esencial": 0,
+        "Otras enfermedades cerebrovasculares": 0,
+        "Enfermedad alcohólica del hígado": 0,
+        "Otras enfermedades pulmonares obstructivas crónicas": 0,
+        "Otras enfermedades del sistema digestivo": 0,
+        "Tumor maligno de la próstata": 0
+      }
+    },
+    "Pospandemia (2022–2024)": {
+      "registros_22_departamentos": 254724,
+      "departamentos": 22,
+      "anios_presentes": [
+        2022,
+        2023,
+        2024
+      ],
+      "min_registros_departamento_periodo": 3601,
+      "caracteristicas_con_registros": 20,
+      "ceros_por_caracteristica_en_22_departamentos": {
+        "Diabetes mellitus": 0,
+        "Infarto del miocardio": 0,
+        "Neumonía": 0,
+        "Fibrosis y cirrosis del hígado": 0,
+        "Otras gastroenteritis y colitis de origen infeccioso y no especificado": 0,
+        "Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico": 0,
+        "COVID-19": 0,
+        "Insuficiencia cardíaca": 0,
+        "Enfermedad renal crónica": 0,
+        "Tumor maligno del hígado y de las vías biliares intrahepáticas": 0,
+        "Tumor maligno del estómago": 0,
+        "Desnutrición proteicocalórica": 0,
+        "Sepsis": 0,
+        "Insuficiencia renal": 0,
+        "Hipertensión esencial": 0,
+        "Otras enfermedades cerebrovasculares": 0,
+        "Enfermedad alcohólica del hígado": 0,
+        "Otras enfermedades pulmonares obstructivas crónicas": 0,
+        "Otras enfermedades del sistema digestivo": 0,
+        "Tumor maligno de la próstata": 0
+      }
+    }
+  },
+  "cluster_mappings": {
+    "Prepandemia (2009–2019)": {
+      "1": 1,
+      "2": 2,
+      "3": 3
+    },
+    "Pandemia (2020–2021)": {
+      "1": 1,
+      "3": 2,
+      "2": 3
+    },
+    "Pospandemia (2022–2024)": {
+      "1": 1,
+      "2": 2,
+      "3": 3
+    }
+  },
+  "cluster_mappings_sin_covid": {
+    "Prepandemia (2009–2019)": {
+      "1": 1,
+      "2": 2,
+      "3": 3
+    },
+    "Pandemia (2020–2021)": {
+      "1": 1,
+      "3": 2,
+      "2": 3
+    },
+    "Pospandemia (2022–2024)": {
+      "1": 1,
+      "2": 2,
+      "3": 3
+    }
+  },
+  "scaler_mean": [
+    0.09059688244672484,
+    0.09456146897822679,
+    0.05890720621846012,
+    0.02847068783908287,
+    0.01891218781272615,
+    0.024549014434279225,
+    0.0360665906889719,
+    0.017463064218430184,
+    0.017703764630758838,
+    0.016699414463673366,
+    0.015280175048934032,
+    0.009483481776568829,
+    0.011080874640234634,
+    0.01297462321899671,
+    0.011109234544219866,
+    0.009953868053721645,
+    0.009308030203007125,
+    0.009406129690603667,
+    0.006522482589152163,
+    0.007699069060072022
+  ],
+  "scaler_scale": [
+    0.023472376963373433,
+    0.04828636054052161,
+    0.03732903400077453,
+    0.009775261675148196,
+    0.022563799996112195,
+    0.014407830822906937,
+    0.04976793113888477,
+    0.009517410146968174,
+    0.007939055696998416,
+    0.0051410263318415845,
+    0.006366965229275283,
+    0.008689997448099281,
+    0.004814475151257545,
+    0.0065043073708276776,
+    0.005818732855210818,
+    0.004826322382280871,
+    0.008562730024761501,
+    0.004118019826065667,
+    0.002270139288191871,
+    0.003074652034075554
+  ],
+  "scaler_mean_sin_covid": [
+    0.09059688244672484,
+    0.09456146897822679,
+    0.05890720621846012,
+    0.02847068783908287,
+    0.01891218781272615,
+    0.024549014434279225,
+    0.017463064218430184,
+    0.017703764630758838,
+    0.016699414463673366,
+    0.015280175048934032,
+    0.009483481776568829,
+    0.011080874640234634,
+    0.01297462321899671,
+    0.011109234544219866,
+    0.009953868053721645,
+    0.009308030203007125,
+    0.009406129690603667,
+    0.006522482589152163,
+    0.007699069060072022
+  ],
+  "scaler_scale_sin_covid": [
+    0.023472376963373433,
+    0.04828636054052161,
+    0.03732903400077453,
+    0.009775261675148196,
+    0.022563799996112195,
+    0.014407830822906937,
+    0.009517410146968174,
+    0.007939055696998416,
+    0.0051410263318415845,
+    0.006366965229275283,
+    0.008689997448099281,
+    0.004814475151257545,
+    0.0065043073708276776,
+    0.005818732855210818,
+    0.004826322382280871,
+    0.008562730024761501,
+    0.004118019826065667,
+    0.002270139288191871,
+    0.003074652034075554
+  ],
+  "departamentos_estables_tres_periodos": 9,
+  "departamentos_con_cambio": 13,
+  "silhouette_por_periodo": [
+    {
+      "version": "COVID-19 incluido",
+      "periodo": "Prepandemia (2009–2019)",
+      "k": 3,
+      "silhouette": 0.15334121941331677
+    },
+    {
+      "version": "COVID-19 incluido",
+      "periodo": "Pandemia (2020–2021)",
+      "k": 3,
+      "silhouette": 0.13230235093271084
+    },
+    {
+      "version": "COVID-19 incluido",
+      "periodo": "Pospandemia (2022–2024)",
+      "k": 3,
+      "silhouette": 0.15493256134881472
+    },
+    {
+      "version": "COVID-19 excluido",
+      "periodo": "Prepandemia (2009–2019)",
+      "k": 3,
+      "silhouette": 0.15334121941331677
+    },
+    {
+      "version": "COVID-19 excluido",
+      "periodo": "Pandemia (2020–2021)",
+      "k": 3,
+      "silhouette": 0.13784139567440035
+    },
+    {
+      "version": "COVID-19 excluido",
+      "periodo": "Pospandemia (2022–2024)",
+      "k": 3,
+      "silhouette": 0.15496919244218513
+    }
+  ],
+  "figuras_generadas": false,
+  "interpretacion": "Proporciones dentro de defunciones registradas por departamento y período; no son tasas poblacionales. El clustering es exploratorio.",
+  "artefactos": [
+    "asignaciones_cluster_periodo.csv",
+    "ari_estabilidad_temporal.csv",
+    "silhouette_por_periodo.csv",
+    "transiciones_clusters.csv",
+    "departamentos_por_cluster.csv",
+    "estabilidad_departamental.csv",
+    "perfiles_epidemiologicos_periodo.csv",
+    "composicion_perfiles_detalle.csv",
+    "causas_distintivas_por_perfil.csv",
+    "comparabilidad_perfiles.csv",
+    "auditoria_caracteristicas.csv",
+    "matrices/*.csv"
+  ]
+}

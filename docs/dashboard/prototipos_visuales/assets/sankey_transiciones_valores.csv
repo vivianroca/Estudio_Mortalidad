@@ -1,0 +1,11 @@
+﻿periodo_origen,cluster_origen,periodo_destino,cluster_destino,departamentos
+Prepandemia (2009–2019),C1,Pandemia (2020–2021),C1,4
+Prepandemia (2009–2019),C1,Pandemia (2020–2021),C3,2
+Prepandemia (2009–2019),C2,Pandemia (2020–2021),C1,7
+Prepandemia (2009–2019),C2,Pandemia (2020–2021),C2,5
+Prepandemia (2009–2019),C3,Pandemia (2020–2021),C1,3
+Prepandemia (2009–2019),C3,Pandemia (2020–2021),C3,1
+Pandemia (2020–2021),C1,Pospandemia (2022–2024),C1,5
+Pandemia (2020–2021),C1,Pospandemia (2022–2024),C2,9
+Pandemia (2020–2021),C2,Pospandemia (2022–2024),C2,5
+Pandemia (2020–2021),C3,Pospandemia (2022–2024),C3,3

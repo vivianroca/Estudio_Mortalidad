@@ -1,0 +1,10 @@
+﻿version,periodo_a,periodo_b,ARI
+COVID-19 incluido,Prepandemia (2009–2019),Pandemia (2020–2021),0.03250720461095101
+COVID-19 incluido,Pandemia (2020–2021),Pospandemia (2022–2024),0.212976983646275
+COVID-19 incluido,Prepandemia (2009–2019),Pospandemia (2022–2024),0.24553314121037464
+COVID-19 excluido,Prepandemia (2009–2019),Pandemia (2020–2021),0.03250720461095101
+COVID-19 excluido,Pandemia (2020–2021),Pospandemia (2022–2024),0.212976983646275
+COVID-19 excluido,Prepandemia (2009–2019),Pospandemia (2022–2024),0.24553314121037464
+Sensibilidad COVID: con vs. sin,Prepandemia (2009–2019),Prepandemia (2009–2019),1.0
+Sensibilidad COVID: con vs. sin,Pandemia (2020–2021),Pandemia (2020–2021),1.0
+Sensibilidad COVID: con vs. sin,Pospandemia (2022–2024),Pospandemia (2022–2024),1.0

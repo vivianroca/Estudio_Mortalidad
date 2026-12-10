@@ -1,0 +1,19 @@
+﻿version,cluster_alineado,periodo_referencia,periodo,similitud_coseno_composicion,jaccard_top5_causas_distintivas,causas_top5_compartidas
+COVID-19 incluido,1,Prepandemia (2009–2019),Prepandemia (2009–2019),1.0000000000000002,1.0,Diabetes mellitus | Enfermedad renal crónica | Fibrosis y cirrosis del hígado | Insuficiencia renal | Tumor maligno de la próstata
+COVID-19 incluido,1,Prepandemia (2009–2019),Pandemia (2020–2021),0.812753139237513,0.25,Diabetes mellitus | Fibrosis y cirrosis del hígado
+COVID-19 incluido,1,Prepandemia (2009–2019),Pospandemia (2022–2024),0.9019698532164054,0.25,Enfermedad renal crónica | Insuficiencia renal
+COVID-19 incluido,2,Prepandemia (2009–2019),Prepandemia (2009–2019),1.0,1.0,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico | Infarto del miocardio | Insuficiencia cardíaca | Otras enfermedades cerebrovasculares | Tumor maligno del estómago"
+COVID-19 incluido,2,Prepandemia (2009–2019),Pandemia (2020–2021),0.8169401458999952,0.6666666666666666,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico | Infarto del miocardio | Otras enfermedades cerebrovasculares | Tumor maligno del estómago"
+COVID-19 incluido,2,Prepandemia (2009–2019),Pospandemia (2022–2024),0.9514540109202099,0.25,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico | Infarto del miocardio"
+COVID-19 incluido,3,Prepandemia (2009–2019),Prepandemia (2009–2019),1.0000000000000002,1.0,Desnutrición proteicocalórica | Enfermedad alcohólica del hígado | Neumonía | Otras gastroenteritis y colitis de origen infeccioso y no especificado | Sepsis
+COVID-19 incluido,3,Prepandemia (2009–2019),Pandemia (2020–2021),0.46912220138601657,0.1111111111111111,Enfermedad alcohólica del hígado
+COVID-19 incluido,3,Prepandemia (2009–2019),Pospandemia (2022–2024),0.6578988146229828,0.1111111111111111,Desnutrición proteicocalórica
+COVID-19 excluido,1,Prepandemia (2009–2019),Prepandemia (2009–2019),0.9999999999999999,1.0,Diabetes mellitus | Enfermedad renal crónica | Fibrosis y cirrosis del hígado | Insuficiencia renal | Tumor maligno de la próstata
+COVID-19 excluido,1,Prepandemia (2009–2019),Pandemia (2020–2021),0.9650719868223363,0.25,Diabetes mellitus | Fibrosis y cirrosis del hígado
+COVID-19 excluido,1,Prepandemia (2009–2019),Pospandemia (2022–2024),0.9030355942604125,0.25,Enfermedad renal crónica | Insuficiencia renal
+COVID-19 excluido,2,Prepandemia (2009–2019),Prepandemia (2009–2019),0.9999999999999996,1.0,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico | Infarto del miocardio | Insuficiencia cardíaca | Otras enfermedades cerebrovasculares | Tumor maligno del estómago"
+COVID-19 excluido,2,Prepandemia (2009–2019),Pandemia (2020–2021),0.9145781679900762,0.6666666666666666,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico | Infarto del miocardio | Otras enfermedades cerebrovasculares | Tumor maligno del estómago"
+COVID-19 excluido,2,Prepandemia (2009–2019),Pospandemia (2022–2024),0.9521127222754646,0.25,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico | Infarto del miocardio"
+COVID-19 excluido,3,Prepandemia (2009–2019),Prepandemia (2009–2019),1.0,1.0,Desnutrición proteicocalórica | Enfermedad alcohólica del hígado | Neumonía | Otras gastroenteritis y colitis de origen infeccioso y no especificado | Sepsis
+COVID-19 excluido,3,Prepandemia (2009–2019),Pandemia (2020–2021),0.6214446891079284,0.1111111111111111,Enfermedad alcohólica del hígado
+COVID-19 excluido,3,Prepandemia (2009–2019),Pospandemia (2022–2024),0.6589107117570274,0.1111111111111111,Desnutrición proteicocalórica

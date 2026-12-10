@@ -1,0 +1,834 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="858.927969pt" height="648.180844pt" viewBox="0 0 858.927969 648.180844" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T22:36:38.146386</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648.180844 
+L 858.927969 648.180844 
+L 858.927969 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 83.327969 280.773905 
+L 851.727969 280.773905 
+L 851.727969 21.406312 
+L 83.327969 21.406312 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pf10255fd50)">
+    <image xlink:href="data:image/png;base64,
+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" id="image1120a99b75" transform="scale(1 -1) translate(0 -259.92)" x="83.52" y="-21.060844" width="768.24" height="259.92"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mfa93667f6f" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mfa93667f6f" x="112.881815" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="171.989507" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="231.0972" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="290.204892" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="349.312584" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="408.420276" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="467.527969" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="526.635661" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="585.743353" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="644.851046" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="703.958738" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="763.06643" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="822.174123" y="280.773905" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_14">
+      <defs>
+       <path id="m82dced6d73" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="27.301031" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="29.960484" transform="rotate(-0 76.327969 29.960484)">Guatemala</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="39.090467" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="41.74992" transform="rotate(-0 76.327969 41.74992)">El Progreso</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="50.879903" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="53.679356" transform="rotate(-0 76.327969 53.679356)">Sacatepéquez</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="62.669339" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="65.328792" transform="rotate(-0 76.327969 65.328792)">Chimaltenango</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="74.458775" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="77.118228" transform="rotate(-0 76.327969 77.118228)">Escuintla</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="86.248211" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="88.90739" transform="rotate(-0 76.327969 88.90739)">Santa Rosa</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="98.037647" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="100.8371" transform="rotate(-0 76.327969 100.8371)">Sololá</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="109.827083" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="112.626536" transform="rotate(-0 76.327969 112.626536)">Totonicapán</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="121.616519" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="124.275972" transform="rotate(-0 76.327969 124.275972)">Quetzaltenango</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="133.405955" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="136.065408" transform="rotate(-0 76.327969 136.065408)">Suchitepequez</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="145.195391" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="147.854844" transform="rotate(-0 76.327969 147.854844)">Retalhuleu</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="156.984827" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="159.644007" transform="rotate(-0 76.327969 159.644007)">San Marcos</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="168.774263" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="171.433716" transform="rotate(-0 76.327969 171.433716)">Huehuetenango</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="180.563699" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="183.363152" transform="rotate(-0 76.327969 183.363152)">Quiché</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="192.353135" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="195.012588" transform="rotate(-0 76.327969 195.012588)">Baja Verapaz</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="204.142571" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="206.802024" transform="rotate(-0 76.327969 206.802024)">Alta Verapaz</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="215.932007" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="218.73146" transform="rotate(-0 76.327969 218.73146)">Petén</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="227.721443" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="230.380896" transform="rotate(-0 76.327969 230.380896)">Izabal</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="239.510879" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="242.170059" transform="rotate(-0 76.327969 242.170059)">Zacapa</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="251.300315" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="253.959768" transform="rotate(-0 76.327969 253.959768)">Chiquimula</text>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="263.089751" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="265.749204" transform="rotate(-0 76.327969 265.749204)">Jalapa</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="274.879187" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="277.53864" transform="rotate(-0 76.327969 277.53864)">Jutiapa</text>
+     </g>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="14.037891" y="151.090109" transform="rotate(-90 14.037891 151.090109)">Departamento</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 83.327969 280.773905 
+L 83.327969 21.406312 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 851.727969 280.773905 
+L 851.727969 21.406312 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 83.327969 280.773905 
+L 851.727969 280.773905 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 83.327969 21.406312 
+L 851.727969 21.406312 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f4e79" x="83.327969" y="15.406312" transform="rotate(-0 83.327969 15.406312)">Etiquetas alineadas por coincidencia departamental · escalador del experimento</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 83.327969 567.566967 
+L 851.727969 567.566967 
+L 851.727969 308.199374 
+L 83.327969 308.199374 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p857a6d02a7)">
+    <image xlink:href="data:image/png;base64,
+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" id="imageb8610d93a6" transform="scale(1 -1) translate(0 -259.2)" x="83.52" y="-308.340844" width="768.24" height="259.2"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_14">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="112.881815" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(89.06025 609.670872) rotate(-55)">2009–2012</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="171.989507" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(148.167942 609.670872) rotate(-55)">2010–2013</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="231.0972" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(207.275634 609.670872) rotate(-55)">2011–2014</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="290.204892" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(266.383327 609.670872) rotate(-55)">2012–2015</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="349.312584" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(325.491019 609.670872) rotate(-55)">2013–2016</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="408.420276" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(384.598711 609.670872) rotate(-55)">2014–2017</text>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="467.527969" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(443.706403 609.670872) rotate(-55)">2015–2018</text>
+     </g>
+    </g>
+    <g id="xtick_21">
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="526.635661" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(502.814096 609.670872) rotate(-55)">2016–2019</text>
+     </g>
+    </g>
+    <g id="xtick_22">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="585.743353" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_33">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(561.921788 609.670872) rotate(-55)">2017–2020</text>
+     </g>
+    </g>
+    <g id="xtick_23">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="644.851046" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(621.02948 609.670872) rotate(-55)">2018–2021</text>
+     </g>
+    </g>
+    <g id="xtick_24">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="703.958738" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(680.137173 609.670872) rotate(-55)">2019–2022</text>
+     </g>
+    </g>
+    <g id="xtick_25">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="763.06643" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(739.244865 609.670872) rotate(-55)">2020–2023</text>
+     </g>
+    </g>
+    <g id="xtick_26">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#mfa93667f6f" x="822.174123" y="567.566967" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(798.352557 609.670872) rotate(-55)">2021–2024</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_23">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="314.094092" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="316.753545" transform="rotate(-0 76.327969 316.753545)">Guatemala</text>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="325.883528" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_39">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="328.542981" transform="rotate(-0 76.327969 328.542981)">El Progreso</text>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="337.672964" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_40">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="340.472417" transform="rotate(-0 76.327969 340.472417)">Sacatepéquez</text>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="349.4624" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_41">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="352.121853" transform="rotate(-0 76.327969 352.121853)">Chimaltenango</text>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_53">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="361.251836" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_42">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="363.911289" transform="rotate(-0 76.327969 363.911289)">Escuintla</text>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_54">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="373.041272" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_43">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="375.700452" transform="rotate(-0 76.327969 375.700452)">Santa Rosa</text>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_55">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="384.830708" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_44">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="387.630161" transform="rotate(-0 76.327969 387.630161)">Sololá</text>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_56">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="396.620144" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_45">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="399.419597" transform="rotate(-0 76.327969 399.419597)">Totonicapán</text>
+     </g>
+    </g>
+    <g id="ytick_31">
+     <g id="line2d_57">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="408.40958" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_46">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="411.069033" transform="rotate(-0 76.327969 411.069033)">Quetzaltenango</text>
+     </g>
+    </g>
+    <g id="ytick_32">
+     <g id="line2d_58">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="420.199016" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_47">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="422.858469" transform="rotate(-0 76.327969 422.858469)">Suchitepequez</text>
+     </g>
+    </g>
+    <g id="ytick_33">
+     <g id="line2d_59">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="431.988452" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_48">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="434.647905" transform="rotate(-0 76.327969 434.647905)">Retalhuleu</text>
+     </g>
+    </g>
+    <g id="ytick_34">
+     <g id="line2d_60">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="443.777888" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_49">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="446.437068" transform="rotate(-0 76.327969 446.437068)">San Marcos</text>
+     </g>
+    </g>
+    <g id="ytick_35">
+     <g id="line2d_61">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="455.567324" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_50">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="458.226778" transform="rotate(-0 76.327969 458.226778)">Huehuetenango</text>
+     </g>
+    </g>
+    <g id="ytick_36">
+     <g id="line2d_62">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="467.35676" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_51">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="470.156214" transform="rotate(-0 76.327969 470.156214)">Quiché</text>
+     </g>
+    </g>
+    <g id="ytick_37">
+     <g id="line2d_63">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="479.146196" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_52">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="481.80565" transform="rotate(-0 76.327969 481.80565)">Baja Verapaz</text>
+     </g>
+    </g>
+    <g id="ytick_38">
+     <g id="line2d_64">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="490.935632" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_53">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="493.595086" transform="rotate(-0 76.327969 493.595086)">Alta Verapaz</text>
+     </g>
+    </g>
+    <g id="ytick_39">
+     <g id="line2d_65">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="502.725069" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_54">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="505.524522" transform="rotate(-0 76.327969 505.524522)">Petén</text>
+     </g>
+    </g>
+    <g id="ytick_40">
+     <g id="line2d_66">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="514.514505" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_55">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="517.173958" transform="rotate(-0 76.327969 517.173958)">Izabal</text>
+     </g>
+    </g>
+    <g id="ytick_41">
+     <g id="line2d_67">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="526.303941" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_56">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="528.96312" transform="rotate(-0 76.327969 528.96312)">Zacapa</text>
+     </g>
+    </g>
+    <g id="ytick_42">
+     <g id="line2d_68">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="538.093377" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_57">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="540.75283" transform="rotate(-0 76.327969 540.75283)">Chiquimula</text>
+     </g>
+    </g>
+    <g id="ytick_43">
+     <g id="line2d_69">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="549.882813" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_58">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="552.542266" transform="rotate(-0 76.327969 552.542266)">Jalapa</text>
+     </g>
+    </g>
+    <g id="ytick_44">
+     <g id="line2d_70">
+      <g>
+       <use xlink:href="#m82dced6d73" x="83.327969" y="561.672249" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_59">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="76.327969" y="564.331702" transform="rotate(-0 76.327969 564.331702)">Jutiapa</text>
+     </g>
+    </g>
+    <g id="text_60">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="14.037891" y="437.88317" transform="rotate(-90 14.037891 437.88317)">Departamento</text>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 83.327969 567.566967 
+L 83.327969 308.199374 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 851.727969 567.566967 
+L 851.727969 308.199374 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 83.327969 567.566967 
+L 851.727969 567.566967 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 83.327969 308.199374 
+L 851.727969 308.199374 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_61">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f4e79" x="83.327969" y="302.199374" transform="rotate(-0 83.327969 302.199374)">Etiquetas alineadas por coincidencia departamental · escalador original</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_12">
+    <path d="M 355.647813 637.918734 
+L 373.647813 637.918734 
+L 373.647813 631.618734 
+L 355.647813 631.618734 
+z
+" style="fill: #0072b2"/>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="380.847813" y="637.918734" transform="rotate(-0 380.847813 637.918734)">C1</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 410.858594 637.918734 
+L 428.858594 637.918734 
+L 428.858594 631.618734 
+L 410.858594 631.618734 
+z
+" style="fill: #d55e00"/>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="436.058594" y="637.918734" transform="rotate(-0 436.058594 637.918734)">C2</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 466.069375 637.918734 
+L 484.069375 637.918734 
+L 484.069375 631.618734 
+L 466.069375 631.618734 
+z
+" style="fill: #6b6b6b"/>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="491.269375" y="637.918734" transform="rotate(-0 491.269375 637.918734)">C3</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf10255fd50">
+   <rect x="83.327969" y="21.406312" width="768.4" height="259.367593"/>
+  </clipPath>
+  <clipPath id="p857a6d02a7">
+   <rect x="83.327969" y="308.199374" width="768.4" height="259.367593"/>
+  </clipPath>
+ </defs>
+</svg>

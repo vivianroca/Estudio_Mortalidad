@@ -1,0 +1,100 @@
+﻿tipo_fila,bloque,periodo,cluster,perfil_descriptivo,departamentos,causa_visible,causa_generalizada_v2,defunciones_catalogo_v2,promedio_departamental_cluster_pct,valor_mostrado_pct
+causa,Principal,Prepandemia (2009–2019),C1,Metabólico-renal,6,Diabetes mellitus,Diabetes mellitus,106216,8.082853633823555,8.1
+causa,Principal,Prepandemia (2009–2019),C2,Cardiovascular,12,Diabetes mellitus,Diabetes mellitus,106216,7.44322702840259,7.4
+causa,Principal,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Diabetes mellitus,Diabetes mellitus,106216,5.585709853146158,5.6
+causa,Principal,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Diabetes mellitus,Diabetes mellitus,106216,11.019854409813293,11.0
+causa,Principal,Pandemia (2020–2021),C2,Cardiovascular,5,Diabetes mellitus,Diabetes mellitus,106216,10.478683005935379,10.5
+causa,Principal,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Diabetes mellitus,Diabetes mellitus,106216,7.851750286342398,7.9
+causa,Principal,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Diabetes mellitus,Diabetes mellitus,106216,7.8524685426882375,7.9
+causa,Principal,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Diabetes mellitus,Diabetes mellitus,106216,10.593209874228128,10.6
+causa,Principal,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Diabetes mellitus,Diabetes mellitus,106216,6.662276671100577,6.7
+causa,Principal,Prepandemia (2009–2019),C1,Metabólico-renal,6,Infarto del miocardio,Infarto del miocardio,98072,6.005742612789939,6.0
+causa,Principal,Prepandemia (2009–2019),C2,Cardiovascular,12,Infarto del miocardio,Infarto del miocardio,98072,9.305942221919974,9.3
+causa,Principal,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Infarto del miocardio,Infarto del miocardio,98072,3.969058996597662,4.0
+causa,Principal,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Infarto del miocardio,Infarto del miocardio,98072,9.922891865615275,9.9
+causa,Principal,Pandemia (2020–2021),C2,Cardiovascular,5,Infarto del miocardio,Infarto del miocardio,98072,15.140790220771208,15.1
+causa,Principal,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Infarto del miocardio,Infarto del miocardio,98072,2.990769204736539,3.0
+causa,Principal,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Infarto del miocardio,Infarto del miocardio,98072,13.615442680048789,13.6
+causa,Principal,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Infarto del miocardio,Infarto del miocardio,98072,11.39284396453399,11.4
+causa,Principal,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Infarto del miocardio,Infarto del miocardio,98072,3.116641063242513,3.1
+causa,Principal,Prepandemia (2009–2019),C1,Metabólico-renal,6,Neumonía,Neumonía,98148,5.349085951108237,5.3
+causa,Principal,Prepandemia (2009–2019),C2,Cardiovascular,12,Neumonía,Neumonía,98148,8.906509098841237,8.9
+causa,Principal,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Neumonía,Neumonía,98148,15.357348525824587,15.4
+causa,Principal,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Neumonía,Neumonía,98148,3.8511520475465044,3.9
+causa,Principal,Pandemia (2020–2021),C2,Cardiovascular,5,Neumonía,Neumonía,98148,4.345802136068287,4.3
+causa,Principal,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Neumonía,Neumonía,98148,2.1641197253803925,2.2
+causa,Principal,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Neumonía,Neumonía,98148,4.112758160301085,4.1
+causa,Principal,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Neumonía,Neumonía,98148,5.627394155795328,5.6
+causa,Principal,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Neumonía,Neumonía,98148,2.300244847006842,2.3
+causa,Principal,Prepandemia (2009–2019),C1,Metabólico-renal,6,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.8758285623202524,2.9
+causa,Principal,Prepandemia (2009–2019),C2,Cardiovascular,12,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.473332900977991,2.5
+causa,Principal,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.7469178722164056,2.7
+causa,Principal,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.9240557595182746,2.9
+causa,Principal,Pandemia (2020–2021),C2,Cardiovascular,5,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.1191226640487475,2.1
+causa,Principal,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.3465949059071223,2.3
+causa,Principal,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,3.1094292369411978,3.1
+causa,Principal,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,3.4043652510183042,3.4
+causa,Principal,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Fibrosis y cirrosis del hígado,Fibrosis y cirrosis del hígado,38941,2.7344878977469027,2.7
+causa,Principal,Prepandemia (2009–2019),C1,Metabólico-renal,6,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,1.8213851076823093,1.8
+causa,Principal,Prepandemia (2009–2019),C2,Cardiovascular,12,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,2.1300785998182787,2.1
+causa,Principal,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,5.348058202335629,5.3
+causa,Principal,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,1.7658411814455388,1.8
+causa,Principal,Pandemia (2020–2021),C2,Cardiovascular,5,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,1.08953197207935,1.1
+causa,Principal,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,0.7591029982592017,0.8
+causa,Principal,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,0.7562796611572926,0.8
+causa,Principal,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,2.0006070090032684,2.0
+causa,Principal,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Gastroenteritis y colitis,Otras gastroenteritis y colitis de origen infeccioso y no especificado,32771,0.9007703611642598,0.9
+causa,Principal,Prepandemia (2009–2019),C1,Metabólico-renal,6,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,1.6924923618652623,1.7
+causa,Principal,Prepandemia (2009–2019),C2,Cardiovascular,12,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,3.6425828100732174,3.6
+causa,Principal,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,1.5567974278955194,1.6
+causa,Principal,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,2.194095053491746,2.2
+causa,Principal,Pandemia (2020–2021),C2,Cardiovascular,5,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,4.274440387822802,4.3
+causa,Principal,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,0.6501231233883371,0.7
+causa,Principal,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,1.7697198706010533,1.8
+causa,Principal,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,2.6861936220313782,2.7
+causa,Principal,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Accidente cerebrovascular,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",26635,0.47838184766087133,0.5
+causa,Interés analítico,Prepandemia (2009–2019),C1,Metabólico-renal,6,COVID-19,COVID-19,24594,0.0,0.0
+causa,Interés analítico,Prepandemia (2009–2019),C2,Cardiovascular,12,COVID-19,COVID-19,24594,0.0,0.0
+causa,Interés analítico,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,COVID-19,COVID-19,24594,0.0,0.0
+causa,Interés analítico,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,COVID-19,COVID-19,24594,10.529799675868754,10.5
+causa,Interés analítico,Pandemia (2020–2021),C2,Cardiovascular,5,COVID-19,COVID-19,24594,10.116494176781421,10.1
+causa,Interés analítico,Pandemia (2020–2021),C3,Renal-hipertensivo,3,COVID-19,COVID-19,24594,8.344057036668403,8.3
+causa,Interés analítico,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,COVID-19,COVID-19,24594,0.8434576301351927,0.8
+causa,Interés analítico,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,COVID-19,COVID-19,24594,0.6649760853300615,0.7
+causa,Interés analítico,Pospandemia (2022–2024),C3,Renal-infeccioso,3,COVID-19,COVID-19,24594,0.4935692486142929,0.5
+causa,Interés analítico,Prepandemia (2009–2019),C1,Metabólico-renal,6,Enfermedad renal crónica,Enfermedad renal crónica,23315,2.101867994037098,2.1
+causa,Interés analítico,Prepandemia (2009–2019),C2,Cardiovascular,12,Enfermedad renal crónica,Enfermedad renal crónica,23315,1.5128561929613675,1.5
+causa,Interés analítico,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Enfermedad renal crónica,Enfermedad renal crónica,23315,0.9819188730811504,1.0
+causa,Interés analítico,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Enfermedad renal crónica,Enfermedad renal crónica,23315,1.805127213217294,1.8
+causa,Interés analítico,Pandemia (2020–2021),C2,Cardiovascular,5,Enfermedad renal crónica,Enfermedad renal crónica,23315,1.7170324440627314,1.7
+causa,Interés analítico,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Enfermedad renal crónica,Enfermedad renal crónica,23315,1.4192559331536567,1.4
+causa,Interés analítico,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Enfermedad renal crónica,Enfermedad renal crónica,23315,2.6147354487084282,2.6
+causa,Interés analítico,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Enfermedad renal crónica,Enfermedad renal crónica,23315,1.8561964442626737,1.9
+causa,Interés analítico,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Enfermedad renal crónica,Enfermedad renal crónica,23315,1.6588501076294688,1.7
+causa,Interés analítico,Prepandemia (2009–2019),C1,Metabólico-renal,6,Insuficiencia renal,Insuficiencia renal,15683,1.8735096274312801,1.9
+causa,Interés analítico,Prepandemia (2009–2019),C2,Cardiovascular,12,Insuficiencia renal,Insuficiencia renal,15683,1.0426815367341824,1.0
+causa,Interés analítico,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Insuficiencia renal,Insuficiencia renal,15683,0.8968353744205593,0.9
+causa,Interés analítico,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Insuficiencia renal,Insuficiencia renal,15683,1.376271897280063,1.4
+causa,Interés analítico,Pandemia (2020–2021),C2,Cardiovascular,5,Insuficiencia renal,Insuficiencia renal,15683,0.8063968374243554,0.8
+causa,Interés analítico,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Insuficiencia renal,Insuficiencia renal,15683,2.1973762093196028,2.2
+causa,Interés analítico,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Insuficiencia renal,Insuficiencia renal,15683,1.5115474361447134,1.5
+causa,Interés analítico,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Insuficiencia renal,Insuficiencia renal,15683,1.0046240754732059,1.0
+causa,Interés analítico,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Insuficiencia renal,Insuficiencia renal,15683,2.259180642649419,2.3
+causa,Interés analítico,Prepandemia (2009–2019),C1,Metabólico-renal,6,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,1.2649720899676655,1.3
+causa,Interés analítico,Prepandemia (2009–2019),C2,Cardiovascular,12,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,1.4375802659655301,1.4
+causa,Interés analítico,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,2.541847429714455,2.5
+causa,Interés analítico,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,0.8406424950190197,0.8
+causa,Interés analítico,Pandemia (2020–2021),C2,Cardiovascular,5,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,0.42311641247371284,0.4
+causa,Interés analítico,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,0.3152708042466798,0.3
+causa,Interés analítico,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,0.3663814939362884,0.4
+causa,Interés analítico,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,0.7000768157371133,0.7
+causa,Interés analítico,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Desnutrición proteicocalórica,Desnutrición proteicocalórica,17930,0.3731406599093937,0.4
+Participación acumulada,,Prepandemia (2009–2019),C1,Metabólico-renal,6,Participación acumulada,,,31.067737941025598,31.1
+Participación acumulada,,Prepandemia (2009–2019),C2,Cardiovascular,12,Participación acumulada,,,37.894790655694365,37.9
+Participación acumulada,,Prepandemia (2009–2019),C3,Infeccioso-nutricional,4,Participación acumulada,,,38.98449255523212,39.0
+Participación acumulada,,Pandemia (2020–2021),C1,Metabólico-infeccioso,14,Participación acumulada,,,46.22973159881576,46.2
+Participación acumulada,,Pandemia (2020–2021),C2,Cardiovascular,5,Participación acumulada,,,50.51141025746799,50.5
+Participación acumulada,,Pandemia (2020–2021),C3,Renal-hipertensivo,3,Participación acumulada,,,29.038420227402334,29.0
+Participación acumulada,,Pospandemia (2022–2024),C1,Cardiorrenal-infeccioso,5,Participación acumulada,,,36.55222016066228,36.6
+Participación acumulada,,Pospandemia (2022–2024),C2,Metabólico-cardiorrespiratorio,14,Participación acumulada,,,39.93048729741345,39.9
+Participación acumulada,,Pospandemia (2022–2024),C3,Renal-infeccioso,3,Participación acumulada,,,20.97754334672454,21.0

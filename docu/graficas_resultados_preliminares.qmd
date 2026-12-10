@@ -1,0 +1,16 @@
+---
+title: "Gráficas de resultados preliminares"
+subtitle: "Defunciones registradas en Guatemala, 2009–2024"
+lang: es
+format:
+  docx:
+    toc: false
+---
+
+## Distribución por sexo
+
+![Defunciones registradas por sexo](preview_visuales_actividad3_assets/03a_composicion_sexo.svg){width=6.3in}
+
+## Distribución por grupo de edad
+
+![Defunciones registradas por grupo de edad](preview_visuales_actividad3_assets/03b_composicion_edad.svg){width=6.3in}

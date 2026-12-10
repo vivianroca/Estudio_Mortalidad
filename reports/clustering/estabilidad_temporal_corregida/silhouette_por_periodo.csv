@@ -1,0 +1,7 @@
+﻿version,periodo,k,silhouette
+COVID-19 incluido,Prepandemia (2009–2019),3,0.15334121941331677
+COVID-19 incluido,Pandemia (2020–2021),3,0.13230235093271084
+COVID-19 incluido,Pospandemia (2022–2024),3,0.15493256134881472
+COVID-19 excluido,Prepandemia (2009–2019),3,0.15334121941331677
+COVID-19 excluido,Pandemia (2020–2021),3,0.13784139567440035
+COVID-19 excluido,Pospandemia (2022–2024),3,0.15496919244218513

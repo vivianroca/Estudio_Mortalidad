@@ -1,0 +1,67 @@
+﻿periodo,depto_res,cluster_sin_alinear,cluster_alineado,cluster_sin_covid_sin_alinear,cluster_sin_covid_alineado,departamento_merge
+Prepandemia (2009–2019),1,1,1,1,1,Guatemala
+Prepandemia (2009–2019),2,2,2,2,2,El Progreso
+Prepandemia (2009–2019),3,2,2,2,2,Sacatepéquez
+Prepandemia (2009–2019),4,2,2,2,2,Chimaltenango
+Prepandemia (2009–2019),5,1,1,1,1,Escuintla
+Prepandemia (2009–2019),6,2,2,2,2,Santa Rosa
+Prepandemia (2009–2019),7,3,3,3,3,Sololá
+Prepandemia (2009–2019),8,3,3,3,3,Totonicapán
+Prepandemia (2009–2019),9,2,2,2,2,Quetzaltenango
+Prepandemia (2009–2019),10,1,1,1,1,Suchitepequez
+Prepandemia (2009–2019),11,1,1,1,1,Retalhuleu
+Prepandemia (2009–2019),12,2,2,2,2,San Marcos
+Prepandemia (2009–2019),13,2,2,2,2,Huehuetenango
+Prepandemia (2009–2019),14,3,3,3,3,Quiché
+Prepandemia (2009–2019),15,2,2,2,2,Baja Verapaz
+Prepandemia (2009–2019),16,3,3,3,3,Alta Verapaz
+Prepandemia (2009–2019),17,1,1,1,1,Petén
+Prepandemia (2009–2019),18,1,1,1,1,Izabal
+Prepandemia (2009–2019),19,2,2,2,2,Zacapa
+Prepandemia (2009–2019),20,2,2,2,2,Chiquimula
+Prepandemia (2009–2019),21,2,2,2,2,Jalapa
+Prepandemia (2009–2019),22,2,2,2,2,Jutiapa
+Pandemia (2020–2021),1,1,1,1,1,Guatemala
+Pandemia (2020–2021),2,1,1,1,1,El Progreso
+Pandemia (2020–2021),3,1,1,1,1,Sacatepéquez
+Pandemia (2020–2021),4,1,1,1,1,Chimaltenango
+Pandemia (2020–2021),5,1,1,1,1,Escuintla
+Pandemia (2020–2021),6,1,1,1,1,Santa Rosa
+Pandemia (2020–2021),7,1,1,1,1,Sololá
+Pandemia (2020–2021),8,2,3,2,3,Totonicapán
+Pandemia (2020–2021),9,1,1,1,1,Quetzaltenango
+Pandemia (2020–2021),10,2,3,2,3,Suchitepequez
+Pandemia (2020–2021),11,2,3,2,3,Retalhuleu
+Pandemia (2020–2021),12,1,1,1,1,San Marcos
+Pandemia (2020–2021),13,3,2,3,2,Huehuetenango
+Pandemia (2020–2021),14,1,1,1,1,Quiché
+Pandemia (2020–2021),15,3,2,3,2,Baja Verapaz
+Pandemia (2020–2021),16,1,1,1,1,Alta Verapaz
+Pandemia (2020–2021),17,1,1,1,1,Petén
+Pandemia (2020–2021),18,1,1,1,1,Izabal
+Pandemia (2020–2021),19,3,2,3,2,Zacapa
+Pandemia (2020–2021),20,3,2,3,2,Chiquimula
+Pandemia (2020–2021),21,1,1,1,1,Jalapa
+Pandemia (2020–2021),22,3,2,3,2,Jutiapa
+Pospandemia (2022–2024),1,1,1,1,1,Guatemala
+Pospandemia (2022–2024),2,2,2,2,2,El Progreso
+Pospandemia (2022–2024),3,2,2,2,2,Sacatepéquez
+Pospandemia (2022–2024),4,2,2,2,2,Chimaltenango
+Pospandemia (2022–2024),5,1,1,1,1,Escuintla
+Pospandemia (2022–2024),6,1,1,1,1,Santa Rosa
+Pospandemia (2022–2024),7,2,2,2,2,Sololá
+Pospandemia (2022–2024),8,3,3,3,3,Totonicapán
+Pospandemia (2022–2024),9,2,2,2,2,Quetzaltenango
+Pospandemia (2022–2024),10,3,3,3,3,Suchitepequez
+Pospandemia (2022–2024),11,3,3,3,3,Retalhuleu
+Pospandemia (2022–2024),12,2,2,2,2,San Marcos
+Pospandemia (2022–2024),13,2,2,2,2,Huehuetenango
+Pospandemia (2022–2024),14,2,2,2,2,Quiché
+Pospandemia (2022–2024),15,2,2,2,2,Baja Verapaz
+Pospandemia (2022–2024),16,2,2,2,2,Alta Verapaz
+Pospandemia (2022–2024),17,2,2,2,2,Petén
+Pospandemia (2022–2024),18,1,1,1,1,Izabal
+Pospandemia (2022–2024),19,2,2,2,2,Zacapa
+Pospandemia (2022–2024),20,2,2,2,2,Chiquimula
+Pospandemia (2022–2024),21,1,1,1,1,Jalapa
+Pospandemia (2022–2024),22,2,2,2,2,Jutiapa

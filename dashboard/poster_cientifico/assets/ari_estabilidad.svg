@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="11in" height="5.67in" viewBox="0 0 1650 850" role="img" aria-labelledby="ari-title ari-desc">
+<title id="ari-title">Estabilidad temporal de los agrupamientos</title>
+<desc id="ari-desc">Matriz triangular de similitud ARI. Pandemia frente a prepandemia: 0.033. Pospandemia frente a prepandemia: 0.246. Pospandemia frente a pandemia: 0.213.</desc>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Inter, Avenir Next, Arial, sans-serif" fill="#153B59">
+<text x="35" y="75" font-size="66" font-weight="700">Estabilidad temporal de los agrupamientos</text>
+<text x="37" y="128" font-size="37" font-weight="400" fill="#536579">Índice de Rand ajustado (ARI).</text>
+<text x="610.0" y="205" text-anchor="middle" font-size="39" font-weight="600">Prepandemia</text>
+<text x="610.0" y="248" text-anchor="middle" font-size="32" font-weight="400" fill="#536579">(2009–2019)</text>
+<text x="1120.0" y="205" text-anchor="middle" font-size="39" font-weight="600">Pandemia</text>
+<text x="1120.0" y="248" text-anchor="middle" font-size="32" font-weight="400" fill="#536579">(2020–2021)</text>
+<text x="340" y="349.5" text-anchor="end" font-size="38" font-weight="600">Pandemia</text>
+<text x="340" y="392.5" text-anchor="end" font-size="31" font-weight="400" fill="#536579">(2020–2021)</text>
+<text x="340" y="534.5" text-anchor="end" font-size="38" font-weight="600">Pospandemia</text>
+<text x="340" y="577.5" text-anchor="end" font-size="31" font-weight="400" fill="#536579">(2022–2024)</text>
+<rect x="363" y="278" width="494" height="159" rx="14" fill="#E6F1FD"/>
+<text x="610.0" y="372.5" text-anchor="middle" font-size="57" font-weight="400" fill="#153B59" aria-label="Prepandemia frente a pandemia: 0.033">0.033</text>
+<rect x="363" y="463" width="494" height="159" rx="14" fill="#AED4EF"/>
+<text x="610.0" y="557.5" text-anchor="middle" font-size="57" font-weight="400" fill="#153B59" aria-label="Prepandemia frente a pospandemia: 0.246">0.246</text>
+<rect x="873" y="463" width="494" height="159" rx="14" fill="#B7D8F1"/>
+<text x="1120.0" y="557.5" text-anchor="middle" font-size="57" font-weight="400" fill="#153B59" aria-label="Pandemia frente a pospandemia: 0.213">0.213</text>
+<text x="35" y="690" font-size="30" font-weight="500"><tspan font-weight="650">Cerca de 0:</tspan> los grupos cambian mucho.</text>
+<text x="735" y="690" font-size="30" font-weight="500"><tspan font-weight="650">Cerca de 1:</tspan> los grupos se parecen mucho.</text>
+<text x="35" y="728" font-size="24" font-weight="400" fill="#536579">Esta explicación corresponde al tramo no negativo del ARI.</text>
+<text x="35" y="790" font-size="34" font-weight="500">El mayor cambio en los agrupamientos departamentales</text>
+<text x="35" y="832" font-size="34" font-weight="500">se observó entre la prepandemia y la pandemia.</text>
+</g></svg>

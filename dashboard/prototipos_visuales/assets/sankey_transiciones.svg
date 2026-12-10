@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20in" height="6.6in" viewBox="0 0 4000 1320" role="img" aria-labelledby="sankey-title sankey-desc">
+<title id="sankey-title">Transición territorial entre perfiles de mortalidad</title>
+<desc id="sankey-desc">Diagrama Sankey que muestra los movimientos de 22 departamentos entre tres perfiles alineados en prepandemia, pandemia y pospandemia.</desc>
+<rect width="4000" height="1320" fill="#FFFFFF"/>
+<g font-family="Inter, Avenir Next, Arial, sans-serif" fill="#16324F">
+<text x="100" y="105" font-size="100" font-weight="750">Transición territorial entre perfiles de mortalidad</text>
+<text x="102" y="170" font-size="42" fill="#536579">Redistribución de los 22 departamentos entre períodos.</text>
+<text x="525.0" y="260" text-anchor="middle" font-size="54" font-weight="700">Prepandemia (2009–2019)</text>
+<text x="1995.0" y="260" text-anchor="middle" font-size="54" font-weight="700">Pandemia (2020–2021)</text>
+<text x="3465.0" y="260" text-anchor="middle" font-size="54" font-weight="700">Pospandemia (2022–2024)</text>
+<path d="M 620,340.00 C 1183.20,340.00 1336.80,340.00 1900,340.00 L 1900,468.00 C 1336.80,468.00 1183.20,468.00 620,468.00 Z" fill="#3A6EA5" fill-opacity="0.40" stroke="none"/>
+<path d="M 620,468.00 C 1183.20,468.00 1336.80,1004.00 1900,1004.00 L 1900,1068.00 C 1336.80,1068.00 1183.20,532.00 620,532.00 Z" fill="#3A6EA5" fill-opacity="0.40" stroke="none"/>
+<path d="M 620,560.00 C 1183.20,560.00 1336.80,468.00 1900,468.00 L 1900,692.00 C 1336.80,692.00 1183.20,784.00 620,784.00 Z" fill="#C96A4A" fill-opacity="0.40" stroke="none"/>
+<path d="M 620,784.00 C 1183.20,784.00 1336.80,816.00 1900,816.00 L 1900,976.00 C 1336.80,976.00 1183.20,944.00 620,944.00 Z" fill="#C96A4A" fill-opacity="0.40" stroke="none"/>
+<path d="M 620,972.00 C 1183.20,972.00 1336.80,692.00 1900,692.00 L 1900,788.00 C 1336.80,788.00 1183.20,1068.00 620,1068.00 Z" fill="#6B8E5E" fill-opacity="0.40" stroke="none"/>
+<path d="M 620,1068.00 C 1183.20,1068.00 1336.80,1068.00 1900,1068.00 L 1900,1100.00 C 1336.80,1100.00 1183.20,1100.00 620,1100.00 Z" fill="#6B8E5E" fill-opacity="0.40" stroke="none"/>
+<path d="M 2090,340.00 C 2653.20,340.00 2806.80,340.00 3370,340.00 L 3370,500.00 C 2806.80,500.00 2653.20,500.00 2090,500.00 Z" fill="#3A6EA5" fill-opacity="0.40" stroke="none"/>
+<path d="M 2090,500.00 C 2653.20,500.00 2806.80,528.00 3370,528.00 L 3370,816.00 C 2806.80,816.00 2653.20,788.00 2090,788.00 Z" fill="#3A6EA5" fill-opacity="0.40" stroke="none"/>
+<path d="M 2090,816.00 C 2653.20,816.00 2806.80,816.00 3370,816.00 L 3370,976.00 C 2806.80,976.00 2653.20,976.00 2090,976.00 Z" fill="#C96A4A" fill-opacity="0.40" stroke="none"/>
+<path d="M 2090,1004.00 C 2653.20,1004.00 2806.80,1004.00 3370,1004.00 L 3370,1100.00 C 2806.80,1100.00 2653.20,1100.00 2090,1100.00 Z" fill="#6B8E5E" fill-opacity="0.40" stroke="none"/>
+<rect x="430" y="340.00" width="190" height="192.00" rx="10" fill="#3A6EA5"/>
+<text x="525.0" y="451.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C1 · 6</text>
+<rect x="430" y="560.00" width="190" height="384.00" rx="10" fill="#C96A4A"/>
+<text x="525.0" y="767.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C2 · 12</text>
+<rect x="430" y="972.00" width="190" height="128.00" rx="10" fill="#6B8E5E"/>
+<text x="525.0" y="1051.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C3 · 4</text>
+<rect x="1900" y="340.00" width="190" height="448.00" rx="10" fill="#3A6EA5"/>
+<text x="1995.0" y="579.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C1 · 14</text>
+<rect x="1900" y="816.00" width="190" height="160.00" rx="10" fill="#C96A4A"/>
+<text x="1995.0" y="911.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C2 · 5</text>
+<rect x="1900" y="1004.00" width="190" height="96.00" rx="10" fill="#6B8E5E"/>
+<text x="1995.0" y="1067.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C3 · 3</text>
+<rect x="3370" y="340.00" width="190" height="160.00" rx="10" fill="#3A6EA5"/>
+<text x="3465.0" y="435.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C1 · 5</text>
+<rect x="3370" y="528.00" width="190" height="448.00" rx="10" fill="#C96A4A"/>
+<text x="3465.0" y="767.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C2 · 14</text>
+<rect x="3370" y="1004.00" width="190" height="96.00" rx="10" fill="#6B8E5E"/>
+<text x="3465.0" y="1067.0" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">C3 · 3</text>
+<text x="1260.00" y="418.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">4</text>
+<text x="1260.00" y="782.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">2</text>
+<text x="1260.00" y="640.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">7</text>
+<text x="1260.00" y="894.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">5</text>
+<text x="1129.56" y="943.71" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">3</text>
+<text x="1260.00" y="1098.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">1</text>
+<text x="2730.00" y="434.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">5</text>
+<text x="2730.00" y="672.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">9</text>
+<text x="2730.00" y="910.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">5</text>
+<text x="2730.00" y="1066.28" text-anchor="middle" font-size="42" font-weight="600" fill="#16324F" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="3" paint-order="stroke">3</text>
+<text x="100" y="1180" font-size="32" fill="#536579">Los bloques muestran el número de departamentos que pertenecen a cada perfil. Los flujos representan los departamentos que permanecen o cambian de agrupamiento entre períodos.</text>
+<text x="100" y="1225" font-size="32" fill="#536579">El grosor de cada flujo es proporcional al número de departamentos.</text>
+<text x="100" y="1270" font-size="32" fill="#536579">C1–C3 son agrupamientos alineados; su composición epidemiológica puede variar entre períodos.</text>
+</g></svg>

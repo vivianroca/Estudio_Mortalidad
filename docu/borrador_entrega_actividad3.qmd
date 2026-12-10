@@ -1,0 +1,210 @@
+---
+title: "Estado actual del proyecto de mortalidad en Guatemala"
+subtitle: "Borrador de entrega para revisión sección por sección · 2009–2024"
+lang: es
+jupyter: python3
+format:
+  docx:
+    toc: false
+execute:
+  enabled: true
+  echo: false
+  warning: false
+  error: false
+  cache: false
+---
+
+```{python}
+#| label: preparacion
+from pathlib import Path
+import sys
+ROOT = Path.cwd()
+if not (ROOT / "data/processed/merge_final.parquet").exists():
+    ROOT = ROOT.parent
+assert (ROOT / "data/processed/merge_final.parquet").exists()
+sys.path.insert(0, str(ROOT / "src"))
+from eda_general import EDA, number, percent, PERIODS
+from IPython.display import Markdown, display
+eda = EDA()
+
+def md_table(headers, rows):
+    lines = ["| " + " | ".join(headers) + " |",
+             "|" + "|".join([":--"] + ["--:"] * (len(headers)-1)) + "|"]
+    lines += ["| " + " | ".join(str(value) for value in row) + " |" for row in rows]
+    return "\n".join(lines)
+```
+
+# 1. Pregunta de investigación vigente
+
+**Pregunta general del proyecto**
+
+¿Qué tipologías multicausales e institucionales de mortalidad caracterizan a los departamentos de Guatemala entre 2009 y 2024, qué tan estables son entre las etapas prepandémica (2009–2019), pandémica (2020–2021) y pospandémica (2022–2024), y cómo se relacionan con las características demográficas y las condiciones de atención al momento de la defunción?
+
+El EDA actual aborda una pregunta preparatoria: ¿cómo varían el volumen y la composición de las defunciones registradas según sexo, edad, causas y departamento de residencia? Por ello, este borrador distingue los resultados descriptivos ya obtenidos de las tipologías y relaciones que aún deben investigarse.
+
+# 2. Datos utilizados
+
+Se utiliza la base consolidada `data/processed/merge_final.parquet`, construida con microdatos de estadísticas vitales del **Instituto Nacional de Estadística (INE) de Guatemala**. Cada fila corresponde a un registro retenido. La serie analizada comprende **2009–2024** y `anio` representa el año de registro, que puede diferir del año de ocurrencia.
+
+```{python}
+display(Markdown(
+    f"La base contiene **{number(eda.n)} registros**, "
+    f"**{len(eda.annual)} años de registro**, "
+    f"**{len(eda.groups)} grupos epidemiológicos** y "
+    f"**{eda.d.enfermedad_normalizada.nunique():,} etiquetas de enfermedad normalizada**. "
+    "Los conteos anuales concilian con el total de la base."
+))
+```
+
+Las variables exploradas incluyen sexo, edad y período de edad, causa y clasificaciones de enfermedad, grupo epidemiológico y departamento de residencia. La base también contiene variables institucionales como asistencia, sitio de ocurrencia y certificador; estas no se integraron a los perfiles del EDA y requieren una revisión de cobertura y comparabilidad por año.
+
+Los mapas utilizan la residencia departamental 1–22 y la geografía departamental preparada previamente. Residencia extranjera e ignorada se mantienen en los análisis generales y se excluyen solo de los mapas.
+
+# 3. Método o estrategia aplicada
+
+La estrategia ejecutada hasta ahora es un **análisis exploratorio descriptivo**. Se calcularon conteos y proporciones por año, sexo, grupos etarios, enfermedad normalizada, grupo epidemiológico y departamento. Las comparaciones entre períodos emplean promedios anuales o participaciones porcentuales para tomar en cuenta que las ventanas tienen distinta duración.
+
+La edad se interpreta junto con `periodo_edad`: días, meses, años o edad ignorada. Días y meses se agrupan como menores de un año, sin expresarlos como años. Se reutilizó el Parquet y las clasificaciones ya incorporadas; no se rehizo el ETL ni se volvieron a normalizar las causas.
+
+La fase futura de agrupamiento deberá construir perfiles departamentales con variables seleccionadas y escalas comparables. K-means y el agrupamiento jerárquico de Ward aparecen como alternativas iniciales en la propuesta, no como métodos ya ejecutados ni como decisiones definitivas.
+
+## Evolución del conteo registrado
+
+![Defunciones registradas por año](preview_visuales_actividad3_assets/01_evolucion_anual.svg){width=6.4in}
+
+**Lectura:** cada punto representa el total de registros asociados al año de registro. La serie describe el volumen de la base consolidada; no estima tasas poblacionales.
+
+## Comparación entre ventanas temporales
+
+![Promedio anual por período](preview_visuales_actividad3_assets/02_promedio_periodos.svg){width=6.4in}
+
+```{python}
+rows = [[r.periodo, str(r.anios), number(r.registros), number(round(r.promedio_anual))]
+        for r in eda.periods.itertuples()]
+display(Markdown(md_table(["Período", "Años", "Registros", "Promedio anual"], rows)))
+```
+
+Las ventanas son comparaciones operativas. Un cambio temporal no se atribuye por sí solo a la pandemia ni se interpreta como exceso de mortalidad: no se estimó una línea base esperada.
+
+# 4. Criterio de evaluación o referencia de comparación
+
+Para el EDA, el criterio fue la consistencia de los agregados: los conteos por año, sexo, edad, enfermedad y grupo epidemiológico deben conciliar con **1,323,982 registros**. Los porcentajes utilizan denominadores explícitos —por ejemplo, total anual o total de registros del departamento— y se conservan las categorías ignoradas.
+
+Para un futuro análisis de *clustering*, no hay una variable objetivo ni corresponde aplicar un *baseline* predictivo de clase mayoritaria. Se propone evaluar conjuntamente:
+
+- **Separación interna:** métricas como Silhouette y Calinski–Harabasz, comparando soluciones y números de grupos.
+- **Interpretabilidad:** perfiles epidemiológicos comprensibles y distinguibles, sin confundir similitud textual con equivalencia clínica.
+- **Estabilidad temporal:** comparar la asignación y el perfil de los departamentos entre prepandemia, pandemia y pospandemia, además de comprobar sensibilidad a las variables y al tratamiento de registros ignorados.
+
+Estas evaluaciones aún no se han calculado. Si se conserva una fase supervisada con Random Forest/SHAP, deberá definirse una variable de resultado que predecir y tratarse como una pregunta separada. SHAP puede describir contribuciones a una predicción, no demostrar causalidad.
+
+# 5. Resultados preliminares
+
+## Tendencia y composición demográfica
+
+```{python}
+peak = eda.annual.loc[eda.annual.registros.idxmax()]
+male = eda.sex.set_index("sexo_nombre").loc["Hombres"]
+older = int(eda.age.loc[eda.age.grupo_edad.isin(["65–79", "80+"]), "registros"].sum())
+display(Markdown(
+    f"El mayor conteo anual observado corresponde a **{int(peak.anio)}**, con "
+    f"**{number(peak.registros)} registros**. Los hombres representan "
+    f"**{percent(male.porcentaje)}** de los registros por sexo; las edades de 65 años o más "
+    f"representan **{percent(older / eda.n * 100)}** del total."
+))
+```
+
+![Defunciones registradas por sexo](preview_visuales_actividad3_assets/03a_composicion_sexo.svg){width=6.4in}
+
+El porcentaje usa como denominador todos los registros. La comparación describe defunciones registradas, no diferencias de riesgo entre hombres y mujeres.
+
+![Defunciones registradas por grupo de edad](preview_visuales_actividad3_assets/03b_composicion_edad.svg){width=6.4in}
+
+Los períodos de edad 1 y 2 corresponden a días y meses; se agrupan como menores de un año. El período 9 y los códigos de edad ignorada permanecen explícitos; las barras no representan tasas por edad.
+
+## Grupos epidemiológicos y enfermedades
+
+![Diez grupos epidemiológicos con más registros](preview_visuales_actividad3_assets/04_grupos_epidemiologicos.svg){width=6.4in}
+
+```{python}
+group_rows = [[r.grupo_epidemiologico, number(r.registros), percent(r.porcentaje)]
+              for r in eda.groups.head(10).itertuples()]
+display(Markdown(md_table(["Grupo epidemiológico", "Registros", "% de la base"], group_rows)))
+```
+
+![Diez enfermedades normalizadas con más registros](preview_visuales_actividad3_assets/04_enfermedades_normalizadas.svg){width=6.4in}
+
+```{python}
+leading = eda.diseases.iloc[0]
+disease_rows = [[r.enfermedad_normalizada, number(r.registros), percent(r.porcentaje)]
+                for r in eda.diseases.head(10).itertuples()]
+display(Markdown(
+    f"La enfermedad normalizada con más registros es **{leading.enfermedad_normalizada}**, "
+    f"con **{number(leading.registros)}**.\n\n" +
+    md_table(["Enfermedad normalizada", "Registros", "% de la base"], disease_rows)
+))
+```
+
+Los nombres se presentan tal como están en el merge. Las etiquetas difieren en nivel de especificidad y algunas asignaciones fueron manuales; el ranking no valida por sí solo una jerarquía clínica.
+
+## Calidad del registro y contrastes territoriales
+
+![Indicadores de calidad del registro](preview_visuales_actividad3_assets/05_calidad_registro.svg){width=6.4in}
+
+R99X forma parte del conjunto de causas mal definidas; ambas series se superponen y no deben sumarse. La edad y la residencia ignoradas se mantienen para mostrar la cobertura de la información.
+
+![Participación cardiovascular dentro de las defunciones registradas por departamento](preview_visuales_actividad3_assets/06_mapa_cardiovascular.svg){width=6.4in}
+
+El mapa muestra porcentajes dentro de los registros de cada departamento. Los códigos corresponden a los 22 departamentos y se pueden consultar en la tabla siguiente. El porcentaje no es una tasa ni está estandarizado por edad o sexo.
+
+```{python}
+territory_rows = [[str(int(r.depto_res)), r.departamento, number(r.registros),
+                   percent(r.cardiovascular_pct), percent(r.mal_definidas_pct)]
+                  for r in eda.territory.itertuples()]
+display(Markdown(md_table(["Código", "Departamento", "Registros", "Cardiovasculares", "Mal definidas"], territory_rows)))
+```
+
+## Conciliación de resultados
+
+```{python}
+assert int(eda.annual.registros.sum()) == eda.n
+assert int(eda.groups.registros.sum()) == eda.n
+assert int(eda.diseases.registros.sum()) == eda.n
+assert int(eda.sex.registros.sum()) == eda.n
+assert int(eda.age.registros.sum()) == eda.n
+display(Markdown(
+    f"**Validación:** conteos anuales y agregados por sexo, edad, enfermedad y grupo "
+    f"epidemiológico suman **{number(eda.n)} registros**. La cobertura anual es 2009–2024 "
+    "y se verificaron 22 geometrías departamentales."
+))
+```
+
+# 6. Interpretación inicial
+
+Los resultados muestran variación temporal y diferencias en la composición demográfica, epidemiológica y territorial de las defunciones registradas. Estos patrones justifican estudiar si los departamentos pueden describirse mediante perfiles multicausales y si tales perfiles se mantienen entre períodos.
+
+Por ahora, son observaciones descriptivas. Los conteos y porcentajes internos no permiten afirmar que un departamento tenga mayor riesgo poblacional. Las diferencias pueden reflejar tamaño y estructura de población, cobertura del registro, residencia desconocida, codificación o composición de las causas. Tampoco se atribuyen causalmente los cambios observados a la pandemia.
+
+# 7. Problemas y limitaciones identificadas
+
+- No se han incorporado denominadores de población por edad, sexo, departamento y año; por tanto, no se estiman tasas ni tasas estandarizadas.
+- `anio` es año de registro. La cohorte se consolidó con el año predominante que correspondía al archivo fuente; no debe suponerse que represente exhaustivamente las defunciones ocurridas en ese año.
+- La auditoría documenta categorías ignoradas, edades extremas y cobertura histórica parcial o variable en algunos campos.
+- Las etiquetas de enfermedad tienen especificidad desigual y la clasificación incluye decisiones manuales previas. Se mantienen sin revalidarlas.
+- Las variables de asistencia, sitio de ocurrencia y certificador todavía no se integraron a los perfiles y requieren comprobar comparabilidad anual.
+- No se han ejecutado *clustering*, validación de conglomerados, evaluación de estabilidad ni modelos supervisados.
+- Los límites departamentales utilizados no declaran una licencia explícita en la fuente consultada; confirmar sus condiciones de reutilización para la difusión externa.
+
+# 8. Ajustes que todavía deben realizarse
+
+1. Mantener 2009–2024 como período final en la propuesta y todas las entregas.
+2. Incorporar y documentar denominadores poblacionales oficiales compatibles si se calcularán tasas estandarizadas.
+3. Revisar la cobertura y comparabilidad de variables institucionales antes de incluirlas en los perfiles.
+4. Definir unidad de análisis, variables, tratamiento de faltantes, transformaciones y escalamiento para el agrupamiento departamental.
+5. Comparar soluciones de agrupamiento con criterios internos e interpretabilidad; medir estabilidad temporal entre las tres ventanas.
+6. Analizar sensibilidad a causas mal definidas, edad ignorada y residencia ignorada, conservando una versión con categorías explícitas.
+7. Separar la pregunta de *clustering* de cualquier objetivo predictivo con Random Forest/SHAP y evitar interpretar importancia predictiva como causalidad.
+
+## Estado del proyecto
+
+El EDA descriptivo de 2009–2024 está implementado y sus principales agregados concilian con el total auditado. La estandarización de tasas, el análisis sistemático de variables institucionales, la identificación de tipologías y la evaluación de su estabilidad son trabajo pendiente. Este documento es un **borrador de revisión**; sus secciones y figuras se ajustarán después de revisar su claridad.

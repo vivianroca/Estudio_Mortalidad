@@ -1,0 +1,241 @@
+﻿experimento,configuracion,ventana,inicio,fin,cluster_sin_alinear,cluster_alineado,departamentos,causa_generalizada_v2,promedio_departamental_cluster_pct
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Diabetes mellitus,7.662953674621479
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Infarto del miocardio,5.210085167069894
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Neumonía,6.5614136181850125
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Fibrosis y cirrosis del hígado,2.4051544544582066
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Otras gastroenteritis y colitis de origen infeccioso y no especificado,2.425465815888627
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",1.7046736301104877
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,COVID-19,0.0
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Insuficiencia cardíaca,1.6316284009212256
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Enfermedad renal crónica,1.4072202971380292
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.6846145886095503
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Tumor maligno del estómago,1.6942495412056442
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Desnutrición proteicocalórica,2.349343290878671
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Sepsis,1.2077230150074214
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Insuficiencia renal,1.037477700710996
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Hipertensión esencial,0.7637607826418897
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Otras enfermedades cerebrovasculares,1.1025521754994572
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Enfermedad alcohólica del hígado,1.0461595630636404
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Otras enfermedades pulmonares obstructivas crónicas,0.740860215532338
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Otras enfermedades del sistema digestivo,0.6876659311668716
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,1,1,7,Tumor maligno de la próstata,0.8089220840872373
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Diabetes mellitus,6.542553450070604
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Infarto del miocardio,9.133132624902968
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Neumonía,8.359964868907042
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Fibrosis y cirrosis del hígado,2.0389078905125
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Otras gastroenteritis y colitis de origen infeccioso y no especificado,2.180166612997839
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",4.20413443224995
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,COVID-19,0.0
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Insuficiencia cardíaca,3.580127174168305
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Enfermedad renal crónica,1.5567980540358108
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.8478565642829836
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Tumor maligno del estómago,2.691926437220121
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Desnutrición proteicocalórica,1.4637500649156356
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Sepsis,1.2039457762791261
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Insuficiencia renal,1.0073782513615546
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Hipertensión esencial,0.7132008823536153
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Otras enfermedades cerebrovasculares,1.2852328861996953
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Enfermedad alcohólica del hígado,0.8736033551127117
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Otras enfermedades pulmonares obstructivas crónicas,1.2735548384182138
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Otras enfermedades del sistema digestivo,0.5809812240347292
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,2,2,9,Tumor maligno de la próstata,1.0203927410708868
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Diabetes mellitus,4.164830029533171
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Infarto del miocardio,4.18765622245365
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Neumonía,17.35867553125532
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Fibrosis y cirrosis del hígado,2.565739268359883
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Otras gastroenteritis y colitis de origen infeccioso y no especificado,5.799755061497799
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",1.8163224137940508
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,COVID-19,0.0
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Insuficiencia cardíaca,2.384711686211338
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Enfermedad renal crónica,0.9301429027403604
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.2531094469243853
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Tumor maligno del estómago,1.8062451387982192
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Desnutrición proteicocalórica,3.3184973953469226
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Sepsis,1.3341328957045664
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Insuficiencia renal,1.0371501677279964
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Hipertensión esencial,0.6369256740897281
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Otras enfermedades cerebrovasculares,0.7593836077748175
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Enfermedad alcohólica del hígado,0.9094536545179743
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Otras enfermedades pulmonares obstructivas crónicas,0.794367752444839
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Otras enfermedades del sistema digestivo,0.6177681419587354
+A,escalador_temporal_original,P1 (2009–2012),2009,2012,3,3,6,Tumor maligno de la próstata,0.42395813918352543
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Diabetes mellitus,8.578443992148143
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Infarto del miocardio,6.334781156407956
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Neumonía,5.317045287645496
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Fibrosis y cirrosis del hígado,3.0106779425905077
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Otras gastroenteritis y colitis de origen infeccioso y no especificado,1.5809000953589534
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",1.9240288061707074
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,COVID-19,0.0
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Insuficiencia cardíaca,1.63693897808335
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Enfermedad renal crónica,2.1292012557532827
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.667469537684171
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Tumor maligno del estómago,1.3590834508800007
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Desnutrición proteicocalórica,1.2377798593193072
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Sepsis,1.0113006419413533
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Insuficiencia renal,2.136458517697054
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Hipertensión esencial,0.7869536836665469
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Otras enfermedades cerebrovasculares,0.7870448919750214
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Enfermedad alcohólica del hígado,0.5616716686774946
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Otras enfermedades pulmonares obstructivas crónicas,0.8442089108299274
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Otras enfermedades del sistema digestivo,0.7999427803619732
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,1,1,6,Tumor maligno de la próstata,0.9337961044826598
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Diabetes mellitus,7.157481734754375
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Infarto del miocardio,12.688003961242442
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Neumonía,7.059484565801564
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Fibrosis y cirrosis del hígado,2.0714725721097964
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Otras gastroenteritis y colitis de origen infeccioso y no especificado,1.4737982068244944
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",4.655545310529741
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,COVID-19,0.0
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Insuficiencia cardíaca,2.752410261105861
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Enfermedad renal crónica,1.478108888227355
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.841749402535683
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Tumor maligno del estómago,2.509993650893741
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Desnutrición proteicocalórica,0.909782229823744
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Sepsis,1.0833482232418736
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Insuficiencia renal,0.9828808352649435
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Hipertensión esencial,1.0010964009559227
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Otras enfermedades cerebrovasculares,1.3862712333188723
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Enfermedad alcohólica del hígado,0.5310173867432347
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Otras enfermedades pulmonares obstructivas crónicas,1.4851437537789864
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Otras enfermedades del sistema digestivo,0.7011375359105542
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,2,2,7,Tumor maligno de la próstata,1.1284563285365354
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Diabetes mellitus,7.3407893853169055
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Infarto del miocardio,5.356083249366734
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Neumonía,12.945054302737352
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Fibrosis y cirrosis del hígado,3.032543034181874
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Otras gastroenteritis y colitis de origen infeccioso y no especificado,3.8755037161284513
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",2.3085805112892275
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,COVID-19,0.0
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Insuficiencia cardíaca,2.2967135627222666
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Enfermedad renal crónica,1.3551002034863364
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.7999753519086725
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Tumor maligno del estómago,1.9331053750056721
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Desnutrición proteicocalórica,2.0364314948647757
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Sepsis,1.0839593291869005
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Insuficiencia renal,1.1200580168672902
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Hipertensión esencial,0.776361477819926
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Otras enfermedades cerebrovasculares,0.8976797085922786
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Enfermedad alcohólica del hígado,1.9024471981377022
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Otras enfermedades pulmonares obstructivas crónicas,1.0774353856806922
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Otras enfermedades del sistema digestivo,0.6384416031378451
+A,escalador_temporal_original,P2 (2013–2016),2013,2016,3,3,9,Tumor maligno de la próstata,0.5988015576531985
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Diabetes mellitus,9.065474265337548
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Infarto del miocardio,7.666253247918682
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Neumonía,7.453957585638395
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Fibrosis y cirrosis del hígado,3.1330533082900693
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Otras gastroenteritis y colitis de origen infeccioso y no especificado,2.1610031617057164
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",2.1060545831574324
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,COVID-19,2.0813564573341656
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Insuficiencia cardíaca,2.030021335737695
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Enfermedad renal crónica,1.9520883377960714
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.8084754788230148
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Tumor maligno del estómago,1.536418031738439
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Desnutrición proteicocalórica,1.1057856571843534
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Sepsis,1.0275460859089718
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Insuficiencia renal,1.3073200007681485
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Hipertensión esencial,0.9268601357913134
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Otras enfermedades cerebrovasculares,0.9226343850698187
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Enfermedad alcohólica del hígado,0.9647568289509889
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Otras enfermedades pulmonares obstructivas crónicas,1.1522126603165035
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Otras enfermedades del sistema digestivo,0.7818885654995672
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,1,1,14,Tumor maligno de la próstata,0.780910885740564
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Diabetes mellitus,9.357954496710837
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Infarto del miocardio,13.483295952639404
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Neumonía,6.678669337842772
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Fibrosis y cirrosis del hígado,2.2874460008802533
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Otras gastroenteritis y colitis de origen infeccioso y no especificado,1.525319200265155
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",4.514579265470604
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,COVID-19,1.8797932857417905
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Insuficiencia cardíaca,1.776423927548159
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Enfermedad renal crónica,1.701783828539229
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Tumor maligno del hígado y de las vías biliares intrahepáticas,2.0526174260657566
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Tumor maligno del estómago,2.2865748030508724
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Desnutrición proteicocalórica,0.5214135498390277
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Sepsis,0.9237281452989826
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Insuficiencia renal,0.875119517603384
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Hipertensión esencial,1.3724965212270845
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Otras enfermedades cerebrovasculares,1.9163212514756445
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Enfermedad alcohólica del hígado,0.5575261053099368
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Otras enfermedades pulmonares obstructivas crónicas,1.3050000016622338
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Otras enfermedades del sistema digestivo,0.6693749043519426
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,2,2,5,Tumor maligno de la próstata,1.1021530164750488
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Diabetes mellitus,7.01686186056986
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Infarto del miocardio,2.654348483033031
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Neumonía,3.7343902836246965
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Fibrosis y cirrosis del hígado,2.78036752400268
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Otras gastroenteritis y colitis de origen infeccioso y no especificado,1.4203115606231087
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.6221072723477404
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,COVID-19,1.7555009783931725
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Insuficiencia cardíaca,0.8465180087384316
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Enfermedad renal crónica,1.760274568300701
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.9196318684193661
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Tumor maligno del estómago,0.5957420926403336
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Desnutrición proteicocalórica,0.47750620424279544
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Sepsis,0.5206317037081241
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Insuficiencia renal,2.48156600009314
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Hipertensión esencial,0.7764827233706222
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Otras enfermedades cerebrovasculares,0.2822918646144739
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Enfermedad alcohólica del hígado,0.5921586134573079
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Otras enfermedades pulmonares obstructivas crónicas,0.3343536889199222
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Otras enfermedades del sistema digestivo,0.42039852018696006
+A,escalador_temporal_original,P3 (2017–2020),2017,2020,3,3,3,Tumor maligno de la próstata,0.332565469633645
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Diabetes mellitus,9.183131648685478
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Infarto del miocardio,14.774406579225424
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Neumonía,4.2022007439987465
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Fibrosis y cirrosis del hígado,2.7210800022052077
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.7708746989853124
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",2.9604055628789547
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,COVID-19,4.519568745370188
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Insuficiencia cardíaca,1.422456145739918
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Enfermedad renal crónica,2.1284664358702847
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.67011726761418
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Tumor maligno del estómago,1.4039876514888092
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Desnutrición proteicocalórica,0.36827790022085705
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Sepsis,1.571598876034793
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Insuficiencia renal,1.164225360693181
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Hipertensión esencial,1.2815484738118101
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Otras enfermedades cerebrovasculares,1.1359181946931856
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Enfermedad alcohólica del hígado,0.4665996473643741
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Otras enfermedades pulmonares obstructivas crónicas,1.0403829084153344
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Otras enfermedades del sistema digestivo,0.8137578513846774
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,1,2,10,Tumor maligno de la próstata,0.8351853992136242
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Diabetes mellitus,11.086029200479585
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Infarto del miocardio,8.799460930848262
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Neumonía,5.587335070854713
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Fibrosis y cirrosis del hígado,3.5562330331669134
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Otras gastroenteritis y colitis de origen infeccioso y no especificado,2.5941905711130335
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",2.0071189843612385
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,COVID-19,3.946407078836494
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Insuficiencia cardíaca,1.6336055213447498
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Enfermedad renal crónica,1.6971927723218858
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Tumor maligno del hígado y de las vías biliares intrahepáticas,1.932694623634776
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Tumor maligno del estómago,1.4428109935027347
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Desnutrición proteicocalórica,0.9429437943056032
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Sepsis,1.0934706079222558
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Insuficiencia renal,1.1436552151759645
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Hipertensión esencial,1.3076337896176202
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Otras enfermedades cerebrovasculares,0.9418384661425833
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Enfermedad alcohólica del hígado,1.6984637534752247
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Otras enfermedades pulmonares obstructivas crónicas,0.9156491327445605
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Otras enfermedades del sistema digestivo,0.5721368759843936
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,2,3,9,Tumor maligno de la próstata,0.7022695168828262
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Diabetes mellitus,6.887933680697612
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Infarto del miocardio,3.1445234237720214
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Neumonía,2.2732794644980694
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Fibrosis y cirrosis del hígado,2.5729117686136944
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Otras gastroenteritis y colitis de origen infeccioso y no especificado,0.8335706221452431
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,"Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico",0.5522646244551619
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,COVID-19,3.4508813481967904
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Insuficiencia cardíaca,0.8208309071312286
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Enfermedad renal crónica,1.544195986966251
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Tumor maligno del hígado y de las vías biliares intrahepáticas,0.7057014158370626
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Tumor maligno del estómago,0.38971631561711617
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Desnutrición proteicocalórica,0.33916003313204723
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Sepsis,0.5623772566009076
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Insuficiencia renal,2.2186364999308523
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Hipertensión esencial,1.0212503039274954
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Otras enfermedades cerebrovasculares,0.2353489397714997
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Enfermedad alcohólica del hígado,0.5622293265482392
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Otras enfermedades pulmonares obstructivas crónicas,0.21304044642472134
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Otras enfermedades del sistema digestivo,0.4110218943496429
+A,escalador_temporal_original,P4 (2021–2024),2021,2024,3,1,3,Tumor maligno de la próstata,0.23258403525639812

@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1000.273057pt" height="441.790728pt" viewBox="0 0 1000.273057 441.790728" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T22:36:34.679370</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 441.790728 
+L 1000.273057 441.790728 
+L 1000.273057 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 112.603594 177.822116 
+L 928.799969 177.822116 
+L 928.799969 42.21804 
+L 112.603594 42.21804 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pc9f177ac00)">
+    <image xlink:href="data:image/png;base64,
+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" id="imagea9a59bca99" transform="scale(1 -1) translate(0 -135.36)" x="112.32" y="-42.190728" width="816.48" height="135.36"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m80199433eb" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m80199433eb" x="133.008503" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(96.594157 237.91069) rotate(-55)">Diabetes mellitus</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m80199433eb" x="173.818322" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(130.617312 247.60305) rotate(-55)">Infarto del miocardio</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m80199433eb" x="214.628141" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(192.74383 217.32025) rotate(-55)">Neumonía</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m80199433eb" x="255.437959" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(197.550704 268.737784) rotate(-55)">Fibrosis y cirrosis del hígado</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m80199433eb" x="296.247778" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(158.725439 382.307868) rotate(-55)">Otras gastroenteritis y colitis de origen infeccioso y no especificado</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m80199433eb" x="337.057597" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(163.714244 433.626179) rotate(-55)">Accidente vascular encefálico agudo, no especificado como hemorrágico o isquémico</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m80199433eb" x="377.867416" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(357.015722 215.684605) rotate(-55)">COVID-19</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m80199433eb" x="418.677235" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(373.966822 249.919302) rotate(-55)">Insuficiencia cardíaca</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m80199433eb" x="459.487053" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(406.364515 261.933062) rotate(-55)">Enfermedad renal crónica</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m80199433eb" x="500.296872" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(374.662173 365.49116) rotate(-55)">Tumor maligno del hígado y de las vías biliares intrahepáticas</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m80199433eb" x="541.106691" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(481.238894 271.56629) rotate(-55)">Tumor maligno del estómago</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m80199433eb" x="581.91651" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(521.789617 271.936317) rotate(-55)">Desnutrición proteicocalórica</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m80199433eb" x="622.726328" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(608.481876 206.248799) rotate(-55)">Sepsis</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m80199433eb" x="663.536147" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(625.714029 239.921196) rotate(-55)">Insuficiencia renal</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m80199433eb" x="704.345966" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(659.614224 249.949764) rotate(-55)">Hipertensión esencial</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m80199433eb" x="745.155785" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(664.648825 300.881467) rotate(-55)">Otras enfermedades cerebrovasculares</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m80199433eb" x="785.965604" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(716.324333 285.524257) rotate(-55)">Enfermedad alcohólica del hígado</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m80199433eb" x="826.775422" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(715.33199 345.22393) rotate(-55)">Otras enfermedades pulmonares obstructivas crónicas</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m80199433eb" x="867.585241" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(781.038163 309.50765) rotate(-55)">Otras enfermedades del sistema digestivo</text>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m80199433eb" x="908.39506" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'" transform="translate(848.032284 272.273193) rotate(-55)">Tumor maligno de la próstata</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_21">
+      <defs>
+       <path id="m4640979e87" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="47.86821" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="50.52739" transform="rotate(-0 105.603594 50.52739)">P1 (2009–2012) · C1 (n=7)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="59.16855" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="61.82773" transform="rotate(-0 105.603594 61.82773)">P1 (2009–2012) · C2 (n=9)</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="70.468889" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="73.128069" transform="rotate(-0 105.603594 73.128069)">P1 (2009–2012) · C3 (n=6)</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="81.769229" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="84.428409" transform="rotate(-0 105.603594 84.428409)">P2 (2013–2016) · C1 (n=9)</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="93.069569" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_25">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="95.728748" transform="rotate(-0 105.603594 95.728748)">P2 (2013–2016) · C2 (n=7)</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="104.369908" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="107.029088" transform="rotate(-0 105.603594 107.029088)">P2 (2013–2016) · C3 (n=6)</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="115.670248" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="118.329428" transform="rotate(-0 105.603594 118.329428)">P3 (2017–2020) · C1 (n=15)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="126.970588" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="129.629767" transform="rotate(-0 105.603594 129.629767)">P3 (2017–2020) · C2 (n=4)</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="138.270927" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="140.930107" transform="rotate(-0 105.603594 140.930107)">P3 (2017–2020) · C3 (n=3)</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="149.571267" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="152.230446" transform="rotate(-0 105.603594 152.230446)">P4 (2021–2024) · C1 (n=10)</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="160.871606" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="163.530786" transform="rotate(-0 105.603594 163.530786)">P4 (2021–2024) · C2 (n=9)</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m4640979e87" x="112.603594" y="172.171946" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_32">
+      <text style="font-size: 7px; font-family: 'DejaVu Sans'; text-anchor: end" x="105.603594" y="174.831126" transform="rotate(-0 105.603594 174.831126)">P4 (2021–2024) · C3 (n=3)</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 112.603594 177.822116 
+L 112.603594 42.21804 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 928.799969 177.822116 
+L 928.799969 42.21804 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 112.603594 177.822116 
+L 928.799969 177.822116 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 112.603594 42.21804 
+L 928.799969 42.21804 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 10.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #1f4e79" x="112.603594" y="36.21804" transform="rotate(-0 112.603594 36.21804)">Composición de causas por perfil · ajuste_experimento</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 945.893087 177.822116 
+L 952.673291 177.822116 
+L 952.673291 42.21804 
+L 945.893087 42.21804 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAAkAAAC8CAYAAACqloTWAAAArUlEQVR4nO2YQQ7EMAgD3Sj//2zunpX6geaAEMnSM4qpTeioz1oLfTzzs+ItgqgiRck5TM47JylOzq7m09CpsRD2dq4Xy+zLOelYuHvoSG1cFeWk1E1Hanbs9ETLcaqZTuYn/l1uqCI/0XLUg1FX5CdyuYCwxepDzXTyF8GH+qSOhYKxUJBY3Suaq2HUyTyu1JN8KK7N5KFzXE+6+bZw9xQoSG7oap/YkSv4/+kHgK2o2cNepu8AAAAASUVORK5CYII=" id="image9ec68527f7" transform="scale(1 -1) translate(0 -135.36)" x="946.08" y="-41.76" width="6.48" height="135.36"/>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_13">
+     <g id="line2d_33">
+      <defs>
+       <path id="m9200208720" d="M 0 0 
+L 3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="177.822116" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_34">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="181.241061" transform="rotate(-0 959.673291 181.241061)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="158.292389" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_35">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="161.711334" transform="rotate(-0 959.673291 161.711334)">2.5</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="138.762662" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_36">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="142.181608" transform="rotate(-0 959.673291 142.181608)">5.0</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="119.232936" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_37">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="122.651881" transform="rotate(-0 959.673291 122.651881)">7.5</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_37">
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="99.703209" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_38">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="103.122154" transform="rotate(-0 959.673291 103.122154)">10.0</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="80.173482" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_39">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="83.592428" transform="rotate(-0 959.673291 83.592428)">12.5</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m9200208720" x="952.673291" y="60.643756" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_40">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start" x="959.673291" y="64.062701" transform="rotate(-0 959.673291 64.062701)">15.0</text>
+     </g>
+    </g>
+    <g id="text_41">
+     <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle" x="990.910947" y="110.020078" transform="rotate(-90 990.910947 110.020078)">Promedio departamental de participación (%)</text>
+    </g>
+   </g>
+   <g id="LineCollection_1"/>
+   <g id="patch_8">
+    <path d="M 945.893087 177.822116 
+L 949.283189 177.822116 
+L 952.673291 177.822116 
+L 952.673291 42.21804 
+L 949.283189 42.21804 
+L 945.893087 42.21804 
+L 945.893087 177.822116 
+z
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc9f177ac00">
+   <rect x="112.603594" y="42.21804" width="816.196376" height="135.604075"/>
+  </clipPath>
+ </defs>
+</svg>

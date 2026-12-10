@@ -1,0 +1,16 @@
+---
+title: "Dashboards de mortalidad en Guatemala"
+format: html
+---
+
+Investigación descriptiva de las defunciones en Guatemala durante **2009–2024**, basada en cuadros oficiales del Instituto Nacional de Estadística (INE).
+
+## Dashboards disponibles
+
+- [EDA general de mortalidad registrada · 2009–2024](dashboard/01_eda_general.qmd): análisis temporal, demográfico, epidemiológico y territorial con mapas interactivos.
+- [Estado actual del proyecto · Actividad 3](dashboard/02_estado_actual_proyecto.qmd): pregunta, datos, estrategia, resultados preliminares, limitaciones y próximos pasos.
+- [Clustering departamental · fase experimental](dashboard/02_clustering_departamental.html): perfiles exploratorios, métricas, mapas y sensibilidad a COVID-19.
+- [Estabilidad temporal del clustering · 2009–2024](dashboard/03_estabilidad_temporal.html): comparación de conglomerados entre períodos y sensibilidad a COVID-19.
+- [Mortalidad en Guatemala · 2009–2024](dashboards/ds_analisis1.qmd): evolución anual, causas de muerte, distribución territorial y edad.
+
+Las visualizaciones muestran una instantánea de datos agregados. Los archivos originales y los datasets de procesamiento no se distribuyen con este sitio. Los resultados son descriptivos y no establecen relaciones causales.

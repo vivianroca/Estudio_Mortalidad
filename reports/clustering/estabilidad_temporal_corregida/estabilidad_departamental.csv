@@ -1,0 +1,45 @@
+﻿depto_res,Prepandemia (2009–2019),Pandemia (2020–2021),Pospandemia (2022–2024),departamento_merge,version,estado
+1,1,1,1,Guatemala,COVID-19 incluido,Estable
+2,2,1,2,El Progreso,COVID-19 incluido,Cambió
+3,2,1,2,Sacatepéquez,COVID-19 incluido,Cambió
+4,2,1,2,Chimaltenango,COVID-19 incluido,Cambió
+5,1,1,1,Escuintla,COVID-19 incluido,Estable
+6,2,1,1,Santa Rosa,COVID-19 incluido,Cambió
+7,3,1,2,Sololá,COVID-19 incluido,Cambió
+8,3,3,3,Totonicapán,COVID-19 incluido,Estable
+9,2,1,2,Quetzaltenango,COVID-19 incluido,Cambió
+10,1,3,3,Suchitepequez,COVID-19 incluido,Cambió
+11,1,3,3,Retalhuleu,COVID-19 incluido,Cambió
+12,2,1,2,San Marcos,COVID-19 incluido,Cambió
+13,2,2,2,Huehuetenango,COVID-19 incluido,Estable
+14,3,1,2,Quiché,COVID-19 incluido,Cambió
+15,2,2,2,Baja Verapaz,COVID-19 incluido,Estable
+16,3,1,2,Alta Verapaz,COVID-19 incluido,Cambió
+17,1,1,2,Petén,COVID-19 incluido,Cambió
+18,1,1,1,Izabal,COVID-19 incluido,Estable
+19,2,2,2,Zacapa,COVID-19 incluido,Estable
+20,2,2,2,Chiquimula,COVID-19 incluido,Estable
+21,2,1,1,Jalapa,COVID-19 incluido,Cambió
+22,2,2,2,Jutiapa,COVID-19 incluido,Estable
+1,1,1,1,Guatemala,COVID-19 excluido,Estable
+2,2,1,2,El Progreso,COVID-19 excluido,Cambió
+3,2,1,2,Sacatepéquez,COVID-19 excluido,Cambió
+4,2,1,2,Chimaltenango,COVID-19 excluido,Cambió
+5,1,1,1,Escuintla,COVID-19 excluido,Estable
+6,2,1,1,Santa Rosa,COVID-19 excluido,Cambió
+7,3,1,2,Sololá,COVID-19 excluido,Cambió
+8,3,3,3,Totonicapán,COVID-19 excluido,Estable
+9,2,1,2,Quetzaltenango,COVID-19 excluido,Cambió
+10,1,3,3,Suchitepequez,COVID-19 excluido,Cambió
+11,1,3,3,Retalhuleu,COVID-19 excluido,Cambió
+12,2,1,2,San Marcos,COVID-19 excluido,Cambió
+13,2,2,2,Huehuetenango,COVID-19 excluido,Estable
+14,3,1,2,Quiché,COVID-19 excluido,Cambió
+15,2,2,2,Baja Verapaz,COVID-19 excluido,Estable
+16,3,1,2,Alta Verapaz,COVID-19 excluido,Cambió
+17,1,1,2,Petén,COVID-19 excluido,Cambió
+18,1,1,1,Izabal,COVID-19 excluido,Estable
+19,2,2,2,Zacapa,COVID-19 excluido,Estable
+20,2,2,2,Chiquimula,COVID-19 excluido,Estable
+21,2,1,1,Jalapa,COVID-19 excluido,Cambió
+22,2,2,2,Jutiapa,COVID-19 excluido,Estable
